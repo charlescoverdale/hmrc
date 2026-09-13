@@ -1,8 +1,14 @@
-## data-raw/tax_heads.R — run to rebuild data/tax_heads.rda
+## data-raw/tax_heads.R: run to rebuild data/tax_heads.rda
+##
+## available_from is the first year with receipts in HMRC's monthly table as
+## of the package release. The table is a rolling window (April 2017 onwards
+## in the August 2026 bulletin), so long-standing taxes show the window start.
+## NA means no receipts are reported in the current window.
 
 tax_heads <- data.frame(
   tax_head = c(
     "total_receipts",
+    "total_paid_over",
     "income_tax",
     "capital_gains_tax",
     "inheritance_tax",
@@ -46,6 +52,7 @@ tax_heads <- data.frame(
   ),
   description = c(
     "Total HMRC receipts",
+    "Total paid over to the Consolidated Fund and National Insurance Fund",
     "Income Tax (PAYE and Self Assessment)",
     "Capital Gains Tax",
     "Inheritance Tax",
@@ -55,7 +62,7 @@ tax_heads <- data.frame(
     "National Insurance Contributions - employee (Class 1 PAYE)",
     "National Insurance Contributions - self-employed (Class 2 & 4)",
     "Value Added Tax",
-    "Corporation Tax (onshore)",
+    "Corporation Tax (including offshore)",
     "Bank Levy",
     "Bank Surcharge",
     "Bank Payroll Tax",
@@ -67,7 +74,7 @@ tax_heads <- data.frame(
     "Economic Crime Levy",
     "Petroleum Revenue Tax",
     "Hydrocarbon Oil Duties (Fuel Duty)",
-    "Stamp Duty Reserve Tax (shares)",
+    "Stamp taxes on shares (SDRT and Stamp Duty)",
     "Stamp Duty Land Tax",
     "Annual Tax on Enveloped Dwellings",
     "Tobacco Duties",
@@ -88,7 +95,7 @@ tax_heads <- data.frame(
     "Penalties and interest"
   ),
   category = c(
-    "total",
+    "total", "total",
     "income", "income", "income", "income",
     "nics", "nics", "nics", "nics",
     "consumption",
@@ -108,24 +115,24 @@ tax_heads <- data.frame(
     "other", "other"
   ),
   available_from = c(
-    "2016",
-    "2016", "2016", "2016", "2017",
-    "2016", "2016", "2016", "2016",
-    "2016",
-    "2016",
-    "2016", "2016", "2010", "2016", "2020", "2022",
+    "2017", "2017",
+    "2017", "2017", "2017", "2017",
+    "2017", "2017", "2017", "2017",
+    "2017",
+    "2017",
+    "2017", "2017", NA, "2018", "2022", "2022",
     "2022", "2023", "2023",
-    "2016",
-    "2016",
-    "2016", "2016", "2016",
-    "2016", "2016", "2016", "2016", "2016",
-    "2016",
-    "2016",
-    "2016",
-    "2016", "2016", "2016",
+    "2017",
+    "2017",
+    "2017", "2017", "2017",
+    "2017", "2017", "2017", "2017", "2017",
+    "2017",
+    "2017",
+    "2017",
+    "2017", "2017", "2017",
     "2018", "2022",
-    "2016",
-    "2016", "2016"
+    "2017",
+    NA, "2017"
   ),
   stringsAsFactors = FALSE
 )

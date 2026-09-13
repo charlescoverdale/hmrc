@@ -26,9 +26,16 @@ test_that("hmrc_creative_industries() covers all eight sectors", {
   skip_if_offline()
 
   out <- hmrc_creative_industries()
-  expect_setequal(
-    unique(out$sector),
-    c("film", "high_end_tv", "animation", "childrens_tv",
-      "video_games", "theatre", "orchestra", "museum")
-  )
+  expect_true(all(c("film", "high_end_tv", "animation", "childrens_tv",
+                    "video_games", "theatre", "orchestra", "museum") %in%
+                    out$sector))
+})
+
+test_that("hmrc_creative_industries() reads production counts for TV", {
+  skip_on_cran()
+  skip_if_offline()
+
+  # TV sheets label the column "Number of programmes"
+  out <- hmrc_creative_industries(sector = c("high_end_tv", "animation"))
+  expect_gt(mean(!is.na(out$productions)), 0.9)
 })

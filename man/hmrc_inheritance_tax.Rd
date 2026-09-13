@@ -22,7 +22,7 @@ band in pounds.}
 \code{"GBP 0-100k"}, \code{"Total"}.}
 \item{measure}{Character. One of \code{"number_not_taxed"},
 \code{"number_taxed"}, \code{"tax_due_gbp_m"}, \code{"avg_tax_gbp"},
-\code{"effective_rate_pct"}.}
+\code{"effective_rate_pct"} (in per cent).}
 \item{value}{Numeric. Value, with \verb{[z]} (no tax due to NRB) and
 \verb{[c]} (disclosure suppression) returned as \code{NA}.}
 }
@@ -31,13 +31,16 @@ band in pounds.}
 Downloads and tidies HMRC Table 12.1a of the Inheritance Tax Liabilities
 Statistics: numbers of estates, tax due, average tax, and average
 effective tax rate, broken down by net-estate band, for the latest
-published year of death. Published annually in July, ~3 years after the
-year of death due to the administration window.
+published year of death. Published annually in July, about two years
+after the end of the year of death because estates take time to settle.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_inheritance_tax()
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  iht <- hmrc_inheritance_tax()
+  iht[iht$estate_band == "Total", ]
+})
 options(op)
 }
 

@@ -22,19 +22,21 @@ Valid values: \code{"cigarettes"}, \code{"cigars"}, \code{"hand_rolling"},
 }
 \value{
 An \code{hmrc_tbl} with columns \code{date}, \code{product}, \code{description},
-\code{receipts_gbp_m}.
+\code{receipts_gbp_m}, and \code{provisional} (logical, \code{TRUE} for months HMRC
+flags as provisional).
 }
 \description{
 Downloads and tidies the HMRC Tobacco Bulletin, which reports monthly
 tobacco products duty receipts by product type. Data runs from January
-1991 to the most recent published month, updated twice per year
-(February and August).
+1991 to the most recent published month.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_tobacco_duties(start = "2015-01")
-hmrc_tobacco_duties(product = "cigarettes")
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  tob <- hmrc_tobacco_duties(product = "cigarettes", start = "2024-01")
+  head(tob)
+})
 options(op)
 }
 

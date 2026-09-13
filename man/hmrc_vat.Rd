@@ -38,9 +38,11 @@ payments and repayments rather than the import VAT column.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_vat(measure = "total", start = "2010-01")
-hmrc_vat(start = "2020-01")
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  vat <- hmrc_vat(measure = c("total", "repayments"), start = "2024-01")
+  head(vat)
+})
 options(op)
 }
 

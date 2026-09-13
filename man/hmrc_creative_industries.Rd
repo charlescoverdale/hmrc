@@ -13,7 +13,9 @@ hmrc_creative_industries(sector = NULL, tax_year = NULL, cache = TRUE)
 \item{sector}{Character vector or \code{NULL} (default = all sectors).
 Valid values: \code{"film"}, \code{"high_end_tv"}, \code{"animation"},
 \code{"childrens_tv"}, \code{"video_games"}, \code{"theatre"}, \code{"orchestra"},
-\code{"museum"}.}
+\code{"museum"}. Any relief HMRC adds to the release later (for example the
+Audio-Visual and Video Games Expenditure Credits) is included when
+\code{sector = NULL}, keyed by a snake_case version of its sheet name.}
 
 \item{tax_year}{Character vector or \code{NULL} (default = all years).}
 
@@ -26,8 +28,8 @@ An \code{hmrc_tbl} with columns:
 \item{tax_year}{Character. Tax year, e.g. \code{"2023-24"}.}
 \item{companies}{Numeric. Number of companies (where reported).}
 \item{claims}{Numeric. Number of claims (where reported).}
-\item{productions}{Numeric. Number of productions (films, games,
-etc., where reported).}
+\item{productions}{Numeric. Number of productions (films,
+programmes, games, exhibitions, etc., where reported).}
 \item{relief_gbp_m}{Numeric. Amount of relief paid, GBP million.}
 \item{status}{Character. HMRC revision status (e.g. \code{"Unchanged"},
 \code{"Provisional"}).}
@@ -51,9 +53,11 @@ from a sector's table are returned as \code{NA}.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_creative_industries(sector = "film")
-hmrc_creative_industries(tax_year = "2023-24")
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  film <- hmrc_creative_industries(sector = "film")
+  tail(film)
+})
 options(op)
 }
 

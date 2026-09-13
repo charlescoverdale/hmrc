@@ -20,7 +20,8 @@ Valid values: \code{"claims"}, \code{"amount_gbp_m"}.}
 }
 \value{
 An \code{hmrc_tbl} with columns \code{tax_year}, \code{scheme}, \code{description},
-\code{measure}, \code{value}.
+\code{measure}, \code{value}, and \code{status} (HMRC's revision label, e.g.
+\code{"Unchanged"}, \code{"Provisional, Revised"}, \code{"Provisional, Uplifted"}).
 }
 \description{
 Downloads and tidies the HMRC Research and Development Tax Credits
@@ -30,14 +31,18 @@ Development Expenditure Credit (RDEC) schemes. Annual data runs from
 }
 \details{
 Data before 2003-04 covers only the SME scheme (RDEC was introduced in
-2002). Figures for the most recent two years are provisional and subject
-to revision as late claims are processed.
+2002). Figures for the most recent years are provisional and subject
+to revision as late claims are processed; the \code{status} column carries
+HMRC's label. \code{rdec} is HMRC's "LC & RDEC Total" column and \code{total} is
+HMRC's all-schemes total.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_rd_credits()
-hmrc_rd_credits(scheme = "sme", measure = "claims")
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  rd <- hmrc_rd_credits(measure = "amount_gbp_m")
+  tail(rd)
+})
 options(op)
 }
 

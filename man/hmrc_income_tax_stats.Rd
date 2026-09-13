@@ -18,7 +18,8 @@ specific tax years, e.g. \code{"2023-24"}.}
 \value{
 An \code{hmrc_tbl} with columns \code{tax_year}, \code{income_range},
 \code{income_lower_gbp}, \code{taxpayers_thousands}, \code{total_income_gbp_m},
-\code{tax_liability_gbp_m}, \code{average_rate_pct}, \code{average_tax_gbp}.
+\code{tax_liability_gbp_m}, \code{average_rate_pct} (in per cent),
+\code{average_tax_gbp}, and \code{estimate} (\code{"outturn"} or \code{"projection"}).
 }
 \description{
 Downloads and tidies HMRC Table 2.5, which reports the number of Income Tax
@@ -27,15 +28,18 @@ available tax year. Numbers of taxpayers are in thousands; amounts are in
 millions of pounds unless otherwise noted. Published annually in May/June.
 }
 \details{
-The earliest tax year with outturn data is based on the Survey of Personal
-Incomes; later years are projected estimates. Values suppressed for small
-sample sizes are returned as \code{NA}.
+The earliest tax year is outturn from the Survey of Personal Incomes;
+later years are HMRC projections from that survey. The \code{estimate}
+column marks which is which. Values suppressed for small sample sizes
+are returned as \code{NA}.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_income_tax_stats()
-hmrc_income_tax_stats(tax_year = "2023-24")
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  it <- hmrc_income_tax_stats()
+  it[it$income_range == "All Ranges", ]
+})
 options(op)
 }
 

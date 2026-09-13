@@ -21,18 +21,26 @@ Valid values: \code{"total"}, \code{"petrol"}, \code{"diesel"}, \code{"other"}.}
 }
 \value{
 An \code{hmrc_tbl} with columns \code{date}, \code{fuel}, \code{description},
-\code{receipts_gbp_m}.
+\code{receipts_gbp_m}, and \code{provisional} (logical, \code{TRUE} for months HMRC
+flags as provisional).
 }
 \description{
 Downloads and tidies the HMRC Hydrocarbon Oils Bulletin, which reports
 monthly fuel duty receipts. Data runs from January 1990 to the most
 recent published month, updated twice per year (January and July).
 }
+\details{
+\code{petrol} and \code{diesel} are HMRC's "Total petrol" and "Total diesel"
+columns. \code{other} is the sum of fuel oil, gas oil and road fuel gases.
+\code{total} is HMRC's total hydrocarbon oils receipts.
+}
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_fuel_duties(fuel = "total", start = "2010-01")
-hmrc_fuel_duties()
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  fuel <- hmrc_fuel_duties(fuel = "total", start = "2024-01")
+  head(fuel)
+})
 options(op)
 }
 

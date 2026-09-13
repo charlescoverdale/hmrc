@@ -31,7 +31,8 @@ Valid values: \code{"uk"}, \code{"england"}, \code{"scotland"}, \code{"wales"},
 }
 \value{
 An \code{hmrc_tbl} with columns \code{date}, \code{nation}, \code{type},
-\code{transactions}.
+\code{transactions}, and \code{provisional} (logical, \code{TRUE} for months HMRC
+flags as provisional).
 }
 \description{
 Downloads and tidies the HMRC Monthly Property Transactions bulletin,
@@ -42,10 +43,12 @@ to the most recent completed month.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_property_transactions()
-hmrc_property_transactions(type = "residential", nation = "england",
-                           start = "2020-01")
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  mpt <- hmrc_property_transactions(type = "residential", nation = "england",
+                                    start = "2025-01")
+  head(mpt)
+})
 options(op)
 }
 

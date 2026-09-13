@@ -22,6 +22,8 @@ An \code{hmrc_tbl} with columns:
 \item{companies}{Numeric. Number of companies electing into the regime
 (rounded to nearest 5 by HMRC).}
 \item{relief_gbp_m}{Numeric. Total relief in millions of pounds.}
+\item{status}{Character. HMRC's label for the year where it gives one
+(e.g. \code{"projection"} for the latest year), otherwise \code{NA}.}
 }
 }
 \description{
@@ -34,9 +36,10 @@ annually each September.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_patent_box()
-hmrc_patent_box(tax_year = "2022-23")
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  hmrc_patent_box()
+})
 options(op)
 }
 

@@ -28,8 +28,11 @@ earlier years.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_corporation_tax()
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  ct <- hmrc_corporation_tax()
+  ct[ct$type == "all_corporate_taxes", ]
+})
 options(op)
 }
 

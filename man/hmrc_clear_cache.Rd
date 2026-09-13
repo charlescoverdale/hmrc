@@ -21,9 +21,9 @@ older than that.
 }
 \examples{
 \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_clear_cache()
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 hmrc_clear_cache(max_age_days = 30)
+hmrc_clear_cache()
 options(op)
 }
 

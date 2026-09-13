@@ -11,7 +11,7 @@ tax_heads
 
 ## Format
 
-A data frame with 41 rows and 4 columns:
+A data frame with 42 rows and 4 columns:
 
 - tax_head:
 
@@ -25,12 +25,14 @@ A data frame with 41 rows and 4 columns:
 - category:
 
   Character. Broad grouping: `"income"`, `"nics"`, `"consumption"`,
-  `"property"`, `"environment"`, `"expenditure"`, `"other"`, or
-  `"total"`.
+  `"property"`, `"environment"`, `"other"`, or `"total"`.
 
 - available_from:
 
-  Character. Approximate start year of monthly data.
+  Character. First year with receipts in HMRC's monthly table at the
+  package release. The table is a rolling window (currently April 2017
+  onwards), so long-standing taxes show the window start. `NA` means no
+  receipts in the current window.
 
 ## Source
 

@@ -35,11 +35,11 @@ Other infrastructure:
 
 ``` r
 # \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_clear_cache()
-#> Deleted 6 cached files.
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 hmrc_clear_cache(max_age_days = 30)
 #> No files older than 30 days found.
+hmrc_clear_cache()
+#> Deleted 1 cached file.
 options(op)
 # }
 ```

@@ -1,8 +1,9 @@
 # Provenance metadata of an `hmrc_tbl`
 
 Returns the provenance list attached to a result from any `hmrc_*` data
-fetcher: source URL, fetch time, vintage, cell methods, and so on.
-Useful for citation, audit trails, and reproducibility.
+fetcher: source URL, attachment URL, the GOV.UK publication timestamp of
+the edition (`published_at`), fetch time, vintage, cell methods, and so
+on. Useful for citation, audit trails, and reproducibility.
 
 ## Usage
 
@@ -33,66 +34,20 @@ Other infrastructure:
 
 ``` r
 # \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-tr <- hmrc_tax_receipts(tax = "vat", start = "2024-01")
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  tr <- hmrc_tax_receipts(tax = "vat", start = "2024-01")
+  hmrc_meta(tr)
+})
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [659ms]
+#> ✔ Resolving download URL from GOV.UK Content API [119ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [669ms]
+#> ✔ Downloading data file [600ms]
 #> 
 #> ℹ Parsing data
-#> New names:
-#> • `` -> `...1`
-#> • `` -> `...2`
-#> • `` -> `...3`
-#> • `` -> `...4`
-#> • `` -> `...5`
-#> • `` -> `...6`
-#> • `` -> `...7`
-#> • `` -> `...8`
-#> • `` -> `...9`
-#> • `` -> `...10`
-#> • `` -> `...11`
-#> • `` -> `...12`
-#> • `` -> `...13`
-#> • `` -> `...14`
-#> • `` -> `...15`
-#> • `` -> `...16`
-#> • `` -> `...17`
-#> • `` -> `...18`
-#> • `` -> `...19`
-#> • `` -> `...20`
-#> • `` -> `...21`
-#> • `` -> `...22`
-#> • `` -> `...23`
-#> • `` -> `...24`
-#> • `` -> `...25`
-#> • `` -> `...26`
-#> • `` -> `...27`
-#> • `` -> `...28`
-#> • `` -> `...29`
-#> • `` -> `...30`
-#> • `` -> `...31`
-#> • `` -> `...32`
-#> • `` -> `...33`
-#> • `` -> `...34`
-#> • `` -> `...35`
-#> • `` -> `...36`
-#> • `` -> `...37`
-#> • `` -> `...38`
-#> • `` -> `...39`
-#> • `` -> `...40`
-#> • `` -> `...41`
-#> • `` -> `...42`
-#> • `` -> `...43`
-#> • `` -> `...44`
-#> • `` -> `...45`
-#> • `` -> `...46`
-#> • `` -> `...47`
-#> ✔ Parsing data [361ms]
+#> ✔ Parsing data [138ms]
 #> 
-hmrc_meta(tr)
 #> $dataset
 #> [1] "tax_receipts_monthly"
 #> 
@@ -103,7 +58,7 @@ hmrc_meta(tr)
 #> [1] "https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk"
 #> 
 #> $attachment_url
-#> [1] "https://assets.publishing.service.gov.uk/media/69e1e5f161d2e8e9b9e42ead/NS_Table.ods"
+#> [1] "https://assets.publishing.service.gov.uk/media/6a82f19d3be22055c1aaa3ba/NS_Table.ods"
 #> 
 #> $slug
 #> [1] "hmrc-tax-and-nics-receipts-for-the-uk"
@@ -117,11 +72,14 @@ hmrc_meta(tr)
 #> $vintage_date
 #> [1] NA
 #> 
+#> $published_at
+#> [1] "2026-08-21 06:00:03 UTC"
+#> 
 #> $fetched_at
-#> [1] "2026-05-04 19:13:17 UTC"
+#> [1] "2026-09-13 19:24:21 UTC"
 #> 
 #> $package_version
-#> [1] "0.4.0"
+#> [1] "0.4.1"
 #> 
 options(op)
 # }

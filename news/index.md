@@ -1,27 +1,134 @@
 # Changelog
 
+## hmrc 0.4.1
+
+HMRC changed the layout or file names of several publications between
+June and August 2026. This release repairs every fetcher against the
+current editions, fixes value errors that were returned without warning,
+and removes the example error reported by CRAN’s `--run-donttest` check.
+
+### Fixes that change returned values
+
+- [`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.md):
+  `type = "total"` returned the “All shares” column (GBP 4,320m in
+  2024-25) instead of total stamp receipts (GBP 18,205m). It now returns
+  the true total. A new type, `"shares_total"`, returns stamp taxes on
+  shares.
+- [`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md)
+  returned unusable values after HMRC moved the Measuring Tax Gaps
+  tables to a time series in June 2026. It is rewritten to return every
+  year from 2005-06, with columns `tax_year`, `tax`, `type`,
+  `component`, `gap_pct` and `gap_gbp_bn`, and gains a `tax_year`
+  argument (`"latest"` is accepted). The `taxpayer_type` column is now
+  `type`, and `uncertainty` is dropped because HMRC no longer publishes
+  it in these tables.
+- [`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.md):
+  `average_rate_pct` held proportions (0.179) rather than per cent
+  (17.9). It is now in per cent. A new `estimate` column marks outturn
+  and projected years.
+- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md):
+  `effective_rate_pct` is now in per cent.
+- [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md)
+  no longer drops years whose label carries a footnote marker (2008-09
+  was missing).
+- [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md)
+  keeps the latest projected year and adds a `status` column.
+- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md)
+  now returns `productions` for high-end TV, animation and children’s
+  TV, which label the column “Number of programmes”.
+- Monthly fetchers
+  ([`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md),
+  [`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md),
+  [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md),
+  [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md),
+  [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md))
+  returned no rows in sessions with a non-English time locale (for
+  example French or German), because month names were parsed with the
+  locale. Month names are now matched in English whatever the locale.
+
+### Fixes for upstream changes
+
+- [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md)
+  failed because HMRC retitled the monthly table. Columns are now
+  matched by header, so petrol and diesel come from HMRC’s own totals
+  rather than a positional sum.
+- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md)
+  failed because HMRC renamed the file to `table_12_1_final.ods`.
+- Every parser now locates tables by their labels and columns by their
+  header text instead of fixed rows and positions, and fails with a
+  classed `hmrc_error_schema` error naming the missing column when HMRC
+  changes a layout.
+  [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md)
+  is ready for the merged-scheme columns expected in the September 2026
+  release.
+
+### Additions
+
+- [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md),
+  [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md)
+  and
+  [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md)
+  gain a logical `provisional` column.
+- [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md)
+  and
+  [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md)
+  gain a `status` column.
+- [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md)
+  returns `total_paid_over`. New series HMRC adds to the bulletin
+  (Vaping Products Duty is due from October 2026) are returned under a
+  snake_case `tax_head` with a one-off message instead of being dropped.
+- [`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md)
+  now records `published_at`, the GOV.UK publication time of the edition
+  the data came from.
+
+### Internals
+
+- Cache files are named `<media id>_<filename>`. The previous checksum
+  key could give two different files the same name and silently serve
+  the wrong one. Files cached by earlier versions are no longer used;
+  [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md)
+  removes them.
+- Downloads are written to a temporary file, checked to be a valid
+  spreadsheet, then moved into the cache, so an interrupted download no
+  longer leaves a truncated file behind.
+- readODS no longer prints “New names” messages for every sheet read.
+- Network errors carry the classes `hmrc_error_network` and
+  `hmrc_error_upstream`.
+- Examples run inside [`try()`](https://rdrr.io/r/base/try.html) and
+  cache to a subdirectory of
+  [`tempdir()`](https://rdrr.io/r/base/tempfile.html).
+- Tests check values as well as structure, including internal totals,
+  and never touch the user’s cache.
+
+### Documentation
+
+- Monthly tax receipts start in April 2017 (HMRC’s table is a rolling
+  window), not April 2008 as previously documented. The catalogue’s
+  start years, dead links and descriptions are corrected, and README
+  outputs are regenerated from live data.
+
 ## hmrc 0.4.0
 
 CRAN release: 2026-04-26
 
 ### New data fetchers (Phase 2 of the v1.0.0 roadmap, partial)
 
-- [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md)
-  — Table 1 of the Capital Gains Tax statistics: estimated number of CGT
+- [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md):
+  Table 1 of the Capital Gains Tax statistics: estimated number of CGT
   taxpayers, gains, and tax liabilities by year of disposal, in tidy
   long format (`tax_year`, `measure`, `value`). Series begins 1987-88;
   published annually each summer.
-- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md)
-  — Table 12.1a of the Inheritance Tax Liabilities Statistics: numbers
-  of estates, tax due, average tax, and average effective tax rate by
+- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md):
+  Table 12.1a of the Inheritance Tax Liabilities Statistics: numbers of
+  estates, tax due, average tax, and average effective tax rate by
   net-estate band, for the latest year of death. Annual cross-section
   (~3-year publication lag).
-- [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md)
-  — Table 1 of the Patent Box reliefs statistics: annual companies
+- [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md):
+  Table 1 of the Patent Box reliefs statistics: annual companies
   electing into the regime and total relief claimed. Series begins
   2013-14; published annually in September.
-- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md)
-  — Table 1 of the Creative Industries statistics for all eight sector
+- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md):
+  Table 1 of the Creative Industries statistics for all eight sector
   reliefs (Film, High-end TV, Animation, Children’s TV, Video Games,
   Theatre, Orchestra, Museums and Galleries). Annual time series back to
   the relief introduction date for each sector.

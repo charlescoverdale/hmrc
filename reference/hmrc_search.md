@@ -52,13 +52,13 @@ hmrc_search("vat")
 #> 2 tax_receipts_monthly  HMRC tax receipts and NICs (monthly bulletin)
 #> 3          vat_monthly VAT annual statistics (monthly receipts table)
 #>       function_name frequency   start
-#> 1   hmrc_patent_box    annual 2003-04
-#> 2 hmrc_tax_receipts   monthly 2008-04
+#> 1   hmrc_patent_box    annual 2013-14
+#> 2 hmrc_tax_receipts   monthly 2017-04
 #> 3          hmrc_vat   monthly 1973-04
-#>                                                                                                      description
-#> 1                                                          Annual Patent Box election counts and relief claimed.
-#> 2 Monthly cash receipts for 41 tax heads (Income Tax, NICs, VAT, Corporation Tax, duties, etc.) from April 2008.
-#> 3               Monthly VAT receipts split into payments, repayments, import VAT, and home VAT, from April 1973.
+#>                                                                                                                              description
+#> 1                                                                                  Annual Patent Box election counts and relief claimed.
+#> 2 Monthly cash receipts for 42 series (Income Tax, NICs, VAT, Corporation Tax, duties, etc.). Rolling window, currently from April 2017.
+#> 3                                       Monthly VAT receipts split into payments, repayments, import VAT, and home VAT, from April 1973.
 
 # Only annual publications already implemented
 hmrc_search(implemented = TRUE, frequency = "annual")
@@ -83,25 +83,25 @@ hmrc_search(implemented = TRUE, frequency = "annual")
 #> 8                            UK Stamp Tax statistics          hmrc_stamp_duty
 #> 9                                 Measuring Tax Gaps             hmrc_tax_gap
 #>   frequency   start
-#> 1    annual 1995-96
-#> 2    annual 1999-00
-#> 3    annual 1990-91
-#> 4    annual 1990-91
-#> 5    annual 2004-05
-#> 6    annual 2003-04
+#> 1    annual 1987-88
+#> 2    annual 2019-20
+#> 3    annual 2006-07
+#> 4    annual 2023-24
+#> 5    annual 2023-24
+#> 6    annual 2013-14
 #> 7    annual 2000-01
 #> 8    annual 2003-04
 #> 9    annual 2005-06
-#>                                                                                                                   description
-#> 1                                                            Annual Capital Gains Tax taxpayers, gains, and asset breakdowns.
-#> 2                                     Annual Corporation Tax receipts and liabilities by levy type, sector, and company size.
-#> 3                           Annual film, HETV, animation, children's TV, video games, theatre, orchestra, and museum reliefs.
-#> 4                   Annual number of Income Tax payers, total income, liability and average rate by income range (Table 2.5).
-#> 5                                     Annual Inheritance Tax liabilities and receipts; estate counts; tax due by estate band.
-#> 6                                                                       Annual Patent Box election counts and relief claimed.
-#> 7                                     Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes from 2000-01.
-#> 8                               Annual Stamp Duty Land Tax, Stamp Duty Reserve Tax, and stamp duty on documents from 2003-04.
-#> 9 Annual estimate of the difference between tax owed and tax collected, by tax type, taxpayer group, and behaviour component.
+#>                                                                                                                                       description
+#> 1                                                    Annual Capital Gains Tax taxpayers, gains and tax liabilities by year of disposal (Table 1).
+#> 2 Annual Corporation Tax receipts by levy type (onshore, offshore, Bank Levy, Bank Surcharge, RPDT, EPL, EGL) for the latest six financial years.
+#> 3                                               Annual film, HETV, animation, children's TV, video games, theatre, orchestra, and museum reliefs.
+#> 4                  Income Tax payers, total income, liability and average rate by income range (Table 2.5): latest outturn year plus projections.
+#> 5                                 Estates, tax due, average tax and effective rate by net-estate band for the latest year of death (Table 12.1a).
+#> 6                                                                                           Annual Patent Box election counts and relief claimed.
+#> 7                                                         Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes from 2000-01.
+#> 8                    Annual Stamp Duty Land Tax, Stamp Duty Reserve Tax and stamp duty on documents, with share and overall totals, from 2003-04.
+#> 9                    Tax gap by tax, taxpayer group and component, as a per cent of liabilities and in GBP bn, from 2005-06 (Tables 1.1 and 1.2).
 
 # Roadmap items mentioning capital gains
 hmrc_search("capital gains", implemented = FALSE)

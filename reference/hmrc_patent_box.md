@@ -45,6 +45,11 @@ An `hmrc_tbl` with columns:
 
   Numeric. Total relief in millions of pounds.
 
+- status:
+
+  Character. HMRC's label for the year where it gives one (e.g.
+  `"projection"` for the latest year), otherwise `NA`.
+
 ## See also
 
 Other data fetchers:
@@ -66,56 +71,35 @@ Other data fetchers:
 
 ``` r
 # \donttest{
-op <- options(hmrc.cache_dir = tempdir())
-hmrc_patent_box()
+op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
+try({
+  hmrc_patent_box()
+})
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [546ms]
+#> ✔ Resolving download URL from GOV.UK Content API [119ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [468ms]
+#> ✔ Downloading data file [170ms]
 #> 
 #> ℹ Parsing data
-#> New names:
-#> • `` -> `...1`
-#> • `` -> `...2`
-#> • `` -> `...3`
-#> ✔ Parsing data [60ms]
+#> ✔ Parsing data [13ms]
 #> 
 #> # Patent Box reliefs statistics (Table 1)
 #> # Source: https://www.gov.uk/government/statistics/patent-box-reliefs-statistics
-#> # Fetched 2026-05-04 19:13:18 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 10 rows x 3 cols
+#> # Fetched 2026-09-13 19:24:22 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 11 rows x 4 cols
 #> 
-#>    tax_year companies relief_gbp_m
-#> 1   2013-14       835          376
-#> 2   2014-15      1175          658
-#> 3   2015-16      1295          770
-#> 4   2016-17      1425         1047
-#> 5   2017-18      1545         1142
-#> 6   2018-19      1575         1164
-#> 7   2019-20      1600         1240
-#> 8   2020-21      1610         1198
-#> 9   2021-22      1630         1326
-#> 10  2022-23      1640         1449
-hmrc_patent_box(tax_year = "2022-23")
-#> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [14ms]
-#> 
-#> ℹ Using cached file
-#> ✔ Using cached file [5ms]
-#> 
-#> ℹ Parsing data
-#> New names:
-#> • `` -> `...1`
-#> • `` -> `...2`
-#> • `` -> `...3`
-#> ✔ Parsing data [40ms]
-#> 
-#> # Patent Box reliefs statistics (Table 1)
-#> # Source: https://www.gov.uk/government/statistics/patent-box-reliefs-statistics
-#> # Fetched 2026-05-04 19:13:18 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 1 rows x 3 cols
-#> 
-#>   tax_year companies relief_gbp_m
-#> 1  2022-23      1640         1449
+#>    tax_year companies relief_gbp_m     status
+#> 1   2013-14       835          376       <NA>
+#> 2   2014-15      1175          658       <NA>
+#> 3   2015-16      1295          770       <NA>
+#> 4   2016-17      1425         1047       <NA>
+#> 5   2017-18      1545         1142       <NA>
+#> 6   2018-19      1575         1164       <NA>
+#> 7   2019-20      1600         1240       <NA>
+#> 8   2020-21      1610         1198       <NA>
+#> 9   2021-22      1630         1326       <NA>
+#> 10  2022-23      1640         1449       <NA>
+#> 11  2023-24      1650         1977 projection
 options(op)
 # }
 ```

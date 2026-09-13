@@ -1,59 +1,60 @@
-# CRAN submission comments — hmrc 0.4.0
+# CRAN submission comments: hmrc 0.4.1
 
 ## Summary
 
-Minor feature release of an existing CRAN package (current CRAN version: 0.3.3).
-This is not a resubmission and does not address reviewer feedback; it adds new
-data fetchers, attaches provenance metadata to results, and renames the
-exported function family with a deprecation period for the old names.
+Patch release of an existing CRAN package (current CRAN version: 0.4.0).
+This is not a resubmission.
 
-## What's new since 0.3.3
+It fixes the ERROR listed under "Additional issues: donttest" on the CRAN
+check page since 2026-08-25. The cause was upstream: HMRC retitled a table
+in its Hydrocarbon Oils Bulletin, so the `hmrc_fuel_duties()` example could
+no longer locate it.
 
-* New `hmrc_tbl` S3 class (subclass of `data.frame`) with a `hmrc_meta`
-  attribute carrying source URL, fetch time, vintage, cell methods, and
-  frequency. Helper `hmrc_meta()` extracts the list. `print()`, `format()`,
-  `as.data.frame()`, and `[` methods are provided.
-* New dataset catalogue (`catalogue` data, `hmrc_search()`,
-  `hmrc_publications()`) for keyword search and roadmap visibility.
-* New cache inspection helper `hmrc_cache_info()`.
-* Four new data fetchers: `hmrc_capital_gains()` (CGT Table 1, 1987-88+),
-  `hmrc_inheritance_tax()` (IHT Table 12.1a estates by net-estate band),
-  `hmrc_patent_box()` (Patent Box Table 1, 2013-14+), and
-  `hmrc_creative_industries()` (Creative Industries Table 1 across eight
-  sectors: film, high-end TV, animation, children's TV, video games,
-  theatre, orchestra, museums and galleries).
-* Renamed `get_*` exports to `hmrc_*` for consistency with sibling packages
-  (`boe`, `fred`, `ons`, `obr`). The old names continue to work as deprecated
-  aliases via `lifecycle::deprecate_warn()` and will be removed in v0.6.0.
-* Added `inst/CITATION` and `CITATION.cff` for structured citation.
+Between June and August 2026 HMRC also renamed one file and restructured two
+others. Because the package read HMRC's spreadsheets by fixed row and column
+positions, one more function failed and several returned wrong values
+without an error. This release:
 
-No CRAN policy changes; the cache-to-`tempdir()` redirect introduced in
-0.3.1 is preserved for every example, and every network test continues to
-skip on CRAN via `skip_on_cran()` and `skip_if_offline()`.
+* locates every table by its labels and every column by its header text,
+  and stops with an informative, classed error when a table changes shape;
+* fixes the value errors listed in NEWS.md, including an incorrect stamp
+  duty total, proportions labelled as percentages, dropped rows, and month
+  parsing that failed in non-English locales;
+* wraps every network example in `try()` inside `\donttest{}`, so an
+  unreachable or changed resource prints a message instead of failing the
+  check.
+
+Some returned values change because they were wrong; NEWS.md lists each one.
 
 ## Test environments
 
-* macOS Sequoia 15.6.1, R 4.5.2 (aarch64-apple-darwin20) — local
+* macOS 15 (aarch64-apple-darwin20), R 4.5.2, local:
+  `R CMD check --as-cran --run-donttest`, network available, with the live
+  tests enabled (`NOT_CRAN=true`).
+* Same machine and flags with the network blocked and `NOT_CRAN=false`.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+With network: 0 errors | 0 warnings | 0 notes
+
+With the network blocked: 0 errors | 0 warnings | 1 note. The note is
+"checking for future file timestamps ... unable to verify current time",
+which comes from the check machine being unable to reach a time server, not
+from the package.
 
 ## Downstream dependencies
 
-None — no reverse dependencies.
+None: no reverse dependencies.
 
 ## Notes for CRAN reviewers
 
-* All functions that make network requests are wrapped in `\donttest{}` in
-  examples and `skip_on_cran()` + `skip_if_offline()` in tests.
-* Download URLs for HMRC data files are resolved at runtime via the GOV.UK
-  Content API (`https://www.gov.uk/api/content`) rather than hardcoded, as
-  the underlying asset URLs rotate on each publication cycle.
-* Local caching uses `tools::R_user_dir("hmrc", "cache")` (base R, no
-  additional dependencies). In examples, caching is redirected to
-  `tempdir()` via `options(hmrc.cache_dir = tempdir())` so that no files
-  are written to the user's home filespace.
-* The `lifecycle` import is new in this version; it is used solely to issue
-  one-time-per-session deprecation warnings on the renamed `get_*`
-  aliases.
+* Every function that makes network requests is wrapped in `\donttest{}` and
+  `try()` in examples, and guarded by `skip_on_cran()` and
+  `skip_if_offline()` in tests. Offline unit tests cover the parsing
+  helpers.
+* Download URLs are resolved at runtime via the GOV.UK Content API
+  (`https://www.gov.uk/api/content`) because the underlying asset URLs change
+  with each publication.
+* The cache uses `tools::R_user_dir("hmrc", "cache")`. Examples and tests
+  redirect it to a subdirectory of `tempdir()`, so nothing is written to the
+  user's home filespace.

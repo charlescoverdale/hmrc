@@ -1,29 +1,38 @@
 # hmrc
 
-> Provides functions to download, parse, and tidy statistical data published by 'HM Revenue and Customs' ('HMRC') on 'GOV. Install with `install.packages("hmrc")`.
+> Provides functions to download, parse, and tidy statistical data published by 'HM Revenue and Customs' ('HMRC') on 'GOV.UK'. Install with `install.packages("hmrc")`.
 
 Full API reference (for agents): https://raw.githubusercontent.com/charlescoverdale/hmrc/main/llms-full.txt
 
-Version: 0.3.3. License: MIT.
+Version: 0.4.1. License: MIT.
 
 ## Functions
 
-- [`clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/clear_cache.html): Clear the local HMRC data cache
-- [`get_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/get_corporation_tax.html): Download HMRC Corporation Tax receipts by type
-- [`get_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/get_fuel_duties.html): Download HMRC hydrocarbon oil (fuel duty) receipts
-- [`get_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/get_income_tax_stats.html): Download HMRC Income Tax liabilities by income range
-- [`get_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/get_property_transactions.html): Download monthly UK property transaction counts
-- [`get_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/get_rd_credits.html): Download HMRC R&D tax credit statistics
-- [`get_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/get_stamp_duty.html): Download HMRC stamp duty receipts
-- [`get_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/get_tax_gap.html): Download HMRC tax gap estimates
-- [`get_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/get_tax_receipts.html): Download HMRC tax receipts and National Insurance contributions
-- [`get_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/get_tobacco_duties.html): Download HMRC tobacco duty receipts
-- [`get_vat()`](https://charlescoverdale.github.io/hmrc/reference/get_vat.html): Download HMRC VAT receipts
-- [`list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/list_tax_heads.html): List available tax heads in the HMRC Tax Receipts bulletin
+- [`hmrc_cache_info()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_cache_info.html): Inspect the local HMRC cache
+- [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.html): Download HMRC Capital Gains Tax statistics
+- [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.html): Clear the local HMRC data cache
+- [`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.html): Download HMRC Corporation Tax receipts by type
+- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.html): Download HMRC Creative Industries tax relief statistics
+- [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.html): Download HMRC hydrocarbon oil (fuel duty) receipts
+- [`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.html): Download HMRC Income Tax liabilities by income range
+- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.html): Download HMRC Inheritance Tax liabilities by estate band
+- [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.html): List available tax heads in the HMRC Tax Receipts bulletin
+- [`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.html): Provenance metadata of an `hmrc_tbl`
+- [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.html): Download HMRC Patent Box relief statistics
+- [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.html): Download monthly UK property transaction counts
+- [`hmrc_publications()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_publications.html): Index of HMRC publications known to the package
+- [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.html): Download HMRC R&D tax credit statistics
+- [`hmrc_search()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_search.html): Search the HMRC dataset catalogue
+- [`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.html): Download HMRC stamp duty receipts
+- [`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.html): Download HMRC tax gap estimates
+- [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.html): Download HMRC tax receipts and National Insurance contributions
+- [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.html): Download HMRC tobacco duty receipts
+- [`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.html): Download HMRC VAT receipts
+
+The pre-0.4.0 `get_*()`, `list_tax_heads()` and `clear_cache()` names are deprecated aliases.
 
 ## Documentation
 
 - [Full reference](https://charlescoverdale.github.io/hmrc/reference/)
 - [GitHub](https://github.com/charlescoverdale/hmrc)
 - [CRAN](https://CRAN.R-project.org/package=hmrc)
-

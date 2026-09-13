@@ -8,6 +8,7 @@
 ^pkgdown$
 ^CITATION\.cff$
 ^IMPROVEMENT_PLAN\.md$
+^REVIEW_2026-09-12\.md$
 ^llms-full\.txt$
 ^llms\.txt$
 ^doc$

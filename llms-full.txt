@@ -1,6 +1,6 @@
 # hmrc: full API reference
 
-> Provides functions to download, parse, and tidy statistical data published by 'HM Revenue and Customs' ('HMRC') on 'GOV.UK'.
+> Provides functions to download, parse, and tidy statistical data published by 'HM Revenue and Customs' ('HMRC') on 'GOV.
 
 - Version: 0.4.1
 - Install: `install.packages("hmrc")`
@@ -143,7 +143,7 @@ options(op)
 
 **Download HMRC Creative Industries tax relief statistics**
 
-Downloads and tidies Table 1 (annual time series) of the HMRC Creative Industries Statistics for each of the eight creative-industries reliefs: Film, High-end TV, Animation, Children's TV, Video Games, Theatre, Orchestra, and Museums and Galleries Exhibition. Published annually each August.
+Downloads and tidies Table 1 (annual time series) of the HMRC Creative Industries Statistics for each of the eight creative-industries reliefs: Film, High-end TV, Animation, Children's TV, Video Games, Theatre, Orchestra, and Museums and Galleries Exhibition. Published annually in August or September.
 
 **Usage**
 
@@ -153,7 +153,7 @@ hmrc_creative_industries(sector = NULL, tax_year = NULL, cache = TRUE)
 
 **Arguments**
 
-- `sector`: Character vector or `NULL` (default = all sectors). Valid values: `"film"`, `"high_end_tv"`, `"animation"`, `"childrens_tv"`, `"video_games"`, `"theatre"`, `"orchestra"`, `"museum"`. Any relief HMRC adds to the release later (for example the Audio-Visual and Video Games Expenditure Credits) is included when `sector = NULL`, keyed by a snake_case version of its sheet name.
+- `sector`: Character vector or `NULL` (default = all sectors). Valid values: `"film"`, `"high_end_tv"`, `"animation"`, `"childrens_tv"`, `"video_games"`, `"theatre"`, `"orchestra"`, `"museum"`. Any relief HMRC adds to the release later as its own Table_1_* sheet is included when `sector = NULL`, keyed by a snake_case version of its sheet name.
 - `tax_year`: Character vector or `NULL` (default = all years).
 - `cache`: Logical. Use cached file if available (default `TRUE`).
 
@@ -447,7 +447,7 @@ hmrc_publications("planned")
 
 **Download HMRC R&D tax credit statistics**
 
-Downloads and tidies the HMRC Research and Development Tax Credits Statistics publication, covering the SME R&D Relief and Research and Development Expenditure Credit (RDEC) schemes. Annual data runs from 2000-01 to the most recent financial year, published annually in September.
+Downloads and tidies the HMRC Research and Development Tax Credits Statistics publication, covering the SME R&D Relief and Research and Development Expenditure Credit (RDEC) schemes and, from 2024-25, the merged scheme and Enhanced R&D Intensive Support (ERIS). Annual data runs from 2016-17 to the most recent financial year, published annually in September.
 
 **Usage**
 

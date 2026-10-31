@@ -70,7 +70,7 @@ catalogue <- rbind(
     publication = "Corporation Tax statistics",
     function_name = "hmrc_corporation_tax",
     frequency = "annual",
-    start = "2019-20",
+    start = "2020-21",
     publisher = "HMRC",
     slug = "corporation-tax-statistics-{year}",
     url = "https://www.gov.uk/government/collections/analyses-of-corporation-tax-receipts-and-liabilities",
@@ -118,11 +118,11 @@ catalogue <- rbind(
     publication = "Research and Development Tax Credits Statistics",
     function_name = "hmrc_rd_credits",
     frequency = "annual",
-    start = "2000-01",
+    start = "2016-17",
     publisher = "HMRC",
     slug = "corporate-tax-research-and-development-tax-credit",
     url = "https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit",
-    description = "Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes from 2000-01.",
+    description = "Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes (including ERIS and the merged scheme) from 2016-17.",
     tags = "rd research development credits sme rdec annual"
   ),
   row(

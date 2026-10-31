@@ -121,6 +121,7 @@ NS_COL_MAP <- c(
   "Residential Property Developer Tax"= "residential_property_developer_tax",
   "Energy Profits Levy"               = "energy_profits_levy",
   "Electricity Generators Levy"       = "electricity_generators_levy",
+  "Electricity Generator Levy"        = "electricity_generators_levy",
   "Economic Crime Levy"               = "economic_crime_levy",
   "Bank payroll tax"                  = "bank_payroll_tax",
   "Petroleum Revenue Tax"             = "petroleum_revenue_tax",

@@ -51,9 +51,9 @@ devtools::install_github("charlescoverdale/hmrc")
 | `hmrc_vat()` | Monthly VAT receipts (payments, repayments, import VAT, home VAT) | Apr 1973 onwards |
 | `hmrc_fuel_duties()` | Monthly hydrocarbon oil duty receipts (petrol, diesel, other) | Jan 1990 onwards |
 | `hmrc_tobacco_duties()` | Monthly tobacco duty receipts (cigarettes, cigars, hand-rolling, other) | Jan 1991 onwards |
-| `hmrc_corporation_tax()` | Annual CT receipts by levy (onshore, offshore, Bank Levy, RPDT, EPL, EGL) | 2019-20 onwards |
+| `hmrc_corporation_tax()` | Annual CT receipts by levy (onshore, offshore, Bank Levy, RPDT, EPL, EGL) | 2020-21 onwards (rolling six years) |
 | `hmrc_stamp_duty()` | Annual stamp duty receipts (SDLT, SDRT, stamp duty on documents) | 2003-04 onwards |
-| `hmrc_rd_credits()` | Annual R&D tax credit claims and cost (SME and RDEC schemes) | 2000-01 onwards |
+| `hmrc_rd_credits()` | Annual R&D tax credit claims and cost (SME and RDEC schemes, including ERIS and the merged scheme) | 2016-17 onwards |
 | `hmrc_tax_gap()` | Tax gap by tax and taxpayer group, as a per cent of liabilities and GBP bn | 2005-06 onwards |
 | `hmrc_income_tax_stats()` | Income Tax liabilities by income range (Table 2.5), outturn and projections | Latest outturn year plus projections |
 | `hmrc_property_transactions()` | Monthly residential and non-residential transactions by UK nation | Apr 2005 onwards |
@@ -79,7 +79,7 @@ The pre-0.4.0 `get_*` names continue to work as deprecated aliases; they emit a 
 
 ## Examples
 
-Outputs below are from a live run on 13 September 2026. Every result also prints a short provenance header, shown once in the first example and omitted after that.
+Outputs below are from a live run on 30 September 2026. Every result also prints a short provenance header, shown once in the first example and omitted after that.
 
 ### `hmrc_tax_receipts()`: monthly tax head receipts
 
@@ -89,25 +89,26 @@ library(hmrc)
 hmrc_tax_receipts(tax = "vat", start = "2026-04")
 #> # HMRC tax receipts and NICs (monthly bulletin)
 #> # Source: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
-#> # Fetched 2026-09-13 19:13:10 UTC | Vintage: latest | Cells: cash | Freq: monthly | 4 rows x 4 cols
+#> # Fetched 2026-09-30 15:55:45 UTC | Vintage: latest | Cells: cash | Freq: monthly | 5 rows x 4 cols
 #>
 #>         date tax_head     description receipts_gbp_m
 #> 1 2026-04-01      vat Value Added Tax          18310
 #> 2 2026-05-01      vat Value Added Tax          15950
 #> 3 2026-06-01      vat Value Added Tax          10276
 #> 4 2026-07-01      vat Value Added Tax          20233
+#> 5 2026-08-01      vat Value Added Tax          15874
 
 # Latest month's receipts, ranked by size
 receipts <- hmrc_tax_receipts()
 latest   <- receipts[receipts$date == max(receipts$date), c("date", "tax_head", "receipts_gbp_m")]
 head(latest[order(-latest$receipts_gbp_m), ], 6)
 #>            date        tax_head receipts_gbp_m
-#> 4480 2026-07-01  total_receipts          97999
-#> 4368 2026-07-01 total_paid_over          97476
-#> 2352 2026-07-01      income_tax          40889
-#> 4592 2026-07-01             vat          20233
-#> 3248 2026-07-01      nics_total          19074
-#> 3024 2026-07-01   nics_employer          13185
+#> 4520 2026-08-01  total_receipts          68886
+#> 4407 2026-08-01 total_paid_over          66216
+#> 2373 2026-08-01      income_tax          24330
+#> 3277 2026-08-01      nics_total          16641
+#> 4633 2026-08-01             vat          15874
+#> 3051 2026-08-01   nics_employer          12449
 ```
 
 ---
@@ -127,7 +128,7 @@ m[c("dataset", "source_url", "published_at", "cell_methods", "frequency")]
 #> [1] "https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk"
 #>
 #> $published_at
-#> [1] "2026-08-21 06:00:03 UTC"
+#> [1] "2026-09-22 06:00:07 UTC"
 #>
 #> $cell_methods
 #> [1] "cash"
@@ -256,10 +257,10 @@ iht[iht$estate_band == "Total", c("tax_year", "measure", "value")]
 ```r
 tail(hmrc_patent_box(), 4)
 #>    tax_year companies relief_gbp_m     status
-#> 8   2020-21      1610         1198       <NA>
-#> 9   2021-22      1630         1326       <NA>
-#> 10  2022-23      1640         1449       <NA>
-#> 11  2023-24      1650         1977 projection
+#> 9   2021-22      1635         1317       <NA>
+#> 10  2022-23      1645         1428       <NA>
+#> 11  2023-24      1695         1857       <NA>
+#> 12  2024-25      1735         2283 projection
 ```
 
 ---
@@ -270,11 +271,13 @@ tail(hmrc_patent_box(), 4)
 film <- hmrc_creative_industries(sector = "film")
 tail(film[, c("tax_year", "companies", "productions", "relief_gbp_m", "status")], 4)
 #>    tax_year companies productions relief_gbp_m               status
-#> 15  2020-21       675         800          418              Revised
-#> 16  2021-22       720         870          520              Revised
-#> 17  2022-23       785         955          553 Provisional, revised
-#> 18  2023-24       830         980          534          Provisional
+#> 16  2021-22       725         880          521              Revised
+#> 17  2022-23       810         995          550              Revised
+#> 18  2023-24       815         990          504 Provisional, revised
+#> 19  2024-25       885        1025          702          Provisional
 ```
+
+From 2023-24 the film, TV, animation and video games figures are HMRC's totals across the legacy tax relief and the expenditure credits that replace it (AVEC, the Independent Film Tax Credit and VGEC).
 
 ---
 
@@ -303,15 +306,15 @@ sd[sd$tax_year %in% c("2020-21", "2021-22", "2024-25"), c("tax_year", "type", "r
 ct <- hmrc_corporation_tax()
 ct[ct$tax_year == "2024-25", c("type", "receipts_gbp_m")]
 #>                           type receipts_gbp_m
-#> 6          all_corporate_taxes          97161
-#> 12                   bank_levy           1320
-#> 18              bank_surcharge            974
-#> 24 electricity_generators_levy            749
-#> 30         energy_profits_levy           2857
-#> 36                 offshore_ct           1962
-#> 42                  onshore_ct          89197
-#> 48                        rpdt            102
-#> 54                    total_ct          91159
+#> 5          all_corporate_taxes     96917.4772
+#> 11                   bank_levy      1319.9804
+#> 17              bank_surcharge       973.8726
+#> 23 electricity_generators_levy       748.8566
+#> 29         energy_profits_levy      2857.1898
+#> 35                 offshore_ct      1962.1107
+#> 41                  onshore_ct     88953.0274
+#> 47                        rpdt       102.4398
+#> 53                    total_ct     90915.1381
 ```
 
 ---
@@ -320,15 +323,17 @@ ct[ct$tax_year == "2024-25", c("type", "receipts_gbp_m")]
 
 ```r
 rd <- hmrc_rd_credits(measure = "amount_gbp_m", scheme = c("sme", "rdec"))
-rd[rd$tax_year %in% c("2021-22", "2022-23", "2023-24"), c("tax_year", "scheme", "value", "status")]
+rd[rd$tax_year %in% c("2022-23", "2023-24", "2024-25"), c("tax_year", "scheme", "value", "status")]
 #>    tax_year scheme value                status
-#> 22  2021-22   rdec  2980  Provisional, Revised
-#> 23  2022-23   rdec  3245  Provisional, Revised
-#> 24  2023-24   rdec  4405 Provisional, Uplifted
-#> 46  2021-22    sme  4620  Provisional, Revised
-#> 47  2022-23    sme  4440  Provisional, Revised
-#> 48  2023-24    sme  3145 Provisional, Uplifted   # SME rates cut from April 2023
+#> 7   2022-23   rdec  3245  Provisional, Revised
+#> 8   2023-24   rdec  4605  Provisional, Revised
+#> 9   2024-25   rdec  5925 Provisional, Uplifted   # includes the merged scheme
+#> 16  2022-23    sme  4515  Provisional, Revised
+#> 17  2023-24    sme  3190  Provisional, Revised   # SME rates cut from April 2023
+#> 18  2024-25    sme  2275 Provisional, Uplifted   # includes ERIS
 ```
+
+Accounting periods from 1 April 2024 fall under the merged scheme and ERIS. HMRC reports the merged scheme within its RDEC total and ERIS within its SME total, so `rdec` and `sme` remain comparable across the change.
 
 ---
 
@@ -429,7 +434,7 @@ This package queries the [GOV.UK Content API](https://content-api.publishing.ser
 - **Suppressed cells.** HMRC suppresses cells where small sample sizes risk identifying taxpayers (`[c]`) or where the value is structurally absent (`[z]` for IHT estates below the nil-rate band). These return `NA`.
 - **Rolling windows.** HMRC's monthly receipts table is a rolling window (currently April 2017 onwards) and the Corporation Tax table covers the latest six years. Older periods drop out when HMRC rolls the window forward.
 - **Publication lag.** Inheritance Tax statistics are published about two years after the year of death (latest is 2023-24 deaths, published July 2026). This package returns the latest published year; older years are not exposed.
-- **Slug churn.** A handful of HMRC publications change their landing-page slug on each release (e.g. `corporation-tax-statistics-2025`, `creative-industries-statistics-august-2025`). The package sweeps recent candidate slugs; if HMRC moves to a substantially different naming scheme the package will fail loudly until updated.
+- **Slug churn.** A handful of HMRC publications change their landing-page slug on each release (e.g. `corporation-tax-statistics-2026`, `creative-industries-statistics-september-2026`). The package sweeps recent candidate slugs; if HMRC moves to a substantially different naming scheme the package will fail loudly until updated.
 - **Network on every call.** Fetchers need an internet connection to check the GOV.UK Content API for the current edition, even when the file is already cached.
 - **Scope.** This package wraps published HMRC tabular statistics. It does not provide microdata access (the Survey of Personal Incomes public use tape is distributed by the [UK Data Service](https://ukdataservice.ac.uk/)) and does not implement microsimulation (see UKMOD or PolicyEngine UK).
 

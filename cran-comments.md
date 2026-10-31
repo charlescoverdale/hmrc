@@ -10,8 +10,8 @@ check page since 2026-08-25. The cause was upstream: HMRC retitled a table
 in its Hydrocarbon Oils Bulletin, so the `hmrc_fuel_duties()` example could
 no longer locate it.
 
-Between June and August 2026 HMRC also renamed one file and restructured two
-others. Because the package read HMRC's spreadsheets by fixed row and column
+Between June and September 2026 HMRC also renamed one file and restructured
+several others. Because the package read HMRC's spreadsheets by fixed row and column
 positions, one more function failed and several returned wrong values
 without an error. This release:
 
@@ -35,12 +35,13 @@ Some returned values change because they were wrong; NEWS.md lists each one.
 
 ## R CMD check results
 
-With network: 0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 1 note, with the network available and with it
+blocked. The note is "checking for future file timestamps ... unable to
+verify current time", which comes from the check machine being unable to
+reach a time server, not from the package.
 
-With the network blocked: 0 errors | 0 warnings | 1 note. The note is
-"checking for future file timestamps ... unable to verify current time",
-which comes from the check machine being unable to reach a time server, not
-from the package.
+The last local run was on 2026-09-30, against the HMRC editions published
+between 17 and 30 September 2026.
 
 ## Downstream dependencies
 

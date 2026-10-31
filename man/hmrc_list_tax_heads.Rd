@@ -28,11 +28,11 @@ hmrc_list_tax_heads()
 
 }
 \seealso{
-Other infrastructure: 
-\code{\link{hmrc_cache_info}()},
-\code{\link{hmrc_clear_cache}()},
-\code{\link{hmrc_meta}()},
-\code{\link{hmrc_publications}()},
-\code{\link{hmrc_search}()}
+Other infrastructure:
+\code{\link[=hmrc_cache_info]{hmrc_cache_info()}},
+\code{\link[=hmrc_clear_cache]{hmrc_clear_cache()}},
+\code{\link[=hmrc_meta]{hmrc_meta()}},
+\code{\link[=hmrc_publications]{hmrc_publications()}},
+\code{\link[=hmrc_search]{hmrc_search()}}
 }
 \concept{infrastructure}

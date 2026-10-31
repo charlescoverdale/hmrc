@@ -13,7 +13,7 @@
 #' - [hmrc_tax_gap()]: tax gap estimates by tax and taxpayer group (2005-06 onwards)
 #' - [hmrc_stamp_duty()]: annual stamp duty receipts (SDLT, SDRT, 2003-04 onwards)
 #' - [hmrc_vat()]: monthly VAT receipts breakdown (April 1973 onwards)
-#' - [hmrc_rd_credits()]: annual R&D tax credit statistics (2000-01 onwards)
+#' - [hmrc_rd_credits()]: annual R&D tax credit statistics (2016-17 onwards)
 #' - [hmrc_fuel_duties()]: monthly fuel duty receipts (January 1990 onwards)
 #' - [hmrc_tobacco_duties()]: monthly tobacco duty receipts (January 1991 onwards)
 #' - [hmrc_corporation_tax()]: annual Corporation Tax receipts by type

@@ -4,14 +4,14 @@
 #' Industries Statistics for each of the eight creative-industries reliefs:
 #' Film, High-end TV, Animation, Children's TV, Video Games, Theatre,
 #' Orchestra, and Museums and Galleries Exhibition. Published annually
-#' each August.
+#' in August or September.
 #'
 #' @param sector Character vector or `NULL` (default = all sectors).
 #'   Valid values: `"film"`, `"high_end_tv"`, `"animation"`,
 #'   `"childrens_tv"`, `"video_games"`, `"theatre"`, `"orchestra"`,
-#'   `"museum"`. Any relief HMRC adds to the release later (for example the
-#'   Audio-Visual and Video Games Expenditure Credits) is included when
-#'   `sector = NULL`, keyed by a snake_case version of its sheet name.
+#'   `"museum"`. Any relief HMRC adds to the release later as its own
+#'   `Table_1_*` sheet is included when `sector = NULL`, keyed by a
+#'   snake_case version of its sheet name.
 #' @param tax_year Character vector or `NULL` (default = all years).
 #' @param cache Logical. Use cached file if available (default `TRUE`).
 #'
@@ -36,6 +36,14 @@
 #' `productions`, video games track `productions`, theatre tracks
 #' `claims`/`productions`, museums track exhibitions, etc.); columns absent
 #' from a sector's table are returned as `NA`.
+#'
+#' From the September 2026 edition the film, TV, animation and video games
+#' tables report the legacy tax relief alongside the expenditure credits that
+#' replace it: the Audio-Visual Expenditure Credit (AVEC), the Independent
+#' Film Tax Credit (IFTC) and the Video Games Expenditure Credit (VGEC). For
+#' those sectors this function returns HMRC's "total" columns, which cover
+#' the legacy relief and the credits together and are the columns HMRC says
+#' to use when comparing years. The split by relief type is not returned.
 #'
 #' @source
 #' <https://www.gov.uk/government/collections/creative-industries-statistics>
@@ -152,7 +160,8 @@ parse_creative_industries <- function(path) {
 
     hdr <- find_row(raw, "^year$")[1]
     if (is.na(hdr)) next
-    idx <- match_columns(unlist(raw[hdr, ]), CREATIVE_COLS, pub,
+    idx <- match_columns(creative_total_header(unlist(raw[hdr, ])),
+                         CREATIVE_COLS, pub,
                          optional = c("companies", "claims", "productions", "status"))
 
     years <- parse_tax_year(raw[[1]])
@@ -190,6 +199,20 @@ parse_creative_industries <- function(path) {
   out <- out[order(out$sector, out$tax_year), ]
   rownames(out) <- NULL
   out
+}
+
+#' Keep only the all-reliefs columns where a sheet splits by relief type
+#'
+#' Sheets that carry an expenditure credit repeat each measure per relief
+#' ("Number of companies: tax relief", "...: AVEC", "...: total"). The
+#' "total" columns are the comparable series, so the per-relief columns are
+#' blanked before matching. Sheets without a split are returned unchanged.
+#' @noRd
+creative_total_header <- function(header) {
+  h <- clean_header(header)
+  if (!any(grepl(":\\s*total$", h, ignore.case = TRUE))) return(h)
+  h[grepl(":", h, fixed = TRUE) & !grepl(":\\s*total$", h, ignore.case = TRUE)] <- ""
+  h
 }
 
 #' Name a character vector (base equivalent of stats::setNames)

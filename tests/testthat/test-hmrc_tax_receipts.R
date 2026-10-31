@@ -61,6 +61,8 @@ test_that("hmrc_tax_receipts() returns every mapped head", {
   expect_true(all(c("total_paid_over", "total_receipts", "income_tax",
                     "vat", "nics_total") %in% out$tax_head))
   expect_equal(length(unique(out$tax_head)), nrow(hmrc_list_tax_heads()))
+  # A relabelled column must keep its documented key, not get an auto key
+  expect_setequal(unique(out$tax_head), hmrc_list_tax_heads()$tax_head)
   vat <- out$receipts_gbp_m[out$tax_head == "vat"]
   expect_false(anyNA(vat))
 })

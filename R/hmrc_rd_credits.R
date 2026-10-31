@@ -2,8 +2,9 @@
 #'
 #' Downloads and tidies the HMRC Research and Development Tax Credits
 #' Statistics publication, covering the SME R&D Relief and Research and
-#' Development Expenditure Credit (RDEC) schemes. Annual data runs from
-#' 2000-01 to the most recent financial year, published annually in September.
+#' Development Expenditure Credit (RDEC) schemes and, from 2024-25, the merged
+#' scheme and Enhanced R&D Intensive Support (ERIS). Annual data runs from
+#' 2016-17 to the most recent financial year, published annually in September.
 #'
 #' @param scheme Character vector or `NULL` (default = all schemes).
 #'   Valid values: `"sme"`, `"rdec"`, `"total"`.
@@ -16,11 +17,18 @@
 #'   `"Unchanged"`, `"Provisional, Revised"`, `"Provisional, Uplifted"`).
 #'
 #' @details
-#' Data before 2003-04 covers only the SME scheme (RDEC was introduced in
-#' 2002). Figures for the most recent years are provisional and subject
-#' to revision as late claims are processed; the `status` column carries
-#' HMRC's label. `rdec` is HMRC's "LC & RDEC Total" column and `total` is
-#' HMRC's all-schemes total.
+#' Figures for the most recent years are provisional and subject to revision
+#' as late claims are processed; the `status` column carries HMRC's label.
+#'
+#' For accounting periods beginning on or after 1 April 2024 the SME and RDEC
+#' schemes were replaced by the merged scheme and ERIS. HMRC reports these
+#' inside the existing groupings, so the series stay comparable over time:
+#' `sme` is HMRC's "SME Total" column, which includes SME intensives and
+#' ERIS; `rdec` is HMRC's "RDEC & Merged RDEC Total" column ("LC & RDEC
+#' Total" in editions before September 2026), which includes merged-scheme
+#' claims by large companies and SMEs; and `total` is HMRC's all-schemes
+#' total. The merged scheme and ERIS are not yet returned as separate
+#' schemes.
 #'
 #' @source
 #' <https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit>
@@ -91,9 +99,13 @@ hmrc_rd_credits <- function(scheme  = NULL,
 
 # -- Internal parser -----------------------------------------------------------
 
+# The RDEC total was headed "LC & RDEC Total" until the September 2026
+# edition, which added the merged scheme: "RDEC & Merged RDEC Total".
+RD_RDEC_TOTAL <- "^(lc (&|and) rdec|rdec (&|and) merged rdec) total$"
+
 RD_DESC <- c(
-  sme   = "SME R&D Relief",
-  rdec  = "R&D Expenditure Credit (RDEC)",
+  sme   = "SME R&D Relief and ERIS",
+  rdec  = "R&D Expenditure Credit (RDEC) and merged scheme",
   total = "All R&D schemes"
 )
 
@@ -101,12 +113,12 @@ RD_SHEETS <- list(
   claims = list(
     sheet = "RD1",
     cols  = c(status = "^status$", sme = "^sme total$",
-              rdec = "^lc (&|and) rdec total$", total = "^total claims$")
+              rdec = RD_RDEC_TOTAL, total = "^total claims$")
   ),
   amount_gbp_m = list(
     sheet = "RD2",
     cols  = c(status = "^status$", sme = "^sme total$",
-              rdec = "^lc (&|and) rdec total$", total = "^total cost")
+              rdec = RD_RDEC_TOTAL, total = "^total cost")
   )
 )
 

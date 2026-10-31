@@ -21,7 +21,7 @@ runtime via the GOV.UK Content API, so data is always current.
 \item \code{\link[=hmrc_tax_gap]{hmrc_tax_gap()}}: tax gap estimates by tax and taxpayer group (2005-06 onwards)
 \item \code{\link[=hmrc_stamp_duty]{hmrc_stamp_duty()}}: annual stamp duty receipts (SDLT, SDRT, 2003-04 onwards)
 \item \code{\link[=hmrc_vat]{hmrc_vat()}}: monthly VAT receipts breakdown (April 1973 onwards)
-\item \code{\link[=hmrc_rd_credits]{hmrc_rd_credits()}}: annual R&D tax credit statistics (2000-01 onwards)
+\item \code{\link[=hmrc_rd_credits]{hmrc_rd_credits()}}: annual R&D tax credit statistics (2016-17 onwards)
 \item \code{\link[=hmrc_fuel_duties]{hmrc_fuel_duties()}}: monthly fuel duty receipts (January 1990 onwards)
 \item \code{\link[=hmrc_tobacco_duties]{hmrc_tobacco_duties()}}: monthly tobacco duty receipts (January 1991 onwards)
 \item \code{\link[=hmrc_corporation_tax]{hmrc_corporation_tax()}}: annual Corporation Tax receipts by type
@@ -67,6 +67,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Charles Coverdale \email{charlesfcoverdale@gmail.com}
+
+Authors:
+\itemize{
+  \item Charles Coverdale \email{charlesfcoverdale@gmail.com}
+}
 
 }
 \concept{HMRC}

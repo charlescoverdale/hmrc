@@ -2,9 +2,10 @@
 
 Downloads and tidies the HMRC Research and Development Tax Credits
 Statistics publication, covering the SME R&D Relief and Research and
-Development Expenditure Credit (RDEC) schemes. Annual data runs from
-2000-01 to the most recent financial year, published annually in
-September.
+Development Expenditure Credit (RDEC) schemes and, from 2024-25, the
+merged scheme and Enhanced R&D Intensive Support (ERIS). Annual data
+runs from 2016-17 to the most recent financial year, published annually
+in September.
 
 ## Usage
 
@@ -40,11 +41,19 @@ An `hmrc_tbl` with columns `tax_year`, `scheme`, `description`,
 
 ## Details
 
-Data before 2003-04 covers only the SME scheme (RDEC was introduced in
-2002). Figures for the most recent years are provisional and subject to
+Figures for the most recent years are provisional and subject to
 revision as late claims are processed; the `status` column carries
-HMRC's label. `rdec` is HMRC's "LC & RDEC Total" column and `total` is
-HMRC's all-schemes total.
+HMRC's label.
+
+For accounting periods beginning on or after 1 April 2024 the SME and
+RDEC schemes were replaced by the merged scheme and ERIS. HMRC reports
+these inside the existing groupings, so the series stay comparable over
+time: `sme` is HMRC's "SME Total" column, which includes SME intensives
+and ERIS; `rdec` is HMRC's "RDEC & Merged RDEC Total" column ("LC & RDEC
+Total" in editions before September 2026), which includes merged-scheme
+claims by large companies and SMEs; and `total` is HMRC's all-schemes
+total. The merged scheme and ERIS are not yet returned as separate
+schemes.
 
 ## See also
 
@@ -73,25 +82,25 @@ try({
   tail(rd)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [371ms]
+#> ✔ Resolving download URL from GOV.UK Content API [173ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [507ms]
+#> ✔ Downloading data file [843ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [32ms]
+#> ✔ Parsing data [31ms]
 #> 
 #> # R&D Tax Credits Statistics
 #> # Source: https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit
-#> # Fetched 2026-09-13 19:24:24 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 6 rows x 6 cols
+#> # Fetched 2026-11-01 14:05:19 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 6 rows x 6 cols
 #> 
 #>    tax_year scheme     description      measure value                status
-#> 67  2018-19  total All R&D schemes amount_gbp_m  6310             Unchanged
-#> 68  2019-20  total All R&D schemes amount_gbp_m  6890             Unchanged
-#> 69  2020-21  total All R&D schemes amount_gbp_m  6855               Revised
-#> 70  2021-22  total All R&D schemes amount_gbp_m  7600  Provisional, Revised
-#> 71  2022-23  total All R&D schemes amount_gbp_m  7690  Provisional, Revised
-#> 72  2023-24  total All R&D schemes amount_gbp_m  7555 Provisional, Uplifted
+#> 22  2019-20  total All R&D schemes amount_gbp_m  6890             Unchanged
+#> 23  2020-21  total All R&D schemes amount_gbp_m  6855             Unchanged
+#> 24  2021-22  total All R&D schemes amount_gbp_m  7680               Revised
+#> 25  2022-23  total All R&D schemes amount_gbp_m  7760  Provisional, Revised
+#> 26  2023-24  total All R&D schemes amount_gbp_m  7795  Provisional, Revised
+#> 27  2024-25  total All R&D schemes amount_gbp_m  8200 Provisional, Uplifted
 options(op)
 # }
 ```

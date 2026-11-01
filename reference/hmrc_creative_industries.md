@@ -3,8 +3,8 @@
 Downloads and tidies Table 1 (annual time series) of the HMRC Creative
 Industries Statistics for each of the eight creative-industries reliefs:
 Film, High-end TV, Animation, Children's TV, Video Games, Theatre,
-Orchestra, and Museums and Galleries Exhibition. Published annually each
-August.
+Orchestra, and Museums and Galleries Exhibition. Published annually in
+August or September.
 
 ## Usage
 
@@ -23,9 +23,9 @@ hmrc_creative_industries(sector = NULL, tax_year = NULL, cache = TRUE)
   Character vector or `NULL` (default = all sectors). Valid values:
   `"film"`, `"high_end_tv"`, `"animation"`, `"childrens_tv"`,
   `"video_games"`, `"theatre"`, `"orchestra"`, `"museum"`. Any relief
-  HMRC adds to the release later (for example the Audio-Visual and Video
-  Games Expenditure Credits) is included when `sector = NULL`, keyed by
-  a snake_case version of its sheet name.
+  HMRC adds to the release later as its own `Table_1_*` sheet is
+  included when `sector = NULL`, keyed by a snake_case version of its
+  sheet name.
 
 - tax_year:
 
@@ -78,6 +78,15 @@ Sector tables differ slightly in their column set (films track
 `claims`/`productions`, museums track exhibitions, etc.); columns absent
 from a sector's table are returned as `NA`.
 
+From the September 2026 edition the film, TV, animation and video games
+tables report the legacy tax relief alongside the expenditure credits
+that replace it: the Audio-Visual Expenditure Credit (AVEC), the
+Independent Film Tax Credit (IFTC) and the Video Games Expenditure
+Credit (VGEC). For those sectors this function returns HMRC's "total"
+columns, which cover the legacy relief and the credits together and are
+the columns HMRC says to use when comparing years. The split by relief
+type is not returned.
+
 ## See also
 
 Other data fetchers:
@@ -105,41 +114,35 @@ try({
   tail(film)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✖ Resolving download URL from GOV.UK Content API [610ms]
+#> ✖ Resolving download URL from GOV.UK Content API [246ms]
 #> 
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✖ Resolving download URL from GOV.UK Content API [349ms]
-#> 
-#> ℹ Resolving download URL from GOV.UK Content API
-#> ✖ Resolving download URL from GOV.UK Content API [355ms]
-#> 
-#> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [118ms]
+#> ✔ Resolving download URL from GOV.UK Content API [186ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [499ms]
+#> ✔ Downloading data file [664ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [93ms]
+#> ✔ Parsing data [108ms]
 #> 
 #> # Creative Industries tax relief statistics (Table 1)
-#> # Source: https://www.gov.uk/government/statistics/creative-industries-statistics-august-2025
-#> # Fetched 2026-09-13 19:24:17 UTC | Vintage: latest | Cells: accruals | Freq: annual | 6 rows x 7 cols
+#> # Source: https://www.gov.uk/government/statistics/creative-industries-statistics-september-2026
+#> # Fetched 2026-11-01 14:05:10 UTC | Vintage: latest | Cells: accruals | Freq: annual | 6 rows x 7 cols
 #> 
 #>    sector tax_year companies claims productions relief_gbp_m
-#> 13   film  2018-19       745    830         865          584
 #> 14   film  2019-20       830    950         955          627
 #> 15   film  2020-21       675    760         800          418
-#> 16   film  2021-22       720    815         870          520
-#> 17   film  2022-23       785    880         955          553
-#> 18   film  2023-24       830    960         980          534
+#> 16   film  2021-22       725    820         880          521
+#> 17   film  2022-23       810    905         995          550
+#> 18   film  2023-24       815    945         990          504
+#> 19   film  2024-25       885   1145        1025          702
 #>                  status
-#> 13            Unchanged
 #> 14            Unchanged
-#> 15              Revised
+#> 15            Unchanged
 #> 16              Revised
-#> 17 Provisional, revised
-#> 18          Provisional
+#> 17              Revised
+#> 18 Provisional, revised
+#> 19          Provisional
 options(op)
 # }
 ```

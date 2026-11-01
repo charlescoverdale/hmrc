@@ -29,7 +29,7 @@ current.
   monthly VAT receipts breakdown (April 1973 onwards)
 
 - [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md):
-  annual R&D tax credit statistics (2000-01 onwards)
+  annual R&D tax credit statistics (2016-17 onwards)
 
 - [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md):
   monthly fuel duty receipts (January 1990 onwards)
@@ -96,3 +96,7 @@ Useful links:
 ## Author
 
 **Maintainer**: Charles Coverdale <charlesfcoverdale@gmail.com>
+
+Authors:
+
+- Charles Coverdale <charlesfcoverdale@gmail.com>

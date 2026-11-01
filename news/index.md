@@ -36,6 +36,14 @@ and removes the example error reported by CRAN’s `--run-donttest` check.
 - [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md)
   now returns `productions` for high-end TV, animation and children’s
   TV, which label the column “Number of programmes”.
+- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md):
+  the September 2026 edition splits the film, high-end TV, animation,
+  children’s TV and video games tables into the legacy tax relief and
+  the expenditure credits that replace it (AVEC, the Independent Film
+  Tax Credit and VGEC). The function now returns HMRC’s “total” columns
+  for those sectors. Without this it would have returned the legacy
+  relief alone (GBP 131m for film in 2024-25 against a total of GBP
+  702m).
 - Monthly fetchers
   ([`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md),
   [`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md),
@@ -58,9 +66,18 @@ and removes the example error reported by CRAN’s `--run-donttest` check.
   header text instead of fixed rows and positions, and fails with a
   classed `hmrc_error_schema` error naming the missing column when HMRC
   changes a layout.
-  [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md)
-  is ready for the merged-scheme columns expected in the September 2026
-  release.
+- [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md)
+  reads the September 2026 edition, the first to cover the merged scheme
+  and Enhanced R&D Intensive Support (ERIS). HMRC renamed the RDEC total
+  to “RDEC & Merged RDEC Total” and cut the tables back to start in
+  2016-17 (previously 2000-01). `rdec` now includes merged-scheme claims
+  and `sme` includes ERIS, as HMRC reports them, and the `description`
+  labels say so. The merged scheme and ERIS are not yet returned as
+  separate schemes.
+- [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md):
+  HMRC relabelled “Electricity Generators Levy” as “Electricity
+  Generator Levy” in the September 2026 bulletin. The series keeps its
+  `electricity_generators_levy` identifier.
 
 ### Additions
 

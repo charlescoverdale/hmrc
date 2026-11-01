@@ -76,17 +76,17 @@ try({
   hmrc_patent_box()
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [119ms]
+#> ✔ Resolving download URL from GOV.UK Content API [175ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [170ms]
+#> ✔ Downloading data file [501ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [13ms]
+#> ✔ Parsing data [14ms]
 #> 
 #> # Patent Box reliefs statistics (Table 1)
 #> # Source: https://www.gov.uk/government/statistics/patent-box-reliefs-statistics
-#> # Fetched 2026-09-13 19:24:22 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 11 rows x 4 cols
+#> # Fetched 2026-11-01 14:05:16 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 12 rows x 4 cols
 #> 
 #>    tax_year companies relief_gbp_m     status
 #> 1   2013-14       835          376       <NA>
@@ -97,9 +97,10 @@ try({
 #> 6   2018-19      1575         1164       <NA>
 #> 7   2019-20      1600         1240       <NA>
 #> 8   2020-21      1610         1198       <NA>
-#> 9   2021-22      1630         1326       <NA>
-#> 10  2022-23      1640         1449       <NA>
-#> 11  2023-24      1650         1977 projection
+#> 9   2021-22      1635         1317       <NA>
+#> 10  2022-23      1645         1428       <NA>
+#> 11  2023-24      1695         1857       <NA>
+#> 12  2024-25      1735         2283 projection
 options(op)
 # }
 ```

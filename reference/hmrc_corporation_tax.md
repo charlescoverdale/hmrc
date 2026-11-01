@@ -58,28 +58,25 @@ try({
   ct[ct$type == "all_corporate_taxes", ]
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✖ Resolving download URL from GOV.UK Content API [514ms]
-#> 
-#> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [117ms]
+#> ✔ Resolving download URL from GOV.UK Content API [177ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [177ms]
+#> ✔ Downloading data file [940ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [46ms]
+#> ✔ Parsing data [66ms]
 #> 
 #> # Corporation Tax statistics
-#> # Source: https://www.gov.uk/government/statistics/corporation-tax-statistics-2025
-#> # Fetched 2026-09-13 19:24:15 UTC | Vintage: latest | Cells: cash | Freq: annual | 6 rows x 4 cols
+#> # Source: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+#> # Fetched 2026-11-01 14:05:08 UTC | Vintage: latest | Cells: cash | Freq: annual | 6 rows x 4 cols
 #> 
 #>   tax_year                type         description receipts_gbp_m
-#> 1  2019-20 all_corporate_taxes All Corporate Taxes          66025
-#> 2  2020-21 all_corporate_taxes All Corporate Taxes          54238
-#> 3  2021-22 all_corporate_taxes All Corporate Taxes          67548
-#> 4  2022-23 all_corporate_taxes All Corporate Taxes          84595
-#> 5  2023-24 all_corporate_taxes All Corporate Taxes          93675
-#> 6  2024-25 all_corporate_taxes All Corporate Taxes          97161
+#> 1  2020-21 all_corporate_taxes All Corporate Taxes       54238.08
+#> 2  2021-22 all_corporate_taxes All Corporate Taxes       67548.22
+#> 3  2022-23 all_corporate_taxes All Corporate Taxes       84595.59
+#> 4  2023-24 all_corporate_taxes All Corporate Taxes       93694.90
+#> 5  2024-25 all_corporate_taxes All Corporate Taxes       96917.48
+#> 6  2025-26 all_corporate_taxes All Corporate Taxes      100410.65
 options(op)
 # }
 ```

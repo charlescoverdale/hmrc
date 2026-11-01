@@ -85,7 +85,7 @@ hmrc_publications()
 #> 23                                        Tax Relief Statistics catalogue
 #>                 function_name frequency   start    publisher
 #> 1          hmrc_capital_gains    annual 1987-88         HMRC
-#> 2        hmrc_corporation_tax    annual 2019-20         HMRC
+#> 2        hmrc_corporation_tax    annual 2020-21         HMRC
 #> 3    hmrc_creative_industries    annual 2006-07         HMRC
 #> 4           hmrc_tax_receipts   monthly 2017-04         HMRC
 #> 5            hmrc_fuel_duties   monthly 1990-01         HMRC
@@ -94,7 +94,7 @@ hmrc_publications()
 #> 8                hmrc_tax_gap    annual 2005-06         HMRC
 #> 9  hmrc_property_transactions   monthly 2005-04         HMRC
 #> 10            hmrc_patent_box    annual 2013-14         HMRC
-#> 11            hmrc_rd_credits    annual 2000-01         HMRC
+#> 11            hmrc_rd_credits    annual 2016-17         HMRC
 #> 12        hmrc_list_tax_heads    static    <NA> hmrc package
 #> 13        hmrc_tobacco_duties   monthly 1991-01         HMRC
 #> 14            hmrc_stamp_duty    annual 2003-04         HMRC
@@ -142,7 +142,7 @@ hmrc_publications()
 #> 8                     Tax gap by tax, taxpayer group and component, as a per cent of liabilities and in GBP bn, from 2005-06 (Tables 1.1 and 1.2).
 #> 9                   Monthly residential and non-residential property transactions for England, Scotland, Wales, NI, and UK total, from April 2005.
 #> 10                                                                                           Annual Patent Box election counts and relief claimed.
-#> 11                                                         Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes from 2000-01.
+#> 11                  Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes (including ERIS and the merged scheme) from 2016-17.
 #> 12                                                Static reference table mapping tax head identifiers used in hmrc_tax_receipts() to descriptions.
 #> 13                                           Monthly tobacco duty receipts by product (cigarettes, cigars, hand-rolling, other) from January 1991.
 #> 14                    Annual Stamp Duty Land Tax, Stamp Duty Reserve Tax and stamp duty on documents, with share and overall totals, from 2003-04.

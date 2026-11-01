@@ -163,7 +163,8 @@ tail(sd[, c("tax_year", "type", "receipts_gbp_m")], 6)
 
 [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md)
 returns annual statistics on R&D tax credit claims and their cost by
-scheme (SME R&D Relief and RDEC) from 2000-01.
+scheme (SME R&D Relief and RDEC) from 2016-17. From 2024-25 the SME
+group includes ERIS and the RDEC group includes the merged scheme.
 
 ``` r
 

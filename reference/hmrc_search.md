@@ -84,12 +84,12 @@ hmrc_search(implemented = TRUE, frequency = "annual")
 #> 9                                 Measuring Tax Gaps             hmrc_tax_gap
 #>   frequency   start
 #> 1    annual 1987-88
-#> 2    annual 2019-20
+#> 2    annual 2020-21
 #> 3    annual 2006-07
 #> 4    annual 2023-24
 #> 5    annual 2023-24
 #> 6    annual 2013-14
-#> 7    annual 2000-01
+#> 7    annual 2016-17
 #> 8    annual 2003-04
 #> 9    annual 2005-06
 #>                                                                                                                                       description
@@ -99,7 +99,7 @@ hmrc_search(implemented = TRUE, frequency = "annual")
 #> 4                  Income Tax payers, total income, liability and average rate by income range (Table 2.5): latest outturn year plus projections.
 #> 5                                 Estates, tax due, average tax and effective rate by net-estate band for the latest year of death (Table 12.1a).
 #> 6                                                                                           Annual Patent Box election counts and relief claimed.
-#> 7                                                         Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes from 2000-01.
+#> 7                  Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes (including ERIS and the merged scheme) from 2016-17.
 #> 8                    Annual Stamp Duty Land Tax, Stamp Duty Reserve Tax and stamp duty on documents, with share and overall totals, from 2003-04.
 #> 9                    Tax gap by tax, taxpayer group and component, as a per cent of liabilities and in GBP bn, from 2005-06 (Tables 1.1 and 1.2).
 

@@ -79,17 +79,17 @@ try({
   head(mpt)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [481ms]
+#> ✔ Resolving download URL from GOV.UK Content API [325ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [160ms]
+#> ✔ Downloading data file [619ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [108ms]
+#> ✔ Parsing data [134ms]
 #> 
 #> # Monthly UK property transactions
 #> # Source: https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above
-#> # Fetched 2026-09-13 19:24:22 UTC | Vintage: latest | Cells: counts | Freq: monthly | 6 rows x 5 cols
+#> # Fetched 2026-11-01 14:05:17 UTC | Vintage: latest | Cells: counts | Freq: monthly | 6 rows x 5 cols
 #> 
 #>         date  nation        type transactions provisional
 #> 1 2025-01-01 england residential        70030       FALSE

@@ -514,7 +514,7 @@ A `CITATION.cff` file is also provided at the repo root for the GitHub citation 
 | [`ons`](https://github.com/charlescoverdale/ons) | UK Office for National Statistics data |
 | [`obr`](https://github.com/charlescoverdale/obr) | Office for Budget Responsibility fiscal forecasts |
 | [`boe`](https://github.com/charlescoverdale/boe) | Bank of England data |
-| [`ukhousing`](https://github.com/charlescoverdale/ukhousing) | UK Land Registry, EPC, and planning data |
+| [`ukhousing`](https://github.com/charlescoverdale/ukhousing) | UK Land Registry and planning data |
 | [`ato`](https://github.com/charlescoverdale/ato) | Australian Taxation Office data (counterpart) |
 | [`inflateR`](https://github.com/charlescoverdale/inflateR) | Inflation adjustment for UK price series |
 | [`inflationkit`](https://github.com/charlescoverdale/inflationkit) | Inflation analysis (decomposition, persistence, Phillips curve) |

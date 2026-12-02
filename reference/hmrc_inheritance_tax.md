@@ -76,17 +76,17 @@ try({
   iht[iht$estate_band == "Total", ]
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [182ms]
+#> ✔ Resolving download URL from GOV.UK Content API [636ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [653ms]
+#> ✔ Downloading data file [664ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [17ms]
+#> ✔ Parsing data [18ms]
 #> 
 #> # Inheritance Tax liabilities statistics (Table 12.1a)
 #> # Source: https://www.gov.uk/government/statistics/inheritance-tax-liabilities-statistics
-#> # Fetched 2026-11-01 14:05:14 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 5 rows x 5 cols
+#> # Fetched 2026-12-02 20:22:53 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 5 rows x 5 cols
 #> 
 #>    tax_year estate_band_lower_gbp estate_band            measure  value
 #> 91  2023-24                    NA       Total        avg_tax_gbp 231000

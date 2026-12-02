@@ -2,6 +2,8 @@
 
 ## hmrc 0.4.1
 
+CRAN release: 2026-11-01
+
 HMRC changed the layout or file names of several publications between
 June and August 2026. This release repairs every fetcher against the
 current editions, fixes value errors that were returned without warning,

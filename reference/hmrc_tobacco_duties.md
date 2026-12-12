@@ -66,17 +66,17 @@ try({
   head(tob)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [177ms]
+#> ✔ Resolving download URL from GOV.UK Content API [574ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [178ms]
+#> ✔ Downloading data file [762ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [58ms]
+#> ✔ Parsing data [54ms]
 #> 
 #> # Tobacco Bulletin
 #> # Source: https://www.gov.uk/government/statistics/tobacco-bulletin
-#> # Fetched 2026-12-12 15:53:19 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 5 cols
+#> # Fetched 2026-12-12 16:37:13 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 5 cols
 #> 
 #>         date    product description receipts_gbp_m provisional
 #> 1 2024-01-01 cigarettes  Cigarettes       694.3751       FALSE

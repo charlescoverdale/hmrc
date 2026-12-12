@@ -58,17 +58,17 @@ try({
   ct[ct$type == "all_corporate_taxes", ]
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [171ms]
+#> ✔ Resolving download URL from GOV.UK Content API [146ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [602ms]
+#> ✔ Downloading data file [728ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [44ms]
+#> ✔ Parsing data [45ms]
 #> 
 #> # Corporation Tax statistics
 #> # Source: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
-#> # Fetched 2026-12-12 15:53:09 UTC | Vintage: latest | Cells: cash | Freq: annual | 6 rows x 4 cols
+#> # Fetched 2026-12-12 16:37:00 UTC | Vintage: latest | Cells: cash | Freq: annual | 6 rows x 4 cols
 #> 
 #>   tax_year                type         description receipts_gbp_m
 #> 1  2020-21 all_corporate_taxes All Corporate Taxes       54238.08

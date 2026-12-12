@@ -3,7 +3,8 @@ Title: Download and Tidy 'HMRC' Statistical Data
 Version: 0.4.1
 Authors@R:
     person("Charles", "Coverdale", , "charlesfcoverdale@gmail.com",
-           role = c("aut", "cre"))
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0009-0005-0405-6153"))
 Description: Provides functions to download, parse, and tidy statistical
     data published by 'HM Revenue and Customs' ('HMRC') on 'GOV.UK'.
     Returns annotated 'hmrc_tbl' data frames with provenance metadata

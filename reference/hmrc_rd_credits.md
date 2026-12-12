@@ -82,17 +82,17 @@ try({
   tail(rd)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [131ms]
+#> ✔ Resolving download URL from GOV.UK Content API [122ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [620ms]
+#> ✔ Downloading data file [571ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [22ms]
+#> ✔ Parsing data [28ms]
 #> 
 #> # R&D Tax Credits Statistics
 #> # Source: https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit
-#> # Fetched 2026-12-12 16:37:09 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 6 rows x 6 cols
+#> # Fetched 2026-12-12 16:52:01 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 6 rows x 6 cols
 #> 
 #>    tax_year scheme     description      measure value                status
 #> 22  2019-20  total All R&D schemes amount_gbp_m  6890             Unchanged

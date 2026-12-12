@@ -72,17 +72,17 @@ try({
   head(fuel)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [451ms]
+#> ✔ Resolving download URL from GOV.UK Content API [498ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [834ms]
+#> ✔ Downloading data file [853ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [86ms]
+#> ✔ Parsing data [92ms]
 #> 
 #> # Hydrocarbon Oils Bulletin (fuel duties)
 #> # Source: https://www.gov.uk/government/statistics/hydrocarbon-oils-bulletin
-#> # Fetched 2026-12-12 16:37:03 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 5 cols
+#> # Fetched 2026-12-12 16:51:56 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 5 cols
 #> 
 #>         date  fuel                     description receipts_gbp_m provisional
 #> 1 2024-01-01 total Total hydrocarbon oils receipts       1834.276       FALSE

@@ -67,25 +67,25 @@ try({
   tail(sd)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [784ms]
+#> ✔ Resolving download URL from GOV.UK Content API [173ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [1.3s]
+#> ✔ Downloading data file [1.2s]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [183ms]
+#> ✔ Parsing data [129ms]
 #> 
 #> # UK Stamp Tax statistics
 #> # Source: https://www.gov.uk/government/statistics/uk-stamp-tax-statistics
-#> # Fetched 2026-12-02 20:23:03 UTC | Vintage: latest | Cells: cash | Freq: annual | 6 rows x 4 cols
+#> # Fetched 2026-12-12 15:53:17 UTC | Vintage: latest | Cells: cash | Freq: annual | 6 rows x 4 cols
 #> 
 #>    tax_year  type       description receipts_gbp_m
-#> 39  2019-20 total Total stamp taxes          15220
-#> 40  2020-21 total Total stamp taxes          12345
-#> 41  2021-22 total Total stamp taxes          18465
-#> 42  2022-23 total Total stamp taxes          19130
-#> 43  2023-24 total Total stamp taxes          14815
-#> 44  2024-25 total Total stamp taxes          18205
+#> 41  2020-21 total Total stamp taxes          12345
+#> 42  2021-22 total Total stamp taxes          18465
+#> 43  2022-23 total Total stamp taxes          19130
+#> 44  2023-24 total Total stamp taxes          14815
+#> 45  2024-25 total Total stamp taxes          18205
+#> 46  2025-26 total Total stamp taxes          19890
 options(op)
 # }
 ```

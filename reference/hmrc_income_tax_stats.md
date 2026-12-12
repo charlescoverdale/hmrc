@@ -68,17 +68,17 @@ try({
   it[it$income_range == "All Ranges", ]
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [631ms]
+#> ✔ Resolving download URL from GOV.UK Content API [171ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [818ms]
+#> ✔ Downloading data file [173ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [51ms]
+#> ✔ Parsing data [33ms]
 #> 
 #> # Income Tax liabilities by income range (Table 2.5)
 #> # Source: https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range
-#> # Fetched 2026-12-02 20:22:52 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 4 rows x 9 cols
+#> # Fetched 2026-12-12 15:53:12 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 4 rows x 9 cols
 #> 
 #>    tax_year income_range income_lower_gbp taxpayers_thousands
 #> 12  2023-24   All Ranges               NA               36700

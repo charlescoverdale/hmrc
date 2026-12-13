@@ -159,7 +159,15 @@ hmrc_creative_industries(sector = NULL, tax_year = NULL, cache = TRUE)
 
 **Returns**
 
-An `hmrc_tbl` with columns: sectorCharacter. Creative-industries sector identifier. tax_yearCharacter. Tax year, e.g. `"2023-24"`. companiesNumeric. Number of companies (where reported). claimsNumeric. Number of claims (where reported). productionsNumeric. Number of productions (films, programmes, games, exhibitions, etc., where reported). relief_gbp_mNumeric. Amount of relief paid, GBP million. statusCharacter. HMRC revision status (e.g. `"Unchanged"`, `"Provisional"`).
+An `hmrc_tbl` with columns:
+
+- `sector`: Character. Creative-industries sector identifier.
+- `tax_year`: Character. Tax year, e.g. `"2023-24"`.
+- `companies`: Numeric. Number of companies (where reported).
+- `claims`: Numeric. Number of claims (where reported).
+- `productions`: Numeric. Number of productions (films, programmes, games, exhibitions, etc., where reported).
+- `relief_gbp_m`: Numeric. Amount of relief paid, GBP million.
+- `status`: Character. HMRC revision status (e.g. `"Unchanged"`, `"Provisional"`).
 
 **Example**
 
@@ -262,7 +270,13 @@ hmrc_inheritance_tax(cache = TRUE)
 
 **Returns**
 
-An `hmrc_tbl` (long format) with columns: tax_yearCharacter. Year of death, e.g. `"2022-23"`. estate_band_lower_gbpNumeric. Lower limit of the net-estate band in pounds. estate_bandCharacter. Plain-English label, e.g. `"GBP 0-100k"`, `"Total"`. measureCharacter. One of `"number_not_taxed"`, `"number_taxed"`, `"tax_due_gbp_m"`, `"avg_tax_gbp"`, `"effective_rate_pct"` (in per cent). valueNumeric. Value, with [z] (no tax due to NRB) and [c] (disclosure suppression) returned as `NA`.
+An `hmrc_tbl` (long format) with columns:
+
+- `tax_year`: Character. Year of death, e.g. `"2022-23"`.
+- `estate_band_lower_gbp`: Numeric. Lower limit of the net-estate band in pounds.
+- `estate_band`: Character. Plain-English label, e.g. `"GBP 0-100k"`, `"Total"`.
+- `measure`: Character. One of `"number_not_taxed"`, `"number_taxed"`, `"tax_due_gbp_m"`, `"avg_tax_gbp"`, `"effective_rate_pct"` (in per cent).
+- `value`: Numeric. Value, with [z] (no tax due to NRB) and [c] (disclosure suppression) returned as `NA`.
 
 **Example**
 
@@ -291,7 +305,12 @@ hmrc_list_tax_heads()
 
 **Returns**
 
-A data frame with columns: tax_headCharacter. Identifier used in the `tax` argument of `hmrc_tax_receipts()`. descriptionCharacter. Plain-English description. categoryCharacter. Broad grouping. available_fromCharacter. First year with receipts in HMRC's monthly table at the package release (`NA` if none in the current window).
+A data frame with columns:
+
+- `tax_head`: Character. Identifier used in the `tax` argument of `hmrc_tax_receipts()`.
+- `description`: Character. Plain-English description.
+- `category`: Character. Broad grouping.
+- `available_from`: Character. First year with receipts in HMRC's monthly table at the package release (`NA` if none in the current window).
 
 **Example**
 
@@ -353,7 +372,12 @@ hmrc_patent_box(tax_year = NULL, cache = TRUE)
 
 **Returns**
 
-An `hmrc_tbl` with columns: tax_yearCharacter. Tax year, e.g. `"2023-24"`. companiesNumeric. Number of companies electing into the regime (rounded to nearest 5 by HMRC). relief_gbp_mNumeric. Total relief in millions of pounds. statusCharacter. HMRC's label for the year where it gives one (e.g. `"projection"` for the latest year), otherwise `NA`.
+An `hmrc_tbl` with columns:
+
+- `tax_year`: Character. Tax year, e.g. `"2023-24"`.
+- `companies`: Numeric. Number of companies electing into the regime (rounded to nearest 5 by HMRC).
+- `relief_gbp_m`: Numeric. Total relief in millions of pounds.
+- `status`: Character. HMRC's label for the year where it gives one (e.g. `"projection"` for the latest year), otherwise `NA`.
 
 **Example**
 
@@ -569,7 +593,14 @@ hmrc_tax_gap(tax = NULL, tax_year = NULL, cache = TRUE)
 
 **Returns**
 
-An `hmrc_tbl` with columns: tax_yearCharacter. Tax year, e.g. `"2024-25"`. taxCharacter. Tax group, e.g. `"VAT"`, `"Corporation Tax"`. typeCharacter. Sub-group, e.g. `"Self Assessment"`, `"Tobacco duty"`, or the group total. componentCharacter. Taxpayer group or duty, e.g. `"Small businesses"`, `"Cigarette duty"`. gap_pctNumeric. Tax gap as a per cent of theoretical liabilities (Table 1.1). gap_gbp_bnNumeric. Tax gap in GBP billion (Table 1.2).
+An `hmrc_tbl` with columns:
+
+- `tax_year`: Character. Tax year, e.g. `"2024-25"`.
+- `tax`: Character. Tax group, e.g. `"VAT"`, `"Corporation Tax"`.
+- `type`: Character. Sub-group, e.g. `"Self Assessment"`, `"Tobacco duty"`, or the group total.
+- `component`: Character. Taxpayer group or duty, e.g. `"Small businesses"`, `"Cigarette duty"`.
+- `gap_pct`: Numeric. Tax gap as a per cent of theoretical liabilities (Table 1.1).
+- `gap_gbp_bn`: Numeric. Tax gap in GBP billion (Table 1.2).
 
 **Example**
 
@@ -605,7 +636,14 @@ hmrc_tax_receipts(tax = NULL, start = NULL, end = NULL, cache = TRUE)
 
 **Returns**
 
-An `hmrc_tbl` (subclass of `data.frame`) with columns: date`Date`. The first day of the reference month. tax_headCharacter. Tax or duty identifier (see `hmrc_list_tax_heads()`). descriptionCharacter. Plain-English series label. receipts_gbp_mNumeric. Cash receipts in millions of pounds (GBP). Provenance metadata (source URL, fetch time, vintage) is attached as the `"hmrc_meta"` attribute and can be inspected with `hmrc_meta()`.
+An `hmrc_tbl` (subclass of `data.frame`) with columns:
+
+- `date`: `Date`. The first day of the reference month.
+- `tax_head`: Character. Tax or duty identifier (see `hmrc_list_tax_heads()`).
+- `description`: Character. Plain-English series label.
+- `receipts_gbp_m`: Numeric. Cash receipts in millions of pounds (GBP).
+
+Provenance metadata (source URL, fetch time, vintage) is attached as the `"hmrc_meta"` attribute and can be inspected with `hmrc_meta()`.
 
 **Example**
 

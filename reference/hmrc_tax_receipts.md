@@ -109,11 +109,11 @@ try({
 #> ✔ Using cached file [4ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [41ms]
+#> ✔ Parsing data [44ms]
 #> 
 #> # HMRC tax receipts and NICs (monthly bulletin)
 #> # Source: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
-#> # Fetched 2026-12-12 16:52:04 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
+#> # Fetched 2026-12-13 12:24:19 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
 #> 
 #>         date   tax_head                           description receipts_gbp_m
 #> 1 2025-04-01 income_tax Income Tax (PAYE and Self Assessment)          29822

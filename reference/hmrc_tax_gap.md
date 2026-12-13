@@ -100,17 +100,17 @@ try({
   tail(gap)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [125ms]
+#> ✔ Resolving download URL from GOV.UK Content API [170ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [712ms]
+#> ✔ Downloading data file [1.2s]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [112ms]
+#> ✔ Parsing data [117ms]
 #> 
 #> # Measuring Tax Gaps
 #> # Source: https://www.gov.uk/government/statistics/measuring-tax-gaps-tables
-#> # Fetched 2026-12-12 16:52:04 UTC | Vintage: latest | Cells: estimates | Freq: annual | 6 rows x 6 cols
+#> # Fetched 2026-12-13 12:24:19 UTC | Vintage: latest | Cells: estimates | Freq: annual | 6 rows x 6 cols
 #> 
 #>    tax_year           tax          type     component gap_pct gap_gbp_bn
 #> 15  2019-20 Total tax gap Total tax gap Total tax gap     6.0       40.1

@@ -1,6 +1,6 @@
 # hmrc: full API reference
 
-> Provides functions to download, parse, and tidy statistical data published by 'HM Revenue and Customs' ('HMRC') on 'GOV.
+> Provides functions to download, parse, and tidy statistical data published by 'HM Revenue and Customs' ('HMRC') on 'GOV.UK'.
 
 - Version: 0.4.1
 - Install: `install.packages("hmrc")`

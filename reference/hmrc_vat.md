@@ -73,17 +73,17 @@ try({
   head(vat)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [173ms]
+#> ✔ Resolving download URL from GOV.UK Content API [176ms]
 #> 
 #> ℹ Downloading data file
 #> ✔ Downloading data file [1.1s]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [81ms]
+#> ✔ Parsing data [80ms]
 #> 
 #> # VAT annual statistics (monthly receipts)
 #> # Source: https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics
-#> # Fetched 2026-12-13 12:24:22 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
+#> # Fetched 2026-12-15 20:05:14 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
 #> 
 #>         date    measure    description receipts_gbp_m
 #> 1 2024-01-01 repayments VAT repayments          -8670

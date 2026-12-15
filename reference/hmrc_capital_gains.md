@@ -78,17 +78,17 @@ try({
   tail(cgt)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [274ms]
+#> ✔ Resolving download URL from GOV.UK Content API [248ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [741ms]
+#> ✔ Downloading data file [768ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [29ms]
+#> ✔ Parsing data [28ms]
 #> 
 #> # Capital Gains Tax statistics (Table 1)
 #> # Source: https://www.gov.uk/government/statistics/capital-gains-tax-statistics
-#> # Fetched 2026-12-13 12:24:03 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 6 rows x 4 cols
+#> # Fetched 2026-12-15 20:04:57 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 6 rows x 4 cols
 #> 
 #>    tax_year         measure value      status
 #> 33  2019-20 tax_total_gbp_m 10095        <NA>

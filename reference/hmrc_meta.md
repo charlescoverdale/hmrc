@@ -40,13 +40,13 @@ try({
   hmrc_meta(tr)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [449ms]
+#> ✔ Resolving download URL from GOV.UK Content API [191ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [888ms]
+#> ✔ Downloading data file [15ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [48ms]
+#> ✔ Parsing data [49ms]
 #> 
 #> $dataset
 #> [1] "tax_receipts_monthly"
@@ -76,7 +76,7 @@ try({
 #> [1] "2026-11-20 07:00:02 UTC"
 #> 
 #> $fetched_at
-#> [1] "2026-12-13 12:24:12 UTC"
+#> [1] "2026-12-15 20:05:04 UTC"
 #> 
 #> $package_version
 #> [1] "0.4.1"

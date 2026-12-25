@@ -1,8 +1,34 @@
+# The files in the cache folder that this package wrote. The default folder
+# is the package's own. A folder set with options(hmrc.cache_dir = ) may
+# also hold the user's work, so there only files with the names this package
+# gives them count.
+.hmrc_cache_files <- function(dir) {
+  files <- list.files(dir, full.names = TRUE)
+  own <- tools::R_user_dir("hmrc", "cache")
+  if (normalizePath(dir, mustWork = FALSE) == normalizePath(own, mustWork = FALSE)) {
+    return(files)
+  }
+  pattern <- paste0(
+    "^([0-9a-f]{24}_.+|[0-9]{10}_[0-9]{4}\\.[A-Za-z0-9]+|",
+    "government_uploads_.+|",
+    "download-[0-9a-f]+(\\.[A-Za-z0-9]+)?)$"
+  )
+  files[grepl(pattern, basename(files)) & !dir.exists(files)]
+}
+
+# How many other files and folders are in the cache folder.
+.hmrc_cache_others <- function(dir) {
+  length(setdiff(list.files(dir), basename(.hmrc_cache_files(dir))))
+}
+
 #' Clear the local HMRC data cache
 #'
 #' Deletes locally cached data files downloaded by the package. By default
 #' all cached files are removed; pass `max_age_days` to remove only files
 #' older than that.
+#'
+#' In a folder set with `options(hmrc.cache_dir = )`, only files that hmrc
+#' downloaded are deleted. Anything else there is left alone.
 #'
 #' @param max_age_days Numeric or `NULL`. If `NULL` (default), every cached
 #'   file is removed. If a number, only files modified more than that many
@@ -34,7 +60,8 @@ hmrc_clear_cache <- function(max_age_days = NULL) {
     return(invisible(0L))
   }
 
-  files <- list.files(cache_dir, full.names = TRUE)
+  files <- .hmrc_cache_files(cache_dir)
+  others <- .hmrc_cache_others(cache_dir)
 
   if (length(files) == 0) {
     cli::cli_inform("Cache is already empty.")
@@ -54,5 +81,8 @@ hmrc_clear_cache <- function(max_age_days = NULL) {
 
   unlink(files)
   cli::cli_inform("Deleted {length(files)} cached file{?s}.")
+  if (others > 0L) {
+    cli::cli_inform("Left {others} other file{?s} or folder{?s} there alone.")
+  }
   invisible(length(files))
 }

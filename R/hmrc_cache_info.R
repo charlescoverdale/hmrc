@@ -36,7 +36,7 @@ hmrc_cache_info <- function() {
 
   if (!dir.exists(cache_dir)) return(empty)
 
-  files <- list.files(cache_dir, full.names = TRUE, no.. = TRUE)
+  files <- .hmrc_cache_files(cache_dir)
   if (length(files) == 0) return(empty)
 
   info  <- file.info(files)

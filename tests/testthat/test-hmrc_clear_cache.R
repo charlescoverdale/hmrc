@@ -33,8 +33,8 @@ test_that("hmrc_clear_cache() removes files older than max_age_days", {
     unlink(tmp, recursive = TRUE)
   }, add = TRUE)
 
-  old <- file.path(tmp, "old.ods")
-  new <- file.path(tmp, "new.ods")
+  old <- file.path(tmp, "0123456789abcdef01234567_old.ods")
+  new <- file.path(tmp, "0123456789abcdef01234567_new.ods")
   writeLines("a", old)
   writeLines("a", new)
   Sys.setFileTime(old, Sys.time() - 60 * 60 * 24 * 90)

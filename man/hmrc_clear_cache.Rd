@@ -19,6 +19,10 @@ Deletes locally cached data files downloaded by the package. By default
 all cached files are removed; pass \code{max_age_days} to remove only files
 older than that.
 }
+\details{
+In a folder set with \code{options(hmrc.cache_dir = )}, only files that hmrc
+downloaded are deleted. Anything else there is left alone.
+}
 \examples{
 \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))

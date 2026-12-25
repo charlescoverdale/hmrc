@@ -1,3 +1,12 @@
+# hmrc (development version)
+
+## Bug fixes
+
+* `hmrc_clear_cache()` deletes only files that hmrc downloaded. If you had
+  pointed `options(hmrc.cache_dir = )` at a folder that held your own work,
+  it deleted every file in it. The default cache folder was never affected.
+  `hmrc_cache_info()` counts the same files.
+
 # hmrc 0.4.1
 
 HMRC changed the layout or file names of several publications between June

@@ -23,11 +23,11 @@ runtime via the GOV.UK Content API, so data is always current.
 \item \code{\link[=hmrc_vat]{hmrc_vat()}}: monthly VAT receipts breakdown (April 1973 onwards)
 \item \code{\link[=hmrc_rd_credits]{hmrc_rd_credits()}}: annual R&D tax credit statistics (2016-17 onwards)
 \item \code{\link[=hmrc_fuel_duties]{hmrc_fuel_duties()}}: monthly fuel duty receipts (January 1990 onwards)
-\item \code{\link[=hmrc_tobacco_duties]{hmrc_tobacco_duties()}}: monthly tobacco duty receipts (January 1991 onwards)
+\item \code{\link[=hmrc_tobacco_duties]{hmrc_tobacco_duties()}}: monthly tobacco duty receipts (February 1991 onwards)
 \item \code{\link[=hmrc_corporation_tax]{hmrc_corporation_tax()}}: annual Corporation Tax receipts by type
 \item \code{\link[=hmrc_capital_gains]{hmrc_capital_gains()}}: annual CGT taxpayers, gains, liabilities (1987-88 onwards)
 \item \code{\link[=hmrc_inheritance_tax]{hmrc_inheritance_tax()}}: IHT estates and liabilities by net-estate band
-\item \code{\link[=hmrc_patent_box]{hmrc_patent_box()}}: annual Patent Box election counts and relief
+\item \code{\link[=hmrc_patent_box]{hmrc_patent_box()}}: annual Patent Box companies and relief
 \item \code{\link[=hmrc_creative_industries]{hmrc_creative_industries()}}: annual Film, High-end TV, Games, Theatre and other reliefs
 }
 }
@@ -66,11 +66,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Charles Coverdale \email{charlesfcoverdale@gmail.com}
+\strong{Maintainer}: Charles Coverdale \email{charlesfcoverdale@gmail.com} (\href{https://orcid.org/0009-0005-0405-6153}{ORCID})
 
 Authors:
 \itemize{
-  \item Charles Coverdale \email{charlesfcoverdale@gmail.com}
+  \item Charles Coverdale \email{charlesfcoverdale@gmail.com} (\href{https://orcid.org/0009-0005-0405-6153}{ORCID})
 }
 
 }

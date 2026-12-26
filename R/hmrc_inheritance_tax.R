@@ -22,6 +22,11 @@
 #'       `[c]` (disclosure suppression) returned as `NA`.}
 #'   }
 #'
+#' @details
+#' The table covers estates reported to HMRC. Since January 2022 many estates
+#' that owe no tax need not be reported, so `number_not_taxed` is not a count
+#' of all untaxed estates, and is not comparable with years before 2021-22.
+#'
 #' @source
 #' <https://www.gov.uk/government/statistics/inheritance-tax-liabilities-statistics>
 #'
@@ -113,7 +118,9 @@ parse_iht_12_1a <- function(path) {
       break
     }
   }
-  if (is.na(tax_year)) tax_year <- "unknown"
+  if (is.na(tax_year)) {
+    abort_schema("Inheritance Tax statistics", "the year of death in the Table 12.1a header row")
+  }
 
   # Map each value column to a measure key by header pattern
   col_measure <- rep(NA_character_, length(header_row))
@@ -140,35 +147,14 @@ parse_iht_12_1a <- function(path) {
   band_raw  <- band_raw[keep_idx]
 
   is_total <- grepl("^Total", band_raw, ignore.case = TRUE)
-  estate_band_lower_gbp <- suppressWarnings(as.numeric(band_raw))
-  # Total row: keep NA lower limit, label "Total"
-  estate_band_lower_gbp[is_total] <- NA_real_
+  # The total row has no lower limit
+  estate_band_lower_gbp <- rep(NA_real_, length(band_raw))
+  estate_band_lower_gbp[!is_total] <- parse_num(band_raw[!is_total])
 
-  fmt_band <- function(low, total) {
-    if (total) return("Total")
-    if (is.na(low)) return(NA_character_)
-    if (low == 0)       return("GBP 0-100k")
-    if (low ==   100000) return("GBP 100k-200k")
-    if (low ==   200000) return("GBP 200k-300k")
-    if (low ==   300000) return("GBP 300k-400k")
-    if (low ==   400000) return("GBP 400k-500k")
-    if (low ==   500000) return("GBP 500k-600k")
-    if (low ==   600000) return("GBP 600k-700k")
-    if (low ==   700000) return("GBP 700k-800k")
-    if (low ==   800000) return("GBP 800k-900k")
-    if (low ==   900000) return("GBP 900k-1m")
-    if (low ==  1000000) return("GBP 1m-1.5m")
-    if (low ==  1500000) return("GBP 1.5m-2m")
-    if (low ==  2000000) return("GBP 2m-3m")
-    if (low ==  3000000) return("GBP 3m-4m")
-    if (low ==  4000000) return("GBP 4m-5m")
-    if (low ==  5000000) return("GBP 5m-7.5m")
-    if (low ==  7500000) return("GBP 7.5m-10m")
-    if (low == 10000000) return("GBP 10m+")
-    paste0("GBP ", format(low, big.mark = ","), "+")
-  }
-  estate_band <- mapply(fmt_band, estate_band_lower_gbp, is_total,
-                        USE.NAMES = FALSE)
+  # Each band runs up to the next lower limit in HMRC's table
+  limits <- sort(unique(estate_band_lower_gbp[!is_total]))
+  upper  <- limits[match(estate_band_lower_gbp, limits) + 1L]
+  estate_band <- ifelse(is_total, "Total", band_label(estate_band_lower_gbp, upper))
 
   results <- list()
   for (j in seq_along(col_measure)) {
@@ -186,8 +172,10 @@ parse_iht_12_1a <- function(path) {
     )
   }
 
-  if (length(results) == 0) {
-    abort_schema("Inheritance Tax statistics", "any measure columns in Table 12.1a")
+  missing <- setdiff(names(IHT_MEASURE_PATTERNS), col_measure)
+  if (length(missing) || anyDuplicated(col_measure[!is.na(col_measure)])) {
+    abort_schema("Inheritance Tax statistics", "one column for each measure in Table 12.1a",
+                 found = paste(header_row[!is.na(header_row)], collapse = " | "))
   }
 
   out <- do.call(rbind, results)
@@ -199,4 +187,18 @@ parse_iht_12_1a <- function(path) {
   out <- out[ord, ]
   rownames(out) <- NULL
   out
+}
+
+#' Label for an estate band, such as "GBP 100k-200k" or "GBP 10m+"
+#' @noRd
+band_label <- function(lower, upper) {
+  short <- function(x) {
+    ifelse(x >= 1e6, paste0(format(x / 1e6, trim = TRUE, drop0trailing = TRUE), "m"),
+           ifelse(x > 0, paste0(format(x / 1e3, trim = TRUE, drop0trailing = TRUE), "k"), "0"))
+  }
+  vapply(seq_along(lower), function(i) {
+    if (is.na(lower[i])) return(NA_character_)
+    if (is.na(upper[i])) return(paste0("GBP ", short(lower[i]), "+"))
+    paste0("GBP ", short(lower[i]), "-", short(upper[i]))
+  }, character(1))
 }

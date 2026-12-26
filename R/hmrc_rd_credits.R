@@ -17,18 +17,24 @@
 #'   `"Unchanged"`, `"Provisional, Revised"`, `"Provisional, Uplifted"`).
 #'
 #' @details
+#' HMRC counts each claim in the financial year in which the company's
+#' accounting period ends, not when the money is paid.
+#'
 #' Figures for the most recent years are provisional and subject to revision
 #' as late claims are processed; the `status` column carries HMRC's label.
 #'
 #' For accounting periods beginning on or after 1 April 2024 the SME and RDEC
-#' schemes were replaced by the merged scheme and ERIS. HMRC reports these
-#' inside the existing groupings, so the series stay comparable over time:
-#' `sme` is HMRC's "SME Total" column, which includes SME intensives and
-#' ERIS; `rdec` is HMRC's "RDEC & Merged RDEC Total" column ("LC & RDEC
-#' Total" in editions before September 2026), which includes merged-scheme
-#' claims by large companies and SMEs; and `total` is HMRC's all-schemes
-#' total. The merged scheme and ERIS are not yet returned as separate
-#' schemes.
+#' schemes were replaced by the merged scheme and ERIS. `sme` is HMRC's "SME
+#' Total" column, which includes SME intensives and ERIS; `rdec` is HMRC's
+#' "RDEC & Merged RDEC Total" column ("LC & RDEC Total" in editions before
+#' September 2026), which includes merged-scheme claims by large companies
+#' and SMEs; and `total` is HMRC's all-schemes total.
+#'
+#' Do not compare `sme` or `rdec` in 2024-25 with earlier years. Most small
+#' companies now claim under the merged scheme, so their claims moved from
+#' `sme` to `rdec`, and HMRC says its figures for SMEs in 2024-25 are not
+#' comparable with previous years. The merged scheme and ERIS are not
+#' returned as separate schemes.
 #'
 #' @source
 #' <https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit>
@@ -91,7 +97,7 @@ hmrc_rd_credits <- function(scheme  = NULL,
     source_url       = loc$page_url,
     attachment_url   = loc$attachment_url,
     slug             = slug,
-    cell_methods     = "counts/cash",
+    cell_methods     = "accruals",
     frequency        = "annual",
     published_at     = loc$public_updated_at
   )
@@ -133,14 +139,14 @@ parse_rd_credits_table <- function(path) {
     if (is.na(hdr)) abort_schema(pub, paste0("the ", spec$sheet, " header row"))
     idx <- match_columns(unlist(raw[hdr, ]), spec$cols, pub)
 
-    years <- parse_tax_year(raw[[1]])
-    rows  <- which(!is.na(years) & seq_along(years) > hdr)
-    if (length(rows) == 0L) abort_schema(pub, paste0("year rows in ", spec$sheet))
+    yr    <- year_rows(raw, hdr, pub)
+    rows  <- yr$rows
+    years <- yr$years
     status <- trimws(as.character(raw[[idx[["status"]]]][rows]))
 
     do.call(rbind, lapply(names(RD_DESC), function(k) {
       data.frame(
-        tax_year    = years[rows],
+        tax_year    = years,
         scheme      = k,
         description = RD_DESC[[k]],
         measure     = measure,

@@ -58,11 +58,11 @@ catalogue <- rbind(
     publication = "Tobacco Bulletin",
     function_name = "hmrc_tobacco_duties",
     frequency = "monthly",
-    start = "1991-01",
+    start = "1991-02",
     publisher = "HMRC",
     slug = "tobacco-bulletin",
     url = "https://www.gov.uk/government/statistics/tobacco-bulletin",
-    description = "Monthly tobacco duty receipts by product (cigarettes, cigars, hand-rolling, other) from January 1991.",
+    description = "Monthly tobacco duty receipts by product (cigarettes, cigars, hand-rolling, other) from February 1991.",
     tags = "tobacco duty monthly cigarettes cigars"
   ),
   row(
@@ -242,7 +242,7 @@ catalogue <- rbind(
     publisher = "HMRC",
     slug = "patent-box-reliefs-statistics",
     url = "https://www.gov.uk/government/statistics/patent-box-reliefs-statistics",
-    description = "Annual Patent Box election counts and relief claimed.",
+    description = "Annual number of companies claiming Patent Box relief, and the amount.",
     tags = "patent box innovation annual"
   ),
   row(

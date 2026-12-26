@@ -19,7 +19,7 @@ Filter to specific tax years, e.g. \code{"2023-24"}.}
 An \code{hmrc_tbl} with columns:
 \describe{
 \item{tax_year}{Character. Tax year, e.g. \code{"2023-24"}.}
-\item{companies}{Numeric. Number of companies electing into the regime
+\item{companies}{Numeric. Number of companies claiming the relief
 (rounded to nearest 5 by HMRC).}
 \item{relief_gbp_m}{Numeric. Total relief in millions of pounds.}
 \item{status}{Character. HMRC's label for the year where it gives one
@@ -28,11 +28,14 @@ An \code{hmrc_tbl} with columns:
 }
 \description{
 Downloads and tidies Table 1 of the HMRC Patent Box Relief Statistics:
-annual number of companies electing into the Patent Box regime and the
-total relief claimed (in GBP million). The Patent Box was introduced
-from 1 April 2013; data runs from tax year 2013-14 to the most recent
-published year (typically with a one-year provisional lag). Published
-annually each September.
+annual number of companies claiming relief under the Patent Box and the
+amount of relief (in GBP million). The Patent Box was introduced from
+1 April 2013; data runs from 2013-14 to the most recent published year,
+which is a projection. Published annually each September.
+}
+\details{
+HMRC counts each company in the financial year in which its accounting
+period ends, not when the relief is paid.
 }
 \examples{
 \donttest{

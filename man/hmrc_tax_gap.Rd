@@ -46,7 +46,12 @@ Rows that appear only in the GBP table (avoidance and hidden economy
 components) have \code{gap_pct} of \code{NA}. Estimates HMRC shows as \verb{<0.1} (below
 GBP 0.05bn) are returned as \code{NA}. Each June edition revises the whole
 series, so results change between editions; \code{\link[=hmrc_meta]{hmrc_meta()}} records the
-edition's publication date.
+edition's publication date. HMRC says about two thirds of the tax gap in
+2023-24 and 2024-25 is projected, not measured.
+
+Totals and subtotals are rows too, with a \code{component} that starts with
+"Total". Leave them out before adding up or ranking components, but keep
+VAT, which has a total only.
 }
 \examples{
 \donttest{

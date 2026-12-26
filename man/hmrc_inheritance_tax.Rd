@@ -34,6 +34,11 @@ effective tax rate, broken down by net-estate band, for the latest
 published year of death. Published annually in July, about two years
 after the end of the year of death because estates take time to settle.
 }
+\details{
+The table covers estates reported to HMRC. Since January 2022 many estates
+that owe no tax need not be reported, so \code{number_not_taxed} is not a count
+of all untaxed estates, and is not comparable with years before 2021-22.
+}
 \examples{
 \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))

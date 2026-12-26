@@ -32,22 +32,8 @@
 hmrc_corporation_tax <- function(cache = TRUE) {
 
   current_year <- as.integer(format(Sys.Date(), "%Y"))
-  loc <- NULL
-  for (yr in seq(current_year, current_year - 3L)) {
-    slug <- paste0("corporation-tax-statistics-", yr)
-    loc <- tryCatch(
-      resolve_govuk_attachment(slug, "Corporation_Tax"),
-      error = function(e) NULL
-    )
-    if (!is.null(loc)) break
-  }
-  if (is.null(loc)) {
-    cli::cli_abort(c(
-      "Could not find Corporation Tax statistics on GOV.UK.",
-      "i" = "Tried slugs for {current_year} back to {current_year - 3L}.",
-      "i" = "Check {.url https://www.gov.uk/government/collections/analyses-of-corporation-tax-receipts-and-liabilities}"
-    ))
-  }
+  slugs <- paste0("corporation-tax-statistics-", seq(current_year, current_year - 3L))
+  loc   <- resolve_govuk_attachment(slugs, "Corporation_Tax")
   path <- download_cached(loc$attachment_url, cache = cache)
 
   cli::cli_progress_step("Parsing data")
@@ -127,6 +113,11 @@ parse_corporation_tax_table <- function(path) {
   }
 
   out <- do.call(rbind, results)
+  twice <- unique(out$type[duplicated(out[c("type", "tax_year")])])
+  if (length(twice)) {
+    abort_schema(pub, paste0("a single row for ", paste0("\"", twice, "\"", collapse = ", ")),
+                 found = paste(unique(out$description[out$type %in% twice]), collapse = " | "))
+  }
   out <- out[order(out$type, out$tax_year), ]
   rownames(out) <- NULL
   out

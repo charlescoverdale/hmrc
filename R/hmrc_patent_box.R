@@ -1,11 +1,10 @@
 #' Download HMRC Patent Box relief statistics
 #'
 #' Downloads and tidies Table 1 of the HMRC Patent Box Relief Statistics:
-#' annual number of companies electing into the Patent Box regime and the
-#' total relief claimed (in GBP million). The Patent Box was introduced
-#' from 1 April 2013; data runs from tax year 2013-14 to the most recent
-#' published year (typically with a one-year provisional lag). Published
-#' annually each September.
+#' annual number of companies claiming relief under the Patent Box and the
+#' amount of relief (in GBP million). The Patent Box was introduced from
+#' 1 April 2013; data runs from 2013-14 to the most recent published year,
+#' which is a projection. Published annually each September.
 #'
 #' @param tax_year Character vector or `NULL` (default = all years).
 #'   Filter to specific tax years, e.g. `"2023-24"`.
@@ -14,12 +13,16 @@
 #' @return An `hmrc_tbl` with columns:
 #'   \describe{
 #'     \item{tax_year}{Character. Tax year, e.g. `"2023-24"`.}
-#'     \item{companies}{Numeric. Number of companies electing into the regime
+#'     \item{companies}{Numeric. Number of companies claiming the relief
 #'       (rounded to nearest 5 by HMRC).}
 #'     \item{relief_gbp_m}{Numeric. Total relief in millions of pounds.}
 #'     \item{status}{Character. HMRC's label for the year where it gives one
 #'       (e.g. `"projection"` for the latest year), otherwise `NA`.}
 #'   }
+#'
+#' @details
+#' HMRC counts each company in the financial year in which its accounting
+#' period ends, not when the relief is paid.
 #'
 #' @source
 #' <https://www.gov.uk/government/statistics/patent-box-reliefs-statistics>
@@ -45,16 +48,7 @@ hmrc_patent_box <- function(tax_year = NULL,
   cli::cli_progress_step("Parsing data")
   out <- parse_patent_box_table1(path)
 
-  if (!is.null(tax_year)) {
-    bad <- setdiff(tax_year, unique(out$tax_year))
-    if (length(bad) > 0) {
-      cli::cli_warn(c(
-        "Tax year{?s} not found: {.val {bad}}",
-        "i" = "Available years: {.val {unique(out$tax_year)}}"
-      ))
-    }
-    out <- out[out$tax_year %in% tax_year, ]
-  }
+  out <- filter_tax_years(out, tax_year)
   rownames(out) <- NULL
 
   cli::cli_progress_done()
@@ -66,7 +60,7 @@ hmrc_patent_box <- function(tax_year = NULL,
     source_url       = loc$page_url,
     attachment_url   = loc$attachment_url,
     slug             = slug,
-    cell_methods     = "counts/cash",
+    cell_methods     = "accruals",
     frequency        = "annual",
     published_at     = loc$public_updated_at
   )
@@ -88,12 +82,12 @@ parse_patent_box_table1 <- function(path) {
   idx <- match_columns(unlist(raw[hdr, ]), PB_COLS, pub)
 
   labels <- trimws(as.character(raw[[1]]))
-  years  <- parse_tax_year(labels)
-  rows   <- which(!is.na(years) & seq_along(years) > hdr)
-  if (length(rows) == 0L) abort_schema(pub, "any year rows in Table 1")
+  yr    <- year_rows(raw, hdr, pub)
+  rows  <- yr$rows
+  years <- yr$years
 
   data.frame(
-    tax_year     = years[rows],
+    tax_year     = years,
     companies    = parse_num(raw[[idx[["companies"]]]][rows]),
     relief_gbp_m = parse_num(raw[[idx[["relief_gbp_m"]]]][rows]),
     status       = row_label_note(labels[rows]),

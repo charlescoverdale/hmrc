@@ -45,14 +45,23 @@ abort_schema <- function(publication, what, found = NULL) {
 #'
 #' Strips thousands separators, pound signs and percent signs. Suppression
 #' and availability markers (`[x]`, `[c]`, `[z]`, `[Unavailable]`, `N/A`,
-#' `[no estimate]`) and censored values such as `<0.1` become `NA`.
+#' `[no estimate]`) and censored values such as `<0.1` become `NA`. A marker
+#' after a number, as in `1,234 [r]`, is dropped. Anything else that is not a
+#' number becomes `NA` with a warning, so figures are not lost in silence.
 #' @noRd
 parse_num <- function(x) {
-  x <- trimws(as.character(x))
-  x <- gsub("[,\u00a3%[:space:]]", "", x)
+  raw <- trimws(as.character(x))
+  x <- gsub("[,\u00a3%[:space:]]", "", raw)
+  x <- sub("(?<=[0-9])(\\[[^]]*\\])+$", "", x, perl = TRUE)
   x[grepl("^\\[|^N/?A$|^-+$|^\\.+$|^[<>]|noestimate", x, ignore.case = TRUE)] <-
     NA_character_
-  suppressWarnings(as.numeric(x))
+  out <- suppressWarnings(as.numeric(x))
+  odd <- unique(raw[is.na(out) & !is.na(x) & nzchar(x)])
+  if (length(odd)) {
+    cli::cli_warn(c("Some cells in HMRC's file are not numbers and are returned as {.val {NA}}: {.val {odd}}.",
+                    "i" = "Please report this at {.url https://github.com/charlescoverdale/hmrc/issues}."))
+  }
+  out
 }
 
 #' Rescale a proportion column to per cent
@@ -71,11 +80,10 @@ as_percent <- function(x) {
 #'
 #' Uses the English month names in `month.name` rather than `%B`, which
 #' follows the user's LC_TIME locale and fails in, for example, French or
-#' German sessions. Trailing bracketed notes such as `[provisional]` are
-#' ignored.
+#' German sessions. Trailing notes such as `[provisional]` are ignored.
 #' @noRd
 parse_month_year <- function(x) {
-  lab <- trimws(sub("\\s*\\[.*$", "", trimws(as.character(x))))
+  lab <- drop_note(x)
   m   <- regmatches(lab, regexec("^([A-Za-z]+)\\.?\\s+(\\d{4})$", lab))
   days <- vapply(m, function(p) {
     if (length(p) != 3L) return(NA_real_)
@@ -89,19 +97,29 @@ parse_month_year <- function(x) {
   as.Date(days, origin = "1970-01-01")
 }
 
+#' Drop a note after a date label: `[Note 2]`, `(projection)`, `*`,
+#' "provisional", "revised"
+#' @noRd
+drop_note <- function(x) {
+  x <- trimws(as.character(x))
+  trimws(sub("(?<=[0-9])\\s*(\\[.*|\\(.*|\\*+|(provisional|revised|projected|projection|estimated?)\\b.*)$",
+             "", x, perl = TRUE, ignore.case = TRUE))
+}
+
 #' Normalise tax-year labels to "YYYY-YY"
 #'
 #' Accepts "2023-24", "2023 to 2024", "2023-2024" and "2023/24", with or
-#' without trailing notes such as `[Note 2]` or `(projection)`.
+#' without a trailing note. A span of several years gives `NA`.
 #' @noRd
 parse_tax_year <- function(x) {
-  x <- trimws(as.character(x))
-  x <- trimws(gsub("\\s*(\\[[^]]*\\]|\\([^)]*\\))", "", x, perl = TRUE))
+  x <- drop_note(x)
   m <- regmatches(x, regexec("^(\\d{4})\\s*(?:to|-|/)\\s*(\\d{2}|\\d{4})$",
                              x, perl = TRUE))
   vapply(m, function(p) {
     if (length(p) != 3L) return(NA_character_)
-    paste0(p[2], "-", substr(p[3], nchar(p[3]) - 1L, nchar(p[3])))
+    end <- substr(p[3], nchar(p[3]) - 1L, nchar(p[3]))
+    if (as.integer(end) != (as.integer(p[2]) + 1L) %% 100L) return(NA_character_)
+    paste0(p[2], "-", end)
   }, character(1))
 }
 
@@ -126,6 +144,9 @@ clean_header <- function(header) {
 
 #' Map column keys to positions by header text
 #'
+#' Stops if a pattern fits two columns or two patterns fit one, because a
+#' guess could return the wrong figures.
+#'
 #' @param header Character vector of header cells.
 #' @param spec Named character vector of case-insensitive regexes.
 #' @param optional Keys that may be absent (returned as `NA`).
@@ -133,10 +154,20 @@ clean_header <- function(header) {
 #' @noRd
 match_columns <- function(header, spec, publication, optional = character()) {
   h <- clean_header(header)
-  idx <- vapply(spec, function(p) {
-    hit <- which(grepl(p, h, ignore.case = TRUE, perl = TRUE))
-    if (length(hit)) hit[[1L]] else NA_integer_
-  }, integer(1))
+  hits <- lapply(spec, function(p) which(grepl(p, h, ignore.case = TRUE, perl = TRUE)))
+  for (k in names(hits)) {
+    if (length(hits[[k]]) > 1L) {
+      abort_schema(publication, paste0("a single column for \"", k, "\""),
+                   found = paste(h[hits[[k]]], collapse = " | "))
+    }
+  }
+  idx <- vapply(hits, function(i) if (length(i)) i else NA_integer_, integer(1))
+  twice <- idx[!is.na(idx) & idx %in% idx[!is.na(idx)][duplicated(idx[!is.na(idx)])]]
+  if (length(twice)) {
+    abort_schema(publication, paste0("separate columns for ",
+                                     paste0("\"", names(twice), "\"", collapse = " and ")),
+                 found = paste(h[nzchar(h)], collapse = " | "))
+  }
   missing <- setdiff(names(spec)[is.na(idx)], optional)
   if (length(missing)) {
     abort_schema(publication,
@@ -180,12 +211,60 @@ read_monthly_block <- function(raw, publication) {
   }
   if (is.na(hdr)) abort_schema(publication, "the monthly table header")
 
+  ym <- as.POSIXlt(dates[rows])
+  check_run(ym$year * 12L + ym$mon, format(dates[rows], "%Y-%m"), publication)
+  month <- paste0("^(", paste(month.abb, collapse = "|"), ")[a-z]*[.]? +[0-9]{4}")
+  warn_unread(raw, is.na(dates) & seq_along(labels) > hdr &
+                grepl(month, trimws(labels), ignore.case = TRUE), publication)
+
   list(
     header      = as.character(unlist(raw[hdr, ])),
     rows        = rows,
     dates       = dates[rows],
     provisional = grepl("provisional", labels[rows], ignore.case = TRUE)
   )
+}
+
+#' The rows of an annual table: one for each financial year
+#'
+#' @param raw Sheet from `read_sheet_raw()`.
+#' @param hdr Row number of the header.
+#' @return A list with `rows` (row numbers) and `years`.
+#' @noRd
+year_rows <- function(raw, hdr, publication) {
+  labels <- as.character(raw[[1]])
+  years  <- parse_tax_year(labels)
+  below  <- seq_along(labels) > hdr
+  rows   <- which(below & !is.na(years))
+  if (!length(rows)) abort_schema(publication, "any rows for financial years")
+  check_run(as.integer(substr(years[rows], 1L, 4L)), years[rows], publication)
+  warn_unread(raw, below & is.na(years) & grepl("^[0-9]{4}", trimws(labels)), publication)
+  list(rows = rows, years = years[rows])
+}
+
+#' Stop if a period appears twice, and warn if one is missing from the middle
+#' @noRd
+check_run <- function(n, labels, publication) {
+  if (anyDuplicated(n)) {
+    abort_schema(publication, "a single row for each period",
+                 found = paste(unique(labels[duplicated(n)]), collapse = ", "))
+  }
+  gap <- which(diff(sort(n)) > 1L)
+  if (length(gap)) {
+    after <- labels[order(n)][gap]
+    cli::cli_warn("{publication}: HMRC's table has no row for the period after {.val {after}}.")
+  }
+}
+
+#' Warn about rows that hold data but whose date could not be read
+#' @noRd
+warn_unread <- function(raw, suspect, publication) {
+  filled <- rowSums(!is.na(raw[-1L]) & raw[-1L] != "") > 0
+  bad <- trimws(as.character(raw[[1]]))[which(suspect & filled)]
+  if (length(bad)) {
+    cli::cli_warn(c("{publication}: left out {length(bad)} row{?s} whose date could not be read: {.val {bad}}.",
+                    "i" = "Please report this at {.url https://github.com/charlescoverdale/hmrc/issues}."))
+  }
 }
 
 #' snake_case identifier from a header label

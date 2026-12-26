@@ -20,12 +20,22 @@
 #'   `value`, and `status` (`"provisional"` for the years HMRC marks as
 #'   provisional, otherwise `NA`). Numbers of taxpayers are in thousands;
 #'   amounts in millions of pounds; percentages in per cent. Suppressed
-#'   cells return `NA`.
+#'   cells return `NA`. The male and female percentages start in 2004-05.
 #'
 #' @details
 #' Gains are after the deduction of taper relief and losses plus attributed
 #' gains, but before deduction of the Annual Exempt Amount. Trusts include
-#' personal representatives of the deceased. Statistics for the latest tax
+#' personal representatives of the deceased.
+#'
+#' The series has two breaks. Until 1989-90 a married couple counted as one
+#' individual. Gains and tax from 2008-09 are not directly comparable with
+#' earlier years, because taper relief ended in April 2008.
+#'
+#' Liabilities belong to the year in which the asset was sold, and most of
+#' the tax is paid the year after. For cash received, use
+#' [hmrc_tax_receipts()] with `tax = "capital_gains_tax"`.
+#'
+#' Statistics for the latest tax
 #' years are provisional and are revised in subsequent publications as late
 #' returns arrive.
 #'
@@ -66,16 +76,7 @@ hmrc_capital_gains <- function(tax_year = NULL,
   cli::cli_progress_step("Parsing data")
   out <- parse_cgt_table1(path)
 
-  if (!is.null(tax_year)) {
-    bad <- setdiff(tax_year, unique(out$tax_year))
-    if (length(bad) > 0) {
-      cli::cli_warn(c(
-        "Tax year{?s} not found: {.val {bad}}",
-        "i" = "Available years: {.val {unique(out$tax_year)}}"
-      ))
-    }
-    out <- out[out$tax_year %in% tax_year, ]
-  }
+  out <- filter_tax_years(out, tax_year)
   if (!is.null(measure)) out <- out[out$measure %in% measure, ]
   rownames(out) <- NULL
 
@@ -122,20 +123,20 @@ parse_cgt_table1 <- function(path) {
   if (is.na(hdr)) abort_schema(pub, "the Table 1 header row")
   idx <- match_columns(unlist(raw[hdr, ]), CGT_T1_COLS, pub)
 
-  years <- parse_tax_year(raw[[1]])
-  rows  <- which(!is.na(years) & seq_along(years) > hdr)
-  if (length(rows) == 0L) abort_schema(pub, "any year-of-disposal rows")
+  yr    <- year_rows(raw, hdr, pub)
+  rows  <- yr$rows
+  years <- yr$years
 
   first_prov <- cgt_first_provisional_year(raw[seq_len(hdr - 1L), , drop = FALSE])
   status <- if (is.na(first_prov)) {
     rep(NA_character_, length(rows))
   } else {
-    ifelse(years[rows] >= first_prov, "provisional", NA_character_)
+    ifelse(years >= first_prov, "provisional", NA_character_)
   }
 
   out <- do.call(rbind, lapply(names(CGT_T1_COLS), function(k) {
     data.frame(
-      tax_year = years[rows],
+      tax_year = years,
       measure  = k,
       value    = parse_num(raw[[idx[[k]]]][rows]),
       status   = status,

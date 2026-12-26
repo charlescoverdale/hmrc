@@ -28,7 +28,7 @@ An \code{hmrc_tbl} (long format) with columns \code{tax_year}, \code{measure},
 \code{value}, and \code{status} (\code{"provisional"} for the years HMRC marks as
 provisional, otherwise \code{NA}). Numbers of taxpayers are in thousands;
 amounts in millions of pounds; percentages in per cent. Suppressed
-cells return \code{NA}.
+cells return \code{NA}. The male and female percentages start in 2004-05.
 }
 \description{
 Downloads and tidies HMRC Table 1 of the Capital Gains Tax statistics
@@ -39,7 +39,17 @@ published annually each summer.
 \details{
 Gains are after the deduction of taper relief and losses plus attributed
 gains, but before deduction of the Annual Exempt Amount. Trusts include
-personal representatives of the deceased. Statistics for the latest tax
+personal representatives of the deceased.
+
+The series has two breaks. Until 1989-90 a married couple counted as one
+individual. Gains and tax from 2008-09 are not directly comparable with
+earlier years, because taper relief ended in April 2008.
+
+Liabilities belong to the year in which the asset was sold, and most of
+the tax is paid the year after. For cash received, use
+\code{\link[=hmrc_tax_receipts]{hmrc_tax_receipts()}} with \code{tax = "capital_gains_tax"}.
+
+Statistics for the latest tax
 years are provisional and are revised in subsequent publications as late
 returns arrive.
 }

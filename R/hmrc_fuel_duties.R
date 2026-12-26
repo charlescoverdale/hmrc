@@ -17,7 +17,8 @@
 #' @details
 #' `petrol` and `diesel` are HMRC's "Total petrol" and "Total diesel"
 #' columns. `other` is the sum of fuel oil, gas oil and road fuel gases.
-#' `total` is HMRC's total hydrocarbon oils receipts.
+#' `total` is HMRC's total hydrocarbon oils receipts. The split for March
+#' 1990 is an HMRC estimate.
 #'
 #' @source
 #' <https://www.gov.uk/government/statistics/hydrocarbon-oils-bulletin>
@@ -49,8 +50,7 @@ hmrc_fuel_duties <- function(fuel  = NULL,
       ))
     }
   }
-  if (!is.null(start)) parse_month_arg(start, "start")
-  if (!is.null(end))   parse_month_arg(end,   "end")
+  months <- check_months(start, end)
 
   slug <- "hydrocarbon-oils-bulletin"
   loc  <- resolve_govuk_attachment(slug, "Oils_Tab")
@@ -60,7 +60,7 @@ hmrc_fuel_duties <- function(fuel  = NULL,
   out <- parse_fuel_table(path)
 
   if (!is.null(fuel)) out <- out[out$fuel %in% fuel, ]
-  out <- filter_dates(out, start, end)
+  out <- filter_dates(out, months)
   rownames(out) <- NULL
 
   cli::cli_progress_done()

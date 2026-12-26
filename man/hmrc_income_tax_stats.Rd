@@ -25,7 +25,7 @@ An \code{hmrc_tbl} with columns \code{tax_year}, \code{income_range},
 Downloads and tidies HMRC Table 2.5, which reports the number of Income Tax
 payers and their liabilities grouped by total income range, for each
 available tax year. Numbers of taxpayers are in thousands; amounts are in
-millions of pounds unless otherwise noted. Published annually in May/June.
+millions of pounds unless otherwise noted. Published each summer.
 }
 \details{
 The earliest tax year is outturn from the Survey of Personal Incomes;

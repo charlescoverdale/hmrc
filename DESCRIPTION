@@ -12,7 +12,7 @@ Description: Provides functions to download, parse, and tidy statistical
     reproducible fiscal research. Covers monthly tax receipts (42 series),
     'VAT' (from 1973), fuel duties (from 1990), tobacco duties (from 1991),
     'Corporation Tax' receipts, stamp duty, research and development tax
-    credits (from 2000), tax gap estimates (from 2005), 'Income Tax'
+    credits (from 2016), tax gap estimates (from 2005), 'Income Tax'
     liabilities by income range, Capital Gains Tax, Inheritance Tax, the
     Patent Box, creative industries reliefs, and monthly property
     transaction counts. File URLs are resolved at runtime via the 'GOV.UK'

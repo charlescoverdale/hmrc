@@ -32,7 +32,12 @@
 #' components) have `gap_pct` of `NA`. Estimates HMRC shows as `<0.1` (below
 #' GBP 0.05bn) are returned as `NA`. Each June edition revises the whole
 #' series, so results change between editions; [hmrc_meta()] records the
-#' edition's publication date.
+#' edition's publication date. HMRC says about two thirds of the tax gap in
+#' 2023-24 and 2024-25 is projected, not measured.
+#'
+#' Totals and subtotals are rows too, with a `component` that starts with
+#' "Total". Leave them out before adding up or ranking components, but keep
+#' VAT, which has a total only.
 #'
 #' @source
 #' <https://www.gov.uk/government/statistics/measuring-tax-gaps>
@@ -70,17 +75,8 @@ hmrc_tax_gap <- function(tax      = NULL,
     }
     out <- out[out$tax %in% tax, ]
   }
-  if (!is.null(tax_year)) {
-    if (identical(tax_year, "latest")) tax_year <- max(out$tax_year)
-    bad <- setdiff(tax_year, unique(out$tax_year))
-    if (length(bad) > 0) {
-      cli::cli_warn(c(
-        "Tax year{?s} not found: {.val {bad}}",
-        "i" = "Available years: {.val {range(out$tax_year)}}"
-      ))
-    }
-    out <- out[out$tax_year %in% tax_year, ]
-  }
+  if (identical(tax_year, "latest")) tax_year <- max(out$tax_year)
+  out <- filter_tax_years(out, tax_year)
   rownames(out) <- NULL
 
   cli::cli_progress_done()

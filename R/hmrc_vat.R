@@ -16,10 +16,16 @@
 #'   `receipts_gbp_m`. Repayments are negative.
 #'
 #' @details
-#' Note that early years (pre-1985) have suppressed payment and repayment
-#' splits; only the total is available for those periods. From January 2021,
-#' import VAT collected via postponed VAT accounting is recorded within
-#' payments and repayments rather than the import VAT column.
+#' `total` is net of repayments: it is `payments` plus `repayments` (which are
+#' negative) plus `import_vat`, and `home_vat` is the first two together.
+#'
+#' Only the total goes back to April 1973. Import and home VAT start in April
+#' 1989, and payments and repayments in August 1992. Earlier months are `NA`.
+#' From January 2021, import VAT collected via postponed VAT accounting is
+#' recorded within payments and repayments rather than the import VAT column.
+#'
+#' HMRC treats the latest financial year as provisional until its annual
+#' accounts are published.
 #'
 #' @source
 #' <https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics>
@@ -51,8 +57,7 @@ hmrc_vat <- function(measure = NULL,
       ))
     }
   }
-  if (!is.null(start)) parse_month_arg(start, "start")
-  if (!is.null(end))   parse_month_arg(end,   "end")
+  months <- check_months(start, end)
 
   slug <- "value-added-tax-vat-annual-statistics"
   loc  <- resolve_govuk_attachment(slug, "Annual_UK_VAT")
@@ -62,7 +67,7 @@ hmrc_vat <- function(measure = NULL,
   out <- parse_vat_table(path)
 
   if (!is.null(measure)) out <- out[out$measure %in% measure, ]
-  out <- filter_dates(out, start, end)
+  out <- filter_dates(out, months)
   rownames(out) <- NULL
 
   cli::cli_progress_done()

@@ -75,37 +75,19 @@ hmrc_creative_industries <- function(sector   = NULL,
     }
   }
 
-  # The publication slug includes the month: try latest-year August + September
+  # Each edition has its own page, named after the month it comes out
   current_year <- as.integer(format(Sys.Date(), "%Y"))
-  loc <- NULL
-  candidates <- character(0)
-  for (yr in seq(current_year, current_year - 2L)) {
-    candidates <- c(candidates,
-                    paste0("creative-industries-statistics-august-", yr),
-                    paste0("creative-industries-statistics-september-", yr),
-                    paste0("creative-industries-statistics-", yr))
-  }
-  for (slug in candidates) {
-    loc <- tryCatch(
-      resolve_govuk_attachment(slug, "Creative_industries_tables"),
-      error = function(e) NULL
-    )
-    if (!is.null(loc)) break
-  }
-  if (is.null(loc)) {
-    cli::cli_abort(c(
-      "Could not find Creative Industries statistics on GOV.UK.",
-      "i" = "Tried slugs spanning {current_year - 2L} to {current_year}.",
-      "i" = "Check {.url https://www.gov.uk/government/collections/creative-industries-statistics}"
-    ))
-  }
+  slugs <- paste0("creative-industries-statistics-",
+                  c("", "september-", "august-"),
+                  rep(seq(current_year, current_year - 2L), each = 3L))
+  loc <- resolve_govuk_attachment(slugs, "Creative_industries_tables")
   path <- download_cached(loc$attachment_url, cache = cache)
 
   cli::cli_progress_step("Parsing data")
   out <- parse_creative_industries(path)
 
   if (!is.null(sector)) out <- out[out$sector %in% sector, ]
-  if (!is.null(tax_year)) out <- out[out$tax_year %in% tax_year, ]
+  out <- filter_tax_years(out, tax_year)
   rownames(out) <- NULL
 
   cli::cli_progress_done()
@@ -164,9 +146,9 @@ parse_creative_industries <- function(path) {
                          CREATIVE_COLS, pub,
                          optional = c("companies", "claims", "productions", "status"))
 
-    years <- parse_tax_year(raw[[1]])
-    rows  <- which(!is.na(years) & seq_along(years) > hdr)
-    if (length(rows) == 0L) next
+    yr    <- year_rows(raw, hdr, pub)
+    rows  <- yr$rows
+    years <- yr$years
 
     take_num <- function(key) {
       if (is.na(idx[[key]])) return(rep(NA_real_, length(rows)))
@@ -180,7 +162,7 @@ parse_creative_industries <- function(path) {
 
     results[[length(results) + 1L]] <- data.frame(
       sector       = sec,
-      tax_year     = years[rows],
+      tax_year     = years,
       companies    = take_num("companies"),
       claims       = take_num("claims"),
       productions  = take_num("productions"),

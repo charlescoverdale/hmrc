@@ -12,7 +12,8 @@ hmrc_property_transactions(
   nation = NULL,
   start = NULL,
   end = NULL,
-  cache = TRUE
+  cache = TRUE,
+  adjusted = FALSE
 )
 }
 \arguments{
@@ -28,6 +29,12 @@ Valid values: \code{"uk"}, \code{"england"}, \code{"scotland"}, \code{"wales"},
 \item{end}{Character \code{"YYYY-MM"} or a \code{Date} object.}
 
 \item{cache}{Logical. Use cached file if available (default \code{TRUE}).}
+
+\item{adjusted}{Logical. If \code{TRUE}, return the seasonally adjusted figures,
+which are HMRC's headline ones. HMRC publishes them for the UK only.
+The default, \code{FALSE}, returns unadjusted figures for the UK and each
+nation: these rise and fall with the time of year, so compare a month
+with the same month a year earlier.}
 }
 \value{
 An \code{hmrc_tbl} with columns \code{date}, \code{nation}, \code{type},
@@ -39,7 +46,8 @@ Downloads and tidies the HMRC Monthly Property Transactions bulletin,
 which counts residential and non-residential property transactions
 (SDLT returns, LBTT in Scotland, LTT in Wales) for England, Scotland,
 Wales, Northern Ireland, and the UK total. Data runs from April 2005
-to the most recent completed month.
+to the most recent completed month. Transactions of GBP 40,000 or more are
+counted, in the month they were completed.
 }
 \examples{
 \donttest{

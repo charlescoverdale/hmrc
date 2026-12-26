@@ -32,7 +32,8 @@ recent published month, updated twice per year (January and July).
 \details{
 \code{petrol} and \code{diesel} are HMRC's "Total petrol" and "Total diesel"
 columns. \code{other} is the sum of fuel oil, gas oil and road fuel gases.
-\code{total} is HMRC's total hydrocarbon oils receipts.
+\code{total} is HMRC's total hydrocarbon oils receipts. The split for March
+1990 is an HMRC estimate.
 }
 \examples{
 \donttest{

@@ -104,13 +104,13 @@ parse_stamp_duty_table <- function(path) {
   if (is.na(hdr)) abort_schema(pub, "the Table 1a header row")
   idx <- match_columns(unlist(raw[hdr, ]), STAMP_COLS, pub)
 
-  years <- parse_tax_year(raw[[1]])
-  rows  <- which(!is.na(years) & seq_along(years) > hdr)
-  if (length(rows) == 0L) abort_schema(pub, "any financial-year rows")
+  yr    <- year_rows(raw, hdr, pub)
+  rows  <- yr$rows
+  years <- yr$years
 
   out <- do.call(rbind, lapply(names(STAMP_COLS), function(k) {
     data.frame(
-      tax_year       = years[rows],
+      tax_year       = years,
       type           = k,
       description    = STAMP_DESC[[k]],
       receipts_gbp_m = parse_num(raw[[idx[[k]]]][rows]),

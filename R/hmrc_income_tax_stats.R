@@ -3,7 +3,7 @@
 #' Downloads and tidies HMRC Table 2.5, which reports the number of Income Tax
 #' payers and their liabilities grouped by total income range, for each
 #' available tax year. Numbers of taxpayers are in thousands; amounts are in
-#' millions of pounds unless otherwise noted. Published annually in May/June.
+#' millions of pounds unless otherwise noted. Published each summer.
 #'
 #' @param tax_year Character vector or `NULL` (default = all years). Filter to
 #'   specific tax years, e.g. `"2023-24"`.
@@ -57,16 +57,7 @@ hmrc_income_tax_stats <- function(tax_year = NULL,
   out$estimate <- income_tax_estimate_type(out$tax_year,
                                            income_tax_outturn_year(path))
 
-  if (!is.null(tax_year)) {
-    bad <- setdiff(tax_year, unique(out$tax_year))
-    if (length(bad) > 0) {
-      cli::cli_warn(c(
-        "Tax year{?s} not found: {.val {bad}}",
-        "i" = "Available years: {.val {unique(out$tax_year)}}"
-      ))
-    }
-    out <- out[out$tax_year %in% tax_year, ]
-  }
+  out <- filter_tax_years(out, tax_year)
   rownames(out) <- NULL
 
   cli::cli_progress_done()
@@ -110,8 +101,8 @@ parse_income_tax_sheet <- function(path, sheet) {
   range_raw <- range_raw[rows]
 
   is_all <- grepl("All Ranges", range_raw, ignore.case = TRUE)
-  income_lower <- parse_num(gsub("\\+", "", range_raw))
-  income_lower[is_all] <- NA_real_
+  income_lower <- rep(NA_real_, length(range_raw))
+  income_lower[!is_all] <- parse_num(gsub("\\+", "", range_raw[!is_all]))
   income_range <- ifelse(is_all, "All Ranges", gsub("[\u00a3,]", "", range_raw))
 
   col_vals <- function(key) parse_num(raw[[idx[[key]]]][rows])

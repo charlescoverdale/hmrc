@@ -7,8 +7,9 @@
 ^docs$
 ^pkgdown$
 ^CITATION\.cff$
-^IMPROVEMENT_PLAN\.md$
-^REVIEW_2026-09-12\.md$
+^README\.Rmd$
+^vignettes/.*\.orig$
+^vignettes/(precompute|setup)\.R$
 ^llms-full\.txt$
 ^llms\.txt$
 ^doc$

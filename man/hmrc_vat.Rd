@@ -31,10 +31,16 @@ import VAT, and home VAT. Monthly data runs from April 1973; the
 bulletin is published annually (December).
 }
 \details{
-Note that early years (pre-1985) have suppressed payment and repayment
-splits; only the total is available for those periods. From January 2021,
-import VAT collected via postponed VAT accounting is recorded within
-payments and repayments rather than the import VAT column.
+\code{total} is net of repayments: it is \code{payments} plus \code{repayments} (which are
+negative) plus \code{import_vat}, and \code{home_vat} is the first two together.
+
+Only the total goes back to April 1973. Import and home VAT start in April
+1989, and payments and repayments in August 1992. Earlier months are \code{NA}.
+From January 2021, import VAT collected via postponed VAT accounting is
+recorded within payments and repayments rather than the import VAT column.
+
+HMRC treats the latest financial year as provisional until its annual
+accounts are published.
 }
 \examples{
 \donttest{

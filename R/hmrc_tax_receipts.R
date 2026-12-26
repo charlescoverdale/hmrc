@@ -29,12 +29,26 @@
 #'   the `"hmrc_meta"` attribute and can be inspected with [hmrc_meta()].
 #'
 #' @details
-#' Months with no receipts for a head (for example Bank Levy outside its
-#' instalment months) are marked `[X]` by HMRC and returned as `NA`. If HMRC
-#' adds a new series to the bulletin (Vaping Products Duty is due from
-#' October 2026), it is returned under a snake_case `tax_head` built from its
-#' column label, with a one-off message, until the package adds it to
-#' [hmrc_list_tax_heads()].
+#' HMRC marks a month `[X]`, returned as `NA`, when the tax did not exist or
+#' when a monthly figure could reveal what one taxpayer paid. Taxes such as
+#' Bank Levy are then reported in a few months of the year. The months of a
+#' complete tax year still add up to HMRC's annual figure.
+#'
+#' Do not add up the rows of a month. `total_receipts` and `total_paid_over`
+#' are totals, and `nics_employer`, `nics_employee` and `nics_self_employed`
+#' are parts of `nics_total`, which also includes some smaller classes. HMRC's
+#' split of Income Tax into PAYE and Self Assessment, and its figure for
+#' offshore Corporation Tax, are not returned.
+#'
+#' HMRC advises caution in two places. Income Tax, National Insurance and VAT
+#' receipts from April 2026 are allocated to months in a new way, so
+#' comparisons with earlier years may mislead. The split between wine and
+#' cider duties from April 2023 is under review (as of December 2026).
+#'
+#' If HMRC adds a new series to the bulletin, it is returned under a
+#' snake_case `tax_head` built from its column label, with a one-off message,
+#' until the package adds it to [hmrc_list_tax_heads()]. That name works in
+#' `tax` too.
 #'
 #' @source
 #' <https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk>
@@ -53,18 +67,10 @@
 #' @export
 hmrc_tax_receipts <- function(tax = NULL, start = NULL, end = NULL, cache = TRUE) {
 
-  if (!is.null(tax)) {
-    valid <- tax_heads$tax_head
-    bad   <- setdiff(tax, valid)
-    if (length(bad) > 0) {
-      cli::cli_abort(c(
-        "Unknown tax head{?s}: {.val {bad}}",
-        "i" = "Run {.fn hmrc_list_tax_heads} to see valid values."
-      ))
-    }
+  if (!is.null(tax) && (!is.character(tax) || length(tax) == 0L || anyNA(tax))) {
+    cli::cli_abort("{.arg tax} must be {.code NULL} or a character vector of tax heads.")
   }
-  if (!is.null(start)) parse_month_arg(start, "start")
-  if (!is.null(end))   parse_month_arg(end,   "end")
+  months <- check_months(start, end)
 
   slug <- "hmrc-tax-and-nics-receipts-for-the-uk"
   loc  <- resolve_govuk_attachment(slug, "NS_Table\\.ods")
@@ -75,12 +81,20 @@ hmrc_tax_receipts <- function(tax = NULL, start = NULL, end = NULL, cache = TRUE
 
   if (!is.null(tax)) {
     absent <- setdiff(tax, unique(raw$tax_head))
+    # A head that HMRC has added since this release is in the bulletin only
+    bad <- setdiff(absent, tax_heads$tax_head)
+    if (length(bad) > 0) {
+      cli::cli_abort(c(
+        "Unknown tax head{?s}: {.val {bad}}",
+        "i" = "Run {.fn hmrc_list_tax_heads} to see valid values."
+      ))
+    }
     if (length(absent) > 0) {
       cli::cli_warn("Not in the current bulletin: {.val {absent}}")
     }
     raw <- raw[raw$tax_head %in% tax, ]
   }
-  raw <- filter_dates(raw, start, end)
+  raw <- filter_dates(raw, months)
   rownames(raw) <- NULL
 
   cli::cli_progress_done()
@@ -100,8 +114,8 @@ hmrc_tax_receipts <- function(tax = NULL, start = NULL, end = NULL, cache = TRUE
 
 # -- Internal: parse the NS_Table.ods -------------------------------------------
 
-# Column header label -> snake_case identifier. Sub-components marked
-# "(included within ...)" are skipped so heads do not double count.
+# Column header label -> snake_case identifier. Columns marked "(included
+# within ...)" are skipped.
 NS_COL_MAP <- c(
   "Total Paid Over"                   = "total_paid_over",
   "Total HMRC Receipts"               = "total_receipts",

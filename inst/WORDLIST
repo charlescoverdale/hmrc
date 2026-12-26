@@ -6,14 +6,13 @@ Apprenticeship
 ATED
 ATEDs
 ATO
+AVEC
 behaviour
-Behaviour
 behavioural
 biannual
 bn
 BoE
 catalogue
-Catalogue
 catalogue's
 CemPA
 CGT
@@ -27,6 +26,7 @@ EGL
 EIS
 EPC
 EPL
+ERIS
 etc
 EUROMOD
 filer
@@ -34,7 +34,6 @@ filers
 freshness
 GBP
 gov
-GOV
 gov.uk
 hardcoded
 hardcoding
@@ -44,6 +43,7 @@ HM
 HMRC's
 HRT
 IFS
+IFTC
 IHT
 ISA
 JOSS
@@ -70,9 +70,11 @@ OBR
 OData
 ODS
 ONS
+ORCID
 outturn
 PAYE
 pkgdown
+PolicyEngine
 POSIXct
 pre
 preprint
@@ -91,6 +93,7 @@ SDRT
 seasonally
 SEIS
 SME
+SMEs
 SPI
 standardising
 taxpayer
@@ -105,6 +108,7 @@ UKMOD
 UKMODfest
 Vaping
 VCT
+VGEC
 vintages
 yearly
 Zenodo

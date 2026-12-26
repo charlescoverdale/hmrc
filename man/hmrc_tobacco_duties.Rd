@@ -27,8 +27,12 @@ flags as provisional).
 }
 \description{
 Downloads and tidies the HMRC Tobacco Bulletin, which reports monthly
-tobacco products duty receipts by product type. Data runs from January
+tobacco products duty receipts by product type. Data runs from February
 1991 to the most recent published month.
+}
+\details{
+\code{other} includes tobacco for heating. Traders stock up just before a duty
+rise, so receipts can jump and then fall back around one.
 }
 \examples{
 \donttest{

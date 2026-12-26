@@ -44,12 +44,26 @@ the 15th working day of each month. HMRC's monthly table is a rolling
 window: it currently starts in April 2017.
 }
 \details{
-Months with no receipts for a head (for example Bank Levy outside its
-instalment months) are marked \verb{[X]} by HMRC and returned as \code{NA}. If HMRC
-adds a new series to the bulletin (Vaping Products Duty is due from
-October 2026), it is returned under a snake_case \code{tax_head} built from its
-column label, with a one-off message, until the package adds it to
-\code{\link[=hmrc_list_tax_heads]{hmrc_list_tax_heads()}}.
+HMRC marks a month \verb{[X]}, returned as \code{NA}, when the tax did not exist or
+when a monthly figure could reveal what one taxpayer paid. Taxes such as
+Bank Levy are then reported in a few months of the year. The months of a
+complete tax year still add up to HMRC's annual figure.
+
+Do not add up the rows of a month. \code{total_receipts} and \code{total_paid_over}
+are totals, and \code{nics_employer}, \code{nics_employee} and \code{nics_self_employed}
+are parts of \code{nics_total}, which also includes some smaller classes. HMRC's
+split of Income Tax into PAYE and Self Assessment, and its figure for
+offshore Corporation Tax, are not returned.
+
+HMRC advises caution in two places. Income Tax, National Insurance and VAT
+receipts from April 2026 are allocated to months in a new way, so
+comparisons with earlier years may mislead. The split between wine and
+cider duties from April 2023 is under review (as of December 2026).
+
+If HMRC adds a new series to the bulletin, it is returned under a
+snake_case \code{tax_head} built from its column label, with a one-off message,
+until the package adds it to \code{\link[=hmrc_list_tax_heads]{hmrc_list_tax_heads()}}. That name works in
+\code{tax} too.
 }
 \examples{
 \donttest{

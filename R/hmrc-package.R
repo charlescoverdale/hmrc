@@ -15,11 +15,11 @@
 #' - [hmrc_vat()]: monthly VAT receipts breakdown (April 1973 onwards)
 #' - [hmrc_rd_credits()]: annual R&D tax credit statistics (2016-17 onwards)
 #' - [hmrc_fuel_duties()]: monthly fuel duty receipts (January 1990 onwards)
-#' - [hmrc_tobacco_duties()]: monthly tobacco duty receipts (January 1991 onwards)
+#' - [hmrc_tobacco_duties()]: monthly tobacco duty receipts (February 1991 onwards)
 #' - [hmrc_corporation_tax()]: annual Corporation Tax receipts by type
 #' - [hmrc_capital_gains()]: annual CGT taxpayers, gains, liabilities (1987-88 onwards)
 #' - [hmrc_inheritance_tax()]: IHT estates and liabilities by net-estate band
-#' - [hmrc_patent_box()]: annual Patent Box election counts and relief
+#' - [hmrc_patent_box()]: annual Patent Box companies and relief
 #' - [hmrc_creative_industries()]: annual Film, High-end TV, Games, Theatre and other reliefs
 #'
 #' @section Discovery and infrastructure:

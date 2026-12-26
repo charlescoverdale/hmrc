@@ -1,7 +1,7 @@
 #' Download HMRC tobacco duty receipts
 #'
 #' Downloads and tidies the HMRC Tobacco Bulletin, which reports monthly
-#' tobacco products duty receipts by product type. Data runs from January
+#' tobacco products duty receipts by product type. Data runs from February
 #' 1991 to the most recent published month.
 #'
 #' @param product Character vector or `NULL` (default = all products).
@@ -14,6 +14,10 @@
 #' @return An `hmrc_tbl` with columns `date`, `product`, `description`,
 #'   `receipts_gbp_m`, and `provisional` (logical, `TRUE` for months HMRC
 #'   flags as provisional).
+#'
+#' @details
+#' `other` includes tobacco for heating. Traders stock up just before a duty
+#' rise, so receipts can jump and then fall back around one.
 #'
 #' @source
 #' <https://www.gov.uk/government/statistics/tobacco-bulletin>
@@ -45,8 +49,7 @@ hmrc_tobacco_duties <- function(product = NULL,
       ))
     }
   }
-  if (!is.null(start)) parse_month_arg(start, "start")
-  if (!is.null(end))   parse_month_arg(end,   "end")
+  months <- check_months(start, end)
 
   slug <- "tobacco-bulletin"
   loc  <- resolve_govuk_attachment(slug, "Tobacco_Tab")
@@ -56,7 +59,7 @@ hmrc_tobacco_duties <- function(product = NULL,
   out <- parse_tobacco_table(path)
 
   if (!is.null(product)) out <- out[out$product %in% product, ]
-  out <- filter_dates(out, start, end)
+  out <- filter_dates(out, months)
   rownames(out) <- NULL
 
   cli::cli_progress_done()

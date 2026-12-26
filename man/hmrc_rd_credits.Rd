@@ -31,18 +31,24 @@ scheme and Enhanced R&D Intensive Support (ERIS). Annual data runs from
 2016-17 to the most recent financial year, published annually in September.
 }
 \details{
+HMRC counts each claim in the financial year in which the company's
+accounting period ends, not when the money is paid.
+
 Figures for the most recent years are provisional and subject to revision
 as late claims are processed; the \code{status} column carries HMRC's label.
 
 For accounting periods beginning on or after 1 April 2024 the SME and RDEC
-schemes were replaced by the merged scheme and ERIS. HMRC reports these
-inside the existing groupings, so the series stay comparable over time:
-\code{sme} is HMRC's "SME Total" column, which includes SME intensives and
-ERIS; \code{rdec} is HMRC's "RDEC & Merged RDEC Total" column ("LC & RDEC
-Total" in editions before September 2026), which includes merged-scheme
-claims by large companies and SMEs; and \code{total} is HMRC's all-schemes
-total. The merged scheme and ERIS are not yet returned as separate
-schemes.
+schemes were replaced by the merged scheme and ERIS. \code{sme} is HMRC's "SME
+Total" column, which includes SME intensives and ERIS; \code{rdec} is HMRC's
+"RDEC & Merged RDEC Total" column ("LC & RDEC Total" in editions before
+September 2026), which includes merged-scheme claims by large companies
+and SMEs; and \code{total} is HMRC's all-schemes total.
+
+Do not compare \code{sme} or \code{rdec} in 2024-25 with earlier years. Most small
+companies now claim under the merged scheme, so their claims moved from
+\code{sme} to \code{rdec}, and HMRC says its figures for SMEs in 2024-25 are not
+comparable with previous years. The merged scheme and ERIS are not
+returned as separate schemes.
 }
 \examples{
 \donttest{

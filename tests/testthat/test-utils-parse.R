@@ -105,3 +105,66 @@ test_that("parse_govuk_time() handles GOV.UK offsets", {
                "2026-08-21 06:00:03")
   expect_true(is.na(parse_govuk_time(NA_character_)))
 })
+
+test_that("a marker after a number does not lose the number", {
+  expect_no_warning(expect_equal(parse_num(c("1,234 [r]", "56.7 [note 1][p]", "-89[r]")),
+                                 c(1234, 56.7, -89)))
+})
+
+test_that("text where a number should be is reported, not lost in silence", {
+  expect_warning(out <- parse_num(c("12", "see note", "34")), "see note")
+  expect_equal(out, c(12, NA, 34))
+  expect_no_warning(parse_num(c("[x]", "", NA, "-", "..", "N/A", "<0.1", "[no estimate]")))
+})
+
+test_that("an ambiguous heading stops, and names what it found", {
+  spec <- c(total = "^total", diesel = "diesel")
+  expect_equal(unname(match_columns(c("Month", "Total oils", "Diesel"), spec, "test")), 2:3)
+  expect_error(match_columns(c("Month", "Total oils", "Total petrol", "Diesel"), spec, "test"),
+               "Total oils | Total petrol", fixed = TRUE, class = "hmrc_error_schema")
+  expect_error(match_columns(c("Month", "Total diesel"), spec, "test"), class = "hmrc_error_schema")
+})
+
+test_that("dates are read with any note, and spans of years are not dates", {
+  expect_equal(parse_month_year(c("May 2025 (provisional)", "May 2025*", "May 2025 revised",
+                                  "May 2025 to June 2025")),
+               as.Date(c("2025-05-01", "2025-05-01", "2025-05-01", NA)))
+  expect_equal(parse_tax_year(c("2024-25 provisional", "2024 to 2025 (p) [r]", "2024-25*",
+                                "2005 to 2008", "2024-26", "1999 to 2000")),
+               c("2024-25", "2024-25", "2024-25", NA, NA, "1999-00"))
+})
+
+monthly <- function(...) {
+  rows <- c(list(c("Month", "Petrol", "Diesel")), list(...))
+  as.data.frame(do.call(rbind, rows), stringsAsFactors = FALSE)
+}
+
+test_that("a repeated month stops, and a missing or unreadable one is reported", {
+  ok <- monthly(c("January 2025", 1, 2), c("February 2025", 3, 4))
+  expect_no_warning(read_monthly_block(ok, "test"))
+  expect_error(read_monthly_block(monthly(c("January 2025", 1, 2), c("January 2025", 3, 4)), "test"),
+               "2025-01", class = "hmrc_error_schema")
+  expect_warning(read_monthly_block(monthly(c("January 2025", 1, 2), c("March 2025", 3, 4)), "test"),
+                 "after \"2025-01\"")
+  expect_warning(read_monthly_block(monthly(c("January 2025", 1, 2), c("Feb 2025 ??", 3, 4)), "test"),
+                 "Feb 2025 ??", fixed = TRUE)
+})
+
+test_that("a repeated year stops, and a missing or unreadable one is reported", {
+  annual <- function(...) {
+    as.data.frame(do.call(rbind, c(list(c("Year", "Relief")), list(...))), stringsAsFactors = FALSE)
+  }
+  ok <- year_rows(annual(c("2022-23", 1), c("2023 to 2024 [r]", 2), c("End of worksheet", NA)), 1L, "test")
+  expect_equal(ok, list(rows = 2:3, years = c("2022-23", "2023-24")))
+  expect_error(year_rows(annual(c("2022-23", 1), c("2022-23", 2)), 1L, "test"), class = "hmrc_error_schema")
+  expect_error(year_rows(annual(c("Total", 1)), 1L, "test"), class = "hmrc_error_schema")
+  expect_warning(year_rows(annual(c("2021-22", 1), c("2023-24", 2)), 1L, "test"), "2021-22")
+  expect_warning(year_rows(annual(c("2022-23", 1), c("2023-24 ??", 2)), 1L, "test"), "??", fixed = TRUE)
+})
+
+test_that("a tax year that is not in the table is reported", {
+  df <- data.frame(tax_year = c("2022-23", "2023-24"), v = 1:2)
+  expect_equal(filter_tax_years(df, NULL), df)
+  expect_warning(out <- filter_tax_years(df, c("2023-24", "1999-00")), "1999-00")
+  expect_equal(out$v, 2L)
+})

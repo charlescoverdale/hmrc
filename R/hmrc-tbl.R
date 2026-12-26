@@ -11,7 +11,8 @@
 #' @param source_url URL of the GOV.UK publication page.
 #' @param attachment_url Direct URL of the parsed attachment.
 #' @param slug GOV.UK statistics slug.
-#' @param cell_methods Either `"cash"`, `"accruals"`, `"liabilities"`, or
+#' @param cell_methods `"cash"` (receipts when paid), `"accruals"` (relief by
+#'   the accounting period it is for), `"liabilities"`, `"estimates"` or
 #'   `"counts"`. Helps downstream users avoid mixing apples and oranges.
 #' @param frequency `"monthly"`, `"quarterly"`, `"annual"`, or `"point_in_time"`.
 #' @param vintage_date `Date` of the as-of vintage; `NA` for the latest

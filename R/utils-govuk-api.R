@@ -11,6 +11,49 @@ hmrc_user_agent <- function() {
          " (https://github.com/charlescoverdale/hmrc)")
 }
 
+#' Perform a request, and say plainly what went wrong
+#'
+#' Every error has class `hmrc_error`, and one of `hmrc_error_not_found` (GOV.UK
+#' says there is no such page), `hmrc_error_network` (no answer) or
+#' `hmrc_error_upstream` (GOV.UK answered with an error). Only the first says
+#' anything about whether a page exists.
+#' @param url Address.
+#' @param timeout Seconds allowed for the whole request.
+#' @return An httr2 response with a status below 400.
+#' @noRd
+govuk_perform <- function(url, timeout) {
+  req <- httr2::request(url)
+  req <- httr2::req_user_agent(req, hmrc_user_agent())
+  req <- httr2::req_throttle(req, rate = 5 / 10)
+  req <- httr2::req_timeout(req, timeout)
+  req <- httr2::req_retry(
+    req, max_tries = 3,
+    is_transient = function(r) httr2::resp_status(r) %in% c(429L, 500L, 502L, 503L, 504L)
+  )
+  req <- httr2::req_error(req, is_error = function(r) FALSE)
+
+  resp <- tryCatch(httr2::req_perform(req), error = function(e) {
+    # httr2 wraps the reason that curl gives
+    reason <- conditionMessage(if (inherits(e$parent, "error")) e$parent else e)
+    cli::cli_abort(c("Could not connect to GOV.UK.", "x" = "{reason}"),
+                   class = c("hmrc_error_network", "hmrc_error"), call = NULL)
+  })
+
+  status <- httr2::resp_status(resp)
+  if (status %in% c(404L, 410L)) {
+    cli::cli_abort(c("GOV.UK has no page at {.url {url}}.",
+                     "i" = "HMRC may have moved or renamed the publication."),
+                   class = c("hmrc_error_not_found", "hmrc_error_upstream", "hmrc_error"),
+                   call = NULL)
+  }
+  if (status >= 400L) {
+    cli::cli_abort(c("GOV.UK could not answer (HTTP status {status}). Try again later.",
+                     "x" = "URL: {.url {url}}"),
+                   class = c("hmrc_error_upstream", "hmrc_error"), call = NULL)
+  }
+  resp
+}
+
 #' Resolve the current download URL for a GOV.UK statistics attachment
 #'
 #' HMRC files are hosted on `assets.publishing.service.gov.uk` with a media
@@ -18,46 +61,45 @@ hmrc_user_agent <- function() {
 #' the GOV.UK Content API and returns a list with both the publication page
 #' URL and the resolved attachment URL.
 #'
-#' @param slug GOV.UK statistics page slug.
+#' @param slug GOV.UK statistics page slug. Some publications have a new page
+#'   for each edition: give the possible slugs, newest first, and the first
+#'   that exists is used. A page that could not be read for any other reason is
+#'   an error, because the edition before it would be out of date.
 #' @param filename_pattern Regex pattern to identify the correct attachment.
 #' @return A list with `page_url`, `attachment_url`, `attachment_name`,
 #'   `slug`, and (when present) `public_updated_at`.
 #' @noRd
 resolve_govuk_attachment <- function(slug, filename_pattern) {
-  api_url <- paste0(GOVUK_CONTENT_API, slug)
-
   cli::cli_progress_step("Resolving download URL from GOV.UK Content API")
 
-  resp <- tryCatch(
-    httr2::request(api_url) |>
-      httr2::req_user_agent(hmrc_user_agent()) |>
-      httr2::req_throttle(rate = 5 / 10) |>
-      httr2::req_timeout(30) |>
-      httr2::req_retry(max_tries = 3) |>
-      httr2::req_error(is_error = function(r) FALSE) |>
-      httr2::req_perform(),
-    error = function(e) {
-      cli::cli_abort(c(
-        "Could not reach GOV.UK Content API.",
-        "i" = "Check your internet connection.",
-        "x" = conditionMessage(e)
-      ), class = c("hmrc_error_network", "hmrc_error"))
-    }
-  )
-
-  if (httr2::resp_status(resp) != 200L) {
-    cli::cli_abort(c(
-      "GOV.UK Content API returned HTTP {httr2::resp_status(resp)}.",
-      "i" = "The publication slug may have changed: {.val {slug}}"
-    ), class = c("hmrc_error_upstream", "hmrc_error"))
+  resp <- NULL
+  for (s in slug) {
+    resp <- tryCatch(
+      govuk_perform(paste0(GOVUK_CONTENT_API, s), timeout = 30),
+      hmrc_error_not_found = function(e) if (length(slug) == 1L) stop(e)
+    )
+    if (!is.null(resp)) break
   }
+  if (is.null(resp)) {
+    cli::cli_abort(c(
+      "GOV.UK has none of the pages where this publication is usually found.",
+      "x" = "Tried: {.val {slug}}",
+      "i" = "HMRC may have renamed it. Please report it at {.url https://github.com/charlescoverdale/hmrc/issues}."
+    ), class = c("hmrc_error_not_found", "hmrc_error_upstream", "hmrc_error"), call = NULL)
+  }
+  slug <- s
 
-  body        <- httr2::resp_body_json(resp)
-  attachments <- body$details$attachments
+  body <- tryCatch(httr2::resp_body_json(resp, check_type = FALSE), error = function(e) NULL)
+  if (!is.list(body)) {
+    cli::cli_abort("GOV.UK sent a reply that could not be read. Try again later.",
+                   class = c("hmrc_error_upstream", "hmrc_error"), call = NULL)
+  }
+  attachments <- Filter(function(a) is.character(a$url) && length(a$url) == 1L,
+                        body$details$attachments)
 
-  if (is.null(attachments) || length(attachments) == 0) {
+  if (length(attachments) == 0L) {
     cli::cli_abort("No attachments found for GOV.UK slug: {.val {slug}}",
-                   class = c("hmrc_error_upstream", "hmrc_error"))
+                   class = c("hmrc_error_upstream", "hmrc_error"), call = NULL)
   }
 
   matches <- Filter(
@@ -65,12 +107,12 @@ resolve_govuk_attachment <- function(slug, filename_pattern) {
     attachments
   )
 
-  if (length(matches) == 0) {
+  if (length(matches) == 0L) {
     filenames <- vapply(attachments, function(a) a$filename %||% "(unnamed)", character(1))
     cli::cli_abort(c(
       "No attachment matching {.val {filename_pattern}} found.",
       "i" = "Available files: {.val {filenames}}"
-    ), class = c("hmrc_error_upstream", "hmrc_error"))
+    ), class = c("hmrc_error_upstream", "hmrc_error"), call = NULL)
   }
 
   page_url <- paste0(GOVUK_BASE, GOVUK_PUBLICATION_PATH, slug)
@@ -130,45 +172,39 @@ hmrc_cache_path <- function(url, vintage_key = NULL) {
 #' @return Path to the local (cached) file.
 #' @noRd
 download_cached <- function(url, cache = TRUE, vintage_key = NULL) {
-  cache_dir  <- hmrc_cache_dir()
+  if (!is.logical(cache) || length(cache) != 1L || is.na(cache)) {
+    cli::cli_abort("{.arg cache} must be {.code TRUE} or {.code FALSE}.", call = NULL)
+  }
   cache_file <- hmrc_cache_path(url, vintage_key = vintage_key)
+  sheet <- tolower(tools::file_ext(cache_file)) %in% c("ods", "xlsx")
 
-  if (cache && file.exists(cache_file)) {
+  if (cache && file.exists(cache_file) && (!sheet || is_zip_file(cache_file))) {
     cli::cli_progress_step("Using cached file")
     return(cache_file)
   }
 
-  dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
   cli::cli_progress_step("Downloading data file")
+  resp <- govuk_perform(url, timeout = 120)
+  body <- if (httr2::resp_has_body(resp)) httr2::resp_body_raw(resp) else raw()
 
-  ext <- tools::file_ext(cache_file)
-  tmp <- tempfile("download-", tmpdir = cache_dir,
-                  fileext = if (nzchar(ext)) paste0(".", ext) else "")
-  on.exit(unlink(tmp), add = TRUE)
-
-  tryCatch(
-    httr2::request(url) |>
-      httr2::req_user_agent(hmrc_user_agent()) |>
-      httr2::req_throttle(rate = 5 / 10) |>
-      httr2::req_timeout(120) |>
-      httr2::req_retry(max_tries = 3) |>
-      httr2::req_perform(path = tmp),
-    error = function(e) {
-      cli::cli_abort(c(
-        "Download failed.",
-        "x" = conditionMessage(e)
-      ), class = c("hmrc_error_network", "hmrc_error"))
-    }
-  )
-
-  if (tolower(ext) %in% c("ods", "xlsx") && !is_zip_file(tmp)) {
+  if (length(body) == 0L || (sheet && !is_zip_bytes(body))) {
     cli::cli_abort(c(
       "The downloaded file is not a valid spreadsheet.",
       "i" = "GOV.UK may have returned an error page. Try again later.",
       "x" = "URL: {.url {url}}"
-    ), class = c("hmrc_error_upstream", "hmrc_error"))
+    ), class = c("hmrc_error_upstream", "hmrc_error"), call = NULL)
   }
 
+  cache_dir <- dirname(cache_file)
+  dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
+  if (file.access(cache_dir, 2L) != 0L) {
+    cli::cli_warn("Could not write to the cache folder {.path {cache_dir}}.")
+    cache_file <- file.path(tempdir(), basename(cache_file))
+    cache_dir  <- tempdir()
+  }
+  tmp <- tempfile("download-", tmpdir = cache_dir)
+  on.exit(unlink(tmp), add = TRUE)
+  writeBin(body, tmp)
   if (!file.rename(tmp, cache_file)) {
     file.copy(tmp, cache_file, overwrite = TRUE)
   }
@@ -178,8 +214,12 @@ download_cached <- function(url, cache = TRUE, vintage_key = NULL) {
 #' Does a file start with the zip signature? (ODS and XLSX are zip files)
 #' @noRd
 is_zip_file <- function(path) {
-  sig <- tryCatch(readBin(path, "raw", n = 2L), error = function(e) raw(0))
-  length(sig) == 2L && identical(sig, charToRaw("PK"))
+  is_zip_bytes(tryCatch(readBin(path, "raw", n = 2L), error = function(e) raw(0)))
+}
+
+#' @noRd
+is_zip_bytes <- function(x) {
+  length(x) >= 2L && identical(x[1:2], charToRaw("PK"))
 }
 
 #' Parse a GOV.UK timestamp such as "2026-08-21T07:00:03+01:00" to POSIXct UTC

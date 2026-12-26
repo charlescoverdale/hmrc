@@ -22,6 +22,11 @@ hmrc_clear_cache(max_age_days = NULL)
 
 Invisibly returns the number of files deleted.
 
+## Details
+
+In a folder set with `options(hmrc.cache_dir = )`, only files that hmrc
+downloaded are deleted. Anything else there is left alone.
+
 ## See also
 
 Other infrastructure:

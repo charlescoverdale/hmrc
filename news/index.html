@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">hmrc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,52 @@
       <small>Source: <a href="https://github.com/charlescoverdale/hmrc/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="hmrc-development-version">hmrc (development version)<a class="anchor" aria-label="anchor" href="#hmrc-development-version"></a></h2>
+<div class="section level3">
+<h3 id="fixes-that-change-what-is-returned-development-version">Fixes that change what is returned<a class="anchor" aria-label="anchor" href="#fixes-that-change-what-is-returned-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/hmrc_corporation_tax.html">hmrc_corporation_tax()</a></code> and <code><a href="../reference/hmrc_creative_industries.html">hmrc_creative_industries()</a></code> returned last year’s edition, without a warning, if GOV.UK failed to answer for this year’s. They now go back a year only when GOV.UK says this year’s page does not exist, and stop with an error otherwise.</li>
+<li>
+<code><a href="../reference/hmrc_rd_credits.html">hmrc_rd_credits()</a></code> and <code><a href="../reference/hmrc_patent_box.html">hmrc_patent_box()</a></code> were labelled as cash (<code>cell_methods = "counts/cash"</code>). HMRC counts each claim in the year the company’s accounting period ended, so they are now labelled <code>"accruals"</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="corrections-to-the-help-pages-and-guides-development-version">Corrections to the help pages and guides<a class="anchor" aria-label="anchor" href="#corrections-to-the-help-pages-and-guides-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/hmrc_rd_credits.html">hmrc_rd_credits()</a></code>: the help said that <code>sme</code> and <code>rdec</code> stay comparable over time. They do not. Most small companies moved to the merged scheme in 2024-25, so their claims moved from <code>sme</code> to <code>rdec</code>.</li>
+<li>
+<code><a href="../reference/hmrc_vat.html">hmrc_vat()</a></code>: import and home VAT start in April 1989, and payments and repayments in August 1992. The help said 1985.</li>
+<li>
+<code><a href="../reference/hmrc_tobacco_duties.html">hmrc_tobacco_duties()</a></code> starts in February 1991, not January.</li>
+<li>
+<code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code>: <code>nics_employer</code>, <code>nics_employee</code> and <code>nics_self_employed</code> do not add up to <code>nics_total</code>, which includes smaller classes. The help also explains HMRC’s <code>[X]</code> mark, the columns that are not returned, and the two places where HMRC advises caution.</li>
+<li>
+<code><a href="../reference/hmrc_property_transactions.html">hmrc_property_transactions()</a></code>: the help did not say that the figures are not seasonally adjusted.</li>
+<li>
+<code><a href="../reference/hmrc_patent_box.html">hmrc_patent_box()</a></code> counts companies claiming the relief, not companies electing into the regime.</li>
+<li>
+<code><a href="../reference/hmrc_capital_gains.html">hmrc_capital_gains()</a></code> and <code><a href="../reference/hmrc_inheritance_tax.html">hmrc_inheritance_tax()</a></code> describe the breaks in their series.</li>
+<li>The guide took repayments off a VAT total that was already net of them, ranked totals among the components of the tax gap, and called Capital Gains Tax liabilities receipts. The guide and README are now built by running their code.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>
+<code>hmrc_property_transactions(adjusted = TRUE)</code> returns HMRC’s headline, seasonally adjusted figures for the UK.</li>
+<li>
+<code>hmrc_tax_receipts(tax = )</code> accepts a tax that HMRC has added to the bulletin since the package was released.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>A lost connection, a page that GOV.UK does not have and a GOV.UK error are now told apart. The error gives the reason and has class <code>hmrc_error_network</code>, <code>hmrc_error_not_found</code> or <code>hmrc_error_upstream</code>.</li>
+<li>A download that fails or is not a spreadsheet no longer replaces a good copy in the cache.</li>
+<li>
+<code>start</code> and <code>end</code> must be a single month, and <code>start</code> cannot be after <code>end</code>. Values such as <code>"2025-13"</code> gave a confusing error, and reversed dates gave an empty table.</li>
+<li>All functions warn when the months or tax years asked for are not in the table. <code><a href="../reference/hmrc_creative_industries.html">hmrc_creative_industries()</a></code> and the monthly functions returned no rows without saying why.</li>
+<li>A file whose layout has changed is more likely to stop with an error. That covers a heading that fits two columns, a month, year or type that appears twice, and an Inheritance Tax table without all its columns. Cells that are not numbers, and rows whose date cannot be read, are reported. A figure followed by a marker, such as <code>1,234 [r]</code>, is kept.</li>
+<li>
+<code><a href="../reference/hmrc_clear_cache.html">hmrc_clear_cache()</a></code> deletes only files that hmrc downloaded. If you had pointed <code>options(hmrc.cache_dir = )</code> at a folder that held your own work, it deleted every file in it. The default cache folder was never affected. <code><a href="../reference/hmrc_cache_info.html">hmrc_cache_info()</a></code> counts the same files.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.1" id="hmrc-041">hmrc 0.4.1<a class="anchor" aria-label="anchor" href="#hmrc-041"></a></h2><p class="text-muted">CRAN release: 2026-11-01</p>
 <p>HMRC changed the layout or file names of several publications between June and August 2026. This release repairs every fetcher against the current editions, fixes value errors that were returned without warning, and removes the example error reported by CRAN’s <code>--run-donttest</code> check.</p>

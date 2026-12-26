@@ -3,8 +3,7 @@
 Downloads and tidies HMRC Table 2.5, which reports the number of Income
 Tax payers and their liabilities grouped by total income range, for each
 available tax year. Numbers of taxpayers are in thousands; amounts are
-in millions of pounds unless otherwise noted. Published annually in
-May/June.
+in millions of pounds unless otherwise noted. Published each summer.
 
 ## Usage
 
@@ -68,17 +67,17 @@ try({
   it[it$income_range == "All Ranges", ]
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [172ms]
+#> ✔ Resolving download URL from GOV.UK Content API [526ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [831ms]
+#> ✔ Downloading data file [21ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [47ms]
+#> ✔ Parsing data [57ms]
 #> 
 #> # Income Tax liabilities by income range (Table 2.5)
 #> # Source: https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range
-#> # Fetched 2026-12-15 20:05:03 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 4 rows x 9 cols
+#> # Fetched 2026-12-26 10:47:06 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 4 rows x 9 cols
 #> 
 #>    tax_year income_range income_lower_gbp taxpayers_thousands
 #> 12  2023-24   All Ranges               NA               36700

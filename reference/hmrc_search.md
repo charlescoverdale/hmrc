@@ -56,7 +56,7 @@ hmrc_search("vat")
 #> 2 hmrc_tax_receipts   monthly 2017-04
 #> 3          hmrc_vat   monthly 1973-04
 #>                                                                                                                              description
-#> 1                                                                                  Annual Patent Box election counts and relief claimed.
+#> 1                                                                 Annual number of companies claiming Patent Box relief, and the amount.
 #> 2 Monthly cash receipts for 42 series (Income Tax, NICs, VAT, Corporation Tax, duties, etc.). Rolling window, currently from April 2017.
 #> 3                                       Monthly VAT receipts split into payments, repayments, import VAT, and home VAT, from April 1973.
 
@@ -98,7 +98,7 @@ hmrc_search(implemented = TRUE, frequency = "annual")
 #> 3                                               Annual film, HETV, animation, children's TV, video games, theatre, orchestra, and museum reliefs.
 #> 4                  Income Tax payers, total income, liability and average rate by income range (Table 2.5): latest outturn year plus projections.
 #> 5                                 Estates, tax due, average tax and effective rate by net-estate band for the latest year of death (Table 12.1a).
-#> 6                                                                                           Annual Patent Box election counts and relief claimed.
+#> 6                                                                          Annual number of companies claiming Patent Box relief, and the amount.
 #> 7                  Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes (including ERIS and the merged scheme) from 2016-17.
 #> 8                    Annual Stamp Duty Land Tax, Stamp Duty Reserve Tax and stamp duty on documents, with share and overall totals, from 2003-04.
 #> 9                    Tax gap by tax, taxpayer group and component, as a per cent of liabilities and in GBP bn, from 2005-06 (Tables 1.1 and 1.2).

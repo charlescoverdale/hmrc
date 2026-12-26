@@ -69,12 +69,28 @@ Provenance metadata (source URL, fetch time, vintage) is attached as the
 
 ## Details
 
-Months with no receipts for a head (for example Bank Levy outside its
-instalment months) are marked `[X]` by HMRC and returned as `NA`. If
-HMRC adds a new series to the bulletin (Vaping Products Duty is due from
-October 2026), it is returned under a snake_case `tax_head` built from
-its column label, with a one-off message, until the package adds it to
+HMRC marks a month `[X]`, returned as `NA`, when the tax did not exist
+or when a monthly figure could reveal what one taxpayer paid. Taxes such
+as Bank Levy are then reported in a few months of the year. The months
+of a complete tax year still add up to HMRC's annual figure.
+
+Do not add up the rows of a month. `total_receipts` and
+`total_paid_over` are totals, and `nics_employer`, `nics_employee` and
+`nics_self_employed` are parts of `nics_total`, which also includes some
+smaller classes. HMRC's split of Income Tax into PAYE and Self
+Assessment, and its figure for offshore Corporation Tax, are not
+returned.
+
+HMRC advises caution in two places. Income Tax, National Insurance and
+VAT receipts from April 2026 are allocated to months in a new way, so
+comparisons with earlier years may mislead. The split between wine and
+cider duties from April 2023 is under review (as of December 2026).
+
+If HMRC adds a new series to the bulletin, it is returned under a
+snake_case `tax_head` built from its column label, with a one-off
+message, until the package adds it to
 [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md).
+That name works in `tax` too.
 
 ## See also
 
@@ -103,17 +119,17 @@ try({
   head(tr)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [17ms]
+#> ✔ Resolving download URL from GOV.UK Content API [27ms]
 #> 
 #> ℹ Using cached file
-#> ✔ Using cached file [4ms]
+#> ✔ Using cached file [6ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [44ms]
+#> ✔ Parsing data [57ms]
 #> 
 #> # HMRC tax receipts and NICs (monthly bulletin)
 #> # Source: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
-#> # Fetched 2026-12-15 20:05:11 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
+#> # Fetched 2026-12-26 10:47:14 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
 #> 
 #>         date   tax_head                           description receipts_gbp_m
 #> 1 2025-04-01 income_tax Income Tax (PAYE and Self Assessment)          29822

@@ -43,7 +43,8 @@ flags as provisional).
 
 `petrol` and `diesel` are HMRC's "Total petrol" and "Total diesel"
 columns. `other` is the sum of fuel oil, gas oil and road fuel gases.
-`total` is HMRC's total hydrocarbon oils receipts.
+`total` is HMRC's total hydrocarbon oils receipts. The split for March
+1990 is an HMRC estimate.
 
 ## See also
 
@@ -72,17 +73,17 @@ try({
   head(fuel)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [182ms]
+#> ✔ Resolving download URL from GOV.UK Content API [158ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [1.3s]
+#> ✔ Downloading data file [876ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [97ms]
+#> ✔ Parsing data [119ms]
 #> 
 #> # Hydrocarbon Oils Bulletin (fuel duties)
 #> # Source: https://www.gov.uk/government/statistics/hydrocarbon-oils-bulletin
-#> # Fetched 2026-12-15 20:05:01 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 5 cols
+#> # Fetched 2026-12-26 10:47:05 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 5 cols
 #> 
 #>         date  fuel                     description receipts_gbp_m provisional
 #> 1 2024-01-01 total Total hydrocarbon oils receipts       1834.276       FALSE

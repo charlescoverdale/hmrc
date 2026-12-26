@@ -41,15 +41,25 @@ An `hmrc_tbl` (long format) with columns `tax_year`, `measure`, `value`,
 and `status` (`"provisional"` for the years HMRC marks as provisional,
 otherwise `NA`). Numbers of taxpayers are in thousands; amounts in
 millions of pounds; percentages in per cent. Suppressed cells return
-`NA`.
+`NA`. The male and female percentages start in 2004-05.
 
 ## Details
 
 Gains are after the deduction of taper relief and losses plus attributed
 gains, but before deduction of the Annual Exempt Amount. Trusts include
-personal representatives of the deceased. Statistics for the latest tax
-years are provisional and are revised in subsequent publications as late
-returns arrive.
+personal representatives of the deceased.
+
+The series has two breaks. Until 1989-90 a married couple counted as one
+individual. Gains and tax from 2008-09 are not directly comparable with
+earlier years, because taper relief ended in April 2008.
+
+Liabilities belong to the year in which the asset was sold, and most of
+the tax is paid the year after. For cash received, use
+[`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md)
+with `tax = "capital_gains_tax"`.
+
+Statistics for the latest tax years are provisional and are revised in
+subsequent publications as late returns arrive.
 
 ## See also
 
@@ -78,17 +88,17 @@ try({
   tail(cgt)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [248ms]
+#> ✔ Resolving download URL from GOV.UK Content API [295ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [768ms]
+#> ✔ Downloading data file [488ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [28ms]
+#> ✔ Parsing data [53ms]
 #> 
 #> # Capital Gains Tax statistics (Table 1)
 #> # Source: https://www.gov.uk/government/statistics/capital-gains-tax-statistics
-#> # Fetched 2026-12-15 20:04:57 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 6 rows x 4 cols
+#> # Fetched 2026-12-26 10:47:01 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 6 rows x 4 cols
 #> 
 #>    tax_year         measure value      status
 #> 33  2019-20 tax_total_gbp_m 10095        <NA>

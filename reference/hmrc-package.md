@@ -35,7 +35,7 @@ current.
   monthly fuel duty receipts (January 1990 onwards)
 
 - [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md):
-  monthly tobacco duty receipts (January 1991 onwards)
+  monthly tobacco duty receipts (February 1991 onwards)
 
 - [`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.md):
   annual Corporation Tax receipts by type
@@ -47,7 +47,7 @@ current.
   IHT estates and liabilities by net-estate band
 
 - [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md):
-  annual Patent Box election counts and relief
+  annual Patent Box companies and relief
 
 - [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md):
   annual Film, High-end TV, Games, Theatre and other reliefs
@@ -96,7 +96,9 @@ Useful links:
 ## Author
 
 **Maintainer**: Charles Coverdale <charlesfcoverdale@gmail.com>
+([ORCID](https://orcid.org/0009-0005-0405-6153))
 
 Authors:
 
 - Charles Coverdale <charlesfcoverdale@gmail.com>
+  ([ORCID](https://orcid.org/0009-0005-0405-6153))

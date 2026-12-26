@@ -1,11 +1,10 @@
 # Download HMRC Patent Box relief statistics
 
 Downloads and tidies Table 1 of the HMRC Patent Box Relief Statistics:
-annual number of companies electing into the Patent Box regime and the
-total relief claimed (in GBP million). The Patent Box was introduced
-from 1 April 2013; data runs from tax year 2013-14 to the most recent
-published year (typically with a one-year provisional lag). Published
-annually each September.
+annual number of companies claiming relief under the Patent Box and the
+amount of relief (in GBP million). The Patent Box was introduced from 1
+April 2013; data runs from 2013-14 to the most recent published year,
+which is a projection. Published annually each September.
 
 ## Usage
 
@@ -38,8 +37,8 @@ An `hmrc_tbl` with columns:
 
 - companies:
 
-  Numeric. Number of companies electing into the regime (rounded to
-  nearest 5 by HMRC).
+  Numeric. Number of companies claiming the relief (rounded to nearest 5
+  by HMRC).
 
 - relief_gbp_m:
 
@@ -49,6 +48,11 @@ An `hmrc_tbl` with columns:
 
   Character. HMRC's label for the year where it gives one (e.g.
   `"projection"` for the latest year), otherwise `NA`.
+
+## Details
+
+HMRC counts each company in the financial year in which its accounting
+period ends, not when the relief is paid.
 
 ## See also
 
@@ -76,17 +80,17 @@ try({
   hmrc_patent_box()
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [179ms]
+#> ✔ Resolving download URL from GOV.UK Content API [158ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [203ms]
+#> ✔ Downloading data file [500ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [10ms]
+#> ✔ Parsing data [17ms]
 #> 
 #> # Patent Box reliefs statistics (Table 1)
 #> # Source: https://www.gov.uk/government/statistics/patent-box-reliefs-statistics
-#> # Fetched 2026-12-15 20:05:04 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 12 rows x 4 cols
+#> # Fetched 2026-12-26 10:47:09 UTC | Vintage: latest | Cells: accruals | Freq: annual | 12 rows x 4 cols
 #> 
 #>    tax_year companies relief_gbp_m     status
 #> 1   2013-14       835          376       <NA>

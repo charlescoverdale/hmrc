@@ -15,7 +15,7 @@ edition revises earlier years. Published annually in June."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">hmrc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -113,7 +113,11 @@ liabilities (Table 1.1).</p></dd>
 components) have <code>gap_pct</code> of <code>NA</code>. Estimates HMRC shows as <code>&lt;0.1</code> (below
 GBP 0.05bn) are returned as <code>NA</code>. Each June edition revises the whole
 series, so results change between editions; <code><a href="hmrc_meta.html">hmrc_meta()</a></code> records the
-edition's publication date.</p>
+edition's publication date. HMRC says about two thirds of the tax gap in
+2023-24 and 2024-25 is projected, not measured.</p>
+<p>Totals and subtotals are rows too, with a <code>component</code> that starts with
+"Total". Leave them out before adding up or ranking components, but keep
+VAT, which has a total only.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -142,17 +146,17 @@ edition's publication date.</p>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">gap</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Resolving download URL from GOV.UK Content API</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Resolving download URL from GOV.UK Content API <span style="color: #B2B2B2;">[202ms]</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Resolving download URL from GOV.UK Content API <span style="color: #B2B2B2;">[154ms]</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Downloading data file</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Downloading data file <span style="color: #B2B2B2;">[1.1s]</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Downloading data file <span style="color: #B2B2B2;">[179ms]</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Parsing data</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Parsing data <span style="color: #B2B2B2;">[121ms]</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Parsing data <span style="color: #B2B2B2;">[152ms]</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> # Measuring Tax Gaps</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> # Source: https://www.gov.uk/government/statistics/measuring-tax-gaps-tables</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # Fetched 2026-12-15 20:05:11 UTC | Vintage: latest | Cells: estimates | Freq: annual | 6 rows x 6 cols</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # Fetched 2026-12-26 10:47:14 UTC | Vintage: latest | Cells: estimates | Freq: annual | 6 rows x 6 cols</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    tax_year           tax          type     component gap_pct gap_gbp_bn</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 15  2019-20 Total tax gap Total tax gap Total tax gap     6.0       40.1</span>

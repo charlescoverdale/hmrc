@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Download and Tidy HMRC Statistical Data">
-<meta name="description" content="Provides functions to download, parse, and tidy statistical data published by HM Revenue and Customs (HMRC) on GOV.UK. Returns annotated hmrc_tbl data frames with provenance metadata (source URL, publication date, fetch time, cell methods) for reproducible fiscal research. Covers monthly tax receipts (42 series), VAT (from 1973), fuel duties (from 1990), tobacco duties (from 1991), Corporation Tax receipts, stamp duty, research and development tax credits (from 2000), tax gap estimates (from 2005), Income Tax liabilities by income range, Capital Gains Tax, Inheritance Tax, the Patent Box, creative industries reliefs, and monthly property transaction counts. File URLs are resolved at runtime via the GOV.UK Content API &lt;https://www.gov.uk/api/content&gt;, so data is always current without hardcoded URLs. Files are cached locally between sessions.">
-<meta property="og:description" content="Provides functions to download, parse, and tidy statistical data published by HM Revenue and Customs (HMRC) on GOV.UK. Returns annotated hmrc_tbl data frames with provenance metadata (source URL, publication date, fetch time, cell methods) for reproducible fiscal research. Covers monthly tax receipts (42 series), VAT (from 1973), fuel duties (from 1990), tobacco duties (from 1991), Corporation Tax receipts, stamp duty, research and development tax credits (from 2000), tax gap estimates (from 2005), Income Tax liabilities by income range, Capital Gains Tax, Inheritance Tax, the Patent Box, creative industries reliefs, and monthly property transaction counts. File URLs are resolved at runtime via the GOV.UK Content API &lt;https://www.gov.uk/api/content&gt;, so data is always current without hardcoded URLs. Files are cached locally between sessions.">
+<meta name="description" content="Provides functions to download, parse, and tidy statistical data published by HM Revenue and Customs (HMRC) on GOV.UK. Returns annotated hmrc_tbl data frames with provenance metadata (source URL, publication date, fetch time, cell methods) for reproducible fiscal research. Covers monthly tax receipts (42 series), VAT (from 1973), fuel duties (from 1990), tobacco duties (from 1991), Corporation Tax receipts, stamp duty, research and development tax credits (from 2016), tax gap estimates (from 2005), Income Tax liabilities by income range, Capital Gains Tax, Inheritance Tax, the Patent Box, creative industries reliefs, and monthly property transaction counts. File URLs are resolved at runtime via the GOV.UK Content API &lt;https://www.gov.uk/api/content&gt;, so data is always current without hardcoded URLs. Files are cached locally between sessions.">
+<meta property="og:description" content="Provides functions to download, parse, and tidy statistical data published by HM Revenue and Customs (HMRC) on GOV.UK. Returns annotated hmrc_tbl data frames with provenance metadata (source URL, publication date, fetch time, cell methods) for reproducible fiscal research. Covers monthly tax receipts (42 series), VAT (from 1973), fuel duties (from 1990), tobacco duties (from 1991), Corporation Tax receipts, stamp duty, research and development tax credits (from 2016), tax gap estimates (from 2005), Income Tax liabilities by income range, Capital Gains Tax, Inheritance Tax, the Patent Box, creative industries reliefs, and monthly property transaction counts. File URLs are resolved at runtime via the GOV.UK Content API &lt;https://www.gov.uk/api/content&gt;, so data is always current without hardcoded URLs. Files are cached locally between sessions.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">hmrc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,7 +112,7 @@
 <tr>
 <td><code><a href="reference/hmrc_vat.html">hmrc_vat()</a></code></td>
 <td>Monthly VAT receipts (payments, repayments, import VAT, home VAT)</td>
-<td>Apr 1973 onwards</td>
+<td>Apr 1973 onwards (total), 1989 or 1992 (split)</td>
 </tr>
 <tr>
 <td><code><a href="reference/hmrc_fuel_duties.html">hmrc_fuel_duties()</a></code></td>
@@ -122,7 +122,7 @@
 <tr>
 <td><code><a href="reference/hmrc_tobacco_duties.html">hmrc_tobacco_duties()</a></code></td>
 <td>Monthly tobacco duty receipts (cigarettes, cigars, hand-rolling, other)</td>
-<td>Jan 1991 onwards</td>
+<td>Feb 1991 onwards</td>
 </tr>
 <tr>
 <td><code><a href="reference/hmrc_corporation_tax.html">hmrc_corporation_tax()</a></code></td>
@@ -151,7 +151,7 @@
 </tr>
 <tr>
 <td><code><a href="reference/hmrc_property_transactions.html">hmrc_property_transactions()</a></code></td>
-<td>Monthly residential and non-residential transactions by UK nation</td>
+<td>Monthly residential and non-residential transactions by UK nation, and seasonally adjusted for the UK</td>
 <td>Apr 2005 onwards</td>
 </tr>
 <tr>
@@ -166,7 +166,7 @@
 </tr>
 <tr>
 <td><code><a href="reference/hmrc_patent_box.html">hmrc_patent_box()</a></code></td>
-<td>Annual companies electing into the Patent Box and total relief</td>
+<td>Annual companies claiming Patent Box relief and the amount</td>
 <td>2013-14 onwards</td>
 </tr>
 <tr>
@@ -223,7 +223,7 @@
 <div class="section level2">
 <h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
 </h2>
-<p>Outputs below are from a live run on 30 September 2026. Every result also prints a short provenance header, shown once in the first example and omitted after that.</p>
+<p>The results below are from 26 December 2026. HMRC revises its figures, so later downloads may differ. Every result prints a short header that says where it came from.</p>
 <div class="section level3">
 <h3 id="hmrc_tax_receipts-monthly-tax-head-receipts">
 <code>hmrc_tax_receipts()</code>: monthly tax head receipts<a class="anchor" aria-label="anchor" href="#hmrc_tax_receipts-monthly-tax-head-receipts"></a>
@@ -231,18 +231,18 @@
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://charlescoverdale.github.io/hmrc/">hmrc</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="reference/hmrc_tax_receipts.html">hmrc_tax_receipts</a></span><span class="op">(</span>tax <span class="op">=</span> <span class="st">"vat"</span>, start <span class="op">=</span> <span class="st">"2026-04"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="reference/hmrc_tax_receipts.html">hmrc_tax_receipts</a></span><span class="op">(</span>tax <span class="op">=</span> <span class="st">"vat"</span><span class="op">)</span>, <span class="fl">6</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # HMRC tax receipts and NICs (monthly bulletin)</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:48 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:38 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;        date tax_head     description receipts_gbp_m</span></span>
-<span><span class="co">#&gt;  2026-04-01      vat Value Added Tax          18310</span></span>
-<span><span class="co">#&gt;  2026-05-01      vat Value Added Tax          15950</span></span>
-<span><span class="co">#&gt;  2026-06-01      vat Value Added Tax          10276</span></span>
-<span><span class="co">#&gt;  2026-07-01      vat Value Added Tax          20233</span></span>
-<span><span class="co">#&gt;  2026-08-01      vat Value Added Tax          15874</span></span>
-<span><span class="co">#&gt;  2026-09-01      vat Value Added Tax           9853</span></span>
+<span><span class="co">#&gt;           date tax_head     description receipts_gbp_m</span></span>
+<span><span class="co">#&gt; 111 2026-06-01      vat Value Added Tax          10276</span></span>
+<span><span class="co">#&gt; 112 2026-07-01      vat Value Added Tax          20233</span></span>
+<span><span class="co">#&gt; 113 2026-08-01      vat Value Added Tax          15874</span></span>
+<span><span class="co">#&gt; 114 2026-09-01      vat Value Added Tax           9853</span></span>
+<span><span class="co">#&gt; 115 2026-10-01      vat Value Added Tax          20172</span></span>
+<span><span class="co">#&gt; 116 2026-11-01      vat Value Added Tax          17361</span></span>
 <span></span>
 <span><span class="co"># Latest month's receipts, ranked by size</span></span>
 <span><span class="va">receipts</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/hmrc_tax_receipts.html">hmrc_tax_receipts</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -250,15 +250,15 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">latest</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">latest</span><span class="op">$</span><span class="va">receipts_gbp_m</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">6</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # HMRC tax receipts and NICs (monthly bulletin)</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:48 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 3 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:38 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 3 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;        date        tax_head receipts_gbp_m</span></span>
-<span><span class="co">#&gt;  2026-09-01  total_receipts          75778</span></span>
-<span><span class="co">#&gt;  2026-09-01 total_paid_over          75000</span></span>
-<span><span class="co">#&gt;  2026-09-01      income_tax          22927</span></span>
-<span><span class="co">#&gt;  2026-09-01 corporation_tax          17969</span></span>
-<span><span class="co">#&gt;  2026-09-01      nics_total          16731</span></span>
-<span><span class="co">#&gt;  2026-09-01   nics_employer          12123</span></span></code></pre></div>
+<span><span class="co">#&gt;            date        tax_head receipts_gbp_m</span></span>
+<span><span class="co">#&gt; 4640 2026-11-01  total_receipts          70649</span></span>
+<span><span class="co">#&gt; 4524 2026-11-01 total_paid_over          67621</span></span>
+<span><span class="co">#&gt; 2436 2026-11-01      income_tax          23134</span></span>
+<span><span class="co">#&gt; 4756 2026-11-01             vat          17361</span></span>
+<span><span class="co">#&gt; 3364 2026-11-01      nics_total          16858</span></span>
+<span><span class="co">#&gt; 3132 2026-11-01   nics_employer          12233</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -277,7 +277,7 @@
 <span><span class="co">#&gt; [1] "https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $published_at</span></span>
-<span><span class="co">#&gt; [1] "2026-10-21 06:00:02 UTC"</span></span>
+<span><span class="co">#&gt; [1] "2026-12-22 07:00:03 UTC"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $cell_methods</span></span>
 <span><span class="co">#&gt; [1] "cash"</span></span>
@@ -293,13 +293,43 @@
 </h3>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Anything in the catalogue mentioning capital gains</span></span>
-<span><span class="fu"><a href="reference/hmrc_search.html">hmrc_search</a></span><span class="op">(</span><span class="st">"capital gains"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/hmrc_search.html">hmrc_search</a></span><span class="op">(</span><span class="st">"capital gains"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dataset"</span>, <span class="st">"function_name"</span>, <span class="st">"start"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                    dataset      function_name   start</span></span>
+<span><span class="co">#&gt; 1 capital_gains_tax_annual hmrc_capital_gains 1987-88</span></span>
 <span></span>
 <span><span class="co"># Only annual datasets already implemented</span></span>
-<span><span class="fu"><a href="reference/hmrc_search.html">hmrc_search</a></span><span class="op">(</span>implemented <span class="op">=</span> <span class="cn">TRUE</span>, frequency <span class="op">=</span> <span class="st">"annual"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/hmrc_search.html">hmrc_search</a></span><span class="op">(</span>implemented <span class="op">=</span> <span class="cn">TRUE</span>, frequency <span class="op">=</span> <span class="st">"annual"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dataset"</span>, <span class="st">"function_name"</span>, <span class="st">"start"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                           dataset            function_name   start</span></span>
+<span><span class="co">#&gt; 1        capital_gains_tax_annual       hmrc_capital_gains 1987-88</span></span>
+<span><span class="co">#&gt; 2          corporation_tax_annual     hmrc_corporation_tax 2020-21</span></span>
+<span><span class="co">#&gt; 3     creative_industries_reliefs hmrc_creative_industries 2006-07</span></span>
+<span><span class="co">#&gt; 4 income_tax_liabilities_by_range    hmrc_income_tax_stats 2023-24</span></span>
+<span><span class="co">#&gt; 5          inheritance_tax_annual     hmrc_inheritance_tax 2023-24</span></span>
+<span><span class="co">#&gt; 6                      patent_box          hmrc_patent_box 2013-14</span></span>
+<span><span class="co">#&gt; 7               rd_credits_annual          hmrc_rd_credits 2016-17</span></span>
+<span><span class="co">#&gt; 8               stamp_duty_annual          hmrc_stamp_duty 2003-04</span></span>
+<span><span class="co">#&gt; 9                  tax_gap_annual             hmrc_tax_gap 2005-06</span></span>
 <span></span>
 <span><span class="co"># Roadmap items not yet exposed by an hmrc_* function</span></span>
-<span><span class="fu"><a href="reference/hmrc_search.html">hmrc_search</a></span><span class="op">(</span>implemented <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="reference/hmrc_search.html">hmrc_search</a></span><span class="op">(</span>implemented <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"dataset"</span>, <span class="st">"publication"</span>, <span class="st">"frequency"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                              dataset                                                            publication</span></span>
+<span><span class="co">#&gt; 1             alcohol_duties_monthly                                                       Alcohol Bulletin</span></span>
+<span><span class="co">#&gt; 2                       eis_seis_vct                                           EIS, SEIS and VCT statistics</span></span>
+<span><span class="co">#&gt; 3 income_tax_liabilities_projections                Income Tax Liabilities Statistics (forward projections)</span></span>
+<span><span class="co">#&gt; 4                  paye_rti_regional Earnings and employment from PAYE Real Time Information (ONS bulletin)</span></span>
+<span><span class="co">#&gt; 5      pension_flexibility_quarterly                            Flexible payments from pensions (quarterly)</span></span>
+<span><span class="co">#&gt; 6               savings_stats_annual                                              Annual Savings Statistics</span></span>
+<span><span class="co">#&gt; 7                     spi_aggregated               Personal Incomes Statistics (Survey of Personal Incomes)</span></span>
+<span><span class="co">#&gt; 8              tax_reliefs_catalogue                                        Tax Relief Statistics catalogue</span></span>
+<span><span class="co">#&gt;   frequency</span></span>
+<span><span class="co">#&gt; 1   monthly</span></span>
+<span><span class="co">#&gt; 2    annual</span></span>
+<span><span class="co">#&gt; 3    annual</span></span>
+<span><span class="co">#&gt; 4   monthly</span></span>
+<span><span class="co">#&gt; 5 quarterly</span></span>
+<span><span class="co">#&gt; 6    annual</span></span>
+<span><span class="co">#&gt; 7    annual</span></span>
+<span><span class="co">#&gt; 8  biannual</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -308,13 +338,13 @@
 </h3>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="reference/hmrc_list_tax_heads.html">hmrc_list_tax_heads</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax_head"</span>, <span class="st">"category"</span>, <span class="st">"available_from"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt;             tax_head category available_from</span></span>
-<span><span class="co">#&gt;       total_receipts    total           2017</span></span>
-<span><span class="co">#&gt;      total_paid_over    total           2017</span></span>
-<span><span class="co">#&gt;           income_tax   income           2017</span></span>
-<span><span class="co">#&gt;    capital_gains_tax   income           2017</span></span>
-<span><span class="co">#&gt;      inheritance_tax   income           2017</span></span>
-<span><span class="co">#&gt;  apprenticeship_levy   income           2017</span></span></code></pre></div>
+<span><span class="co">#&gt;              tax_head category available_from</span></span>
+<span><span class="co">#&gt; 1      total_receipts    total           2017</span></span>
+<span><span class="co">#&gt; 2     total_paid_over    total           2017</span></span>
+<span><span class="co">#&gt; 3          income_tax   income           2017</span></span>
+<span><span class="co">#&gt; 4   capital_gains_tax   income           2017</span></span>
+<span><span class="co">#&gt; 5     inheritance_tax   income           2017</span></span>
+<span><span class="co">#&gt; 6 apprenticeship_levy   income           2017</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -322,18 +352,19 @@
 <code>hmrc_vat()</code>: monthly VAT receipts<a class="anchor" aria-label="anchor" href="#hmrc_vat-monthly-vat-receipts"></a>
 </h3>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Repayments are recorded as negative receipts</span></span>
-<span><span class="va">vat</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/hmrc_vat.html">hmrc_vat</a></span><span class="op">(</span>measure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"total"</span>, <span class="st">"repayments"</span><span class="op">)</span>, start <span class="op">=</span> <span class="st">"2025-01"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">vat</span><span class="op">[</span><span class="va">vat</span><span class="op">$</span><span class="va">measure</span> <span class="op">==</span> <span class="st">"repayments"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"date"</span>, <span class="st">"receipts_gbp_m"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">4</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># Repayments are negative, and the total is already net of them</span></span>
+<span><span class="va">vat</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/hmrc_vat.html">hmrc_vat</a></span><span class="op">(</span>start <span class="op">=</span> <span class="st">"2025-01"</span><span class="op">)</span></span>
+<span><span class="va">vat</span><span class="op">[</span><span class="va">vat</span><span class="op">$</span><span class="va">date</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">vat</span><span class="op">$</span><span class="va">date</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"date"</span>, <span class="st">"measure"</span>, <span class="st">"receipts_gbp_m"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; # VAT annual statistics (monthly receipts)</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:48 UTC | Vintage: latest | Cells: cash | Freq: monthly | 4 rows x 2 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:39 UTC | Vintage: latest | Cells: cash | Freq: monthly | 5 rows x 3 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;        date receipts_gbp_m</span></span>
-<span><span class="co">#&gt;  2025-01-01          -9010</span></span>
-<span><span class="co">#&gt;  2025-02-01         -10200</span></span>
-<span><span class="co">#&gt;  2025-03-01          -8460</span></span>
-<span><span class="co">#&gt;  2025-04-01          -9100</span></span></code></pre></div>
+<span><span class="co">#&gt;           date    measure receipts_gbp_m</span></span>
+<span><span class="co">#&gt; 21  2026-09-01   home_vat           9180</span></span>
+<span><span class="co">#&gt; 42  2026-09-01 import_vat            673</span></span>
+<span><span class="co">#&gt; 63  2026-09-01   payments          19026</span></span>
+<span><span class="co">#&gt; 84  2026-09-01 repayments          -9846</span></span>
+<span><span class="co">#&gt; 105 2026-09-01      total           9853</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -345,14 +376,14 @@
 <span><span class="va">fuel</span><span class="op">$</span><span class="va">year</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">fuel</span><span class="op">$</span><span class="va">date</span>, <span class="st">"%Y"</span><span class="op">)</span></span>
 <span><span class="co"># 2020 is the COVID dip: lockdowns meant far less driving</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">receipts_gbp_m</span> <span class="op">~</span> <span class="va">year</span>, data <span class="op">=</span> <span class="va">fuel</span>, FUN <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  year receipts_gbp_m</span></span>
-<span><span class="co">#&gt;  2019          27798</span></span>
-<span><span class="co">#&gt;  2020          22631</span></span>
-<span><span class="co">#&gt;  2021          24808</span></span>
-<span><span class="co">#&gt;  2022          24879</span></span>
-<span><span class="co">#&gt;  2023          24905</span></span>
-<span><span class="co">#&gt;  2024          24349</span></span>
-<span><span class="co">#&gt;  2025          24486</span></span></code></pre></div>
+<span><span class="co">#&gt;   year receipts_gbp_m</span></span>
+<span><span class="co">#&gt; 1 2019          27798</span></span>
+<span><span class="co">#&gt; 2 2020          22631</span></span>
+<span><span class="co">#&gt; 3 2021          24808</span></span>
+<span><span class="co">#&gt; 4 2022          24879</span></span>
+<span><span class="co">#&gt; 5 2023          24905</span></span>
+<span><span class="co">#&gt; 6 2024          24349</span></span>
+<span><span class="co">#&gt; 7 2025          24486</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -366,11 +397,11 @@
 <span><span class="va">agg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">receipts_gbp_m</span> <span class="op">~</span> <span class="va">year</span> <span class="op">+</span> <span class="va">product</span>, data <span class="op">=</span> <span class="va">tobacco</span>,</span>
 <span>                 FUN <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">agg</span><span class="op">[</span><span class="va">agg</span><span class="op">$</span><span class="va">year</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2015"</span>, <span class="st">"2025"</span><span class="op">)</span>, <span class="op">]</span>   <span class="co"># hand-rolling up, cigarettes down</span></span>
-<span><span class="co">#&gt;  year      product receipts_gbp_m</span></span>
-<span><span class="co">#&gt;  2015   cigarettes           8032</span></span>
-<span><span class="co">#&gt;  2025   cigarettes           5859</span></span>
-<span><span class="co">#&gt;  2015 hand_rolling           1134</span></span>
-<span><span class="co">#&gt;  2025 hand_rolling           1759</span></span></code></pre></div>
+<span><span class="co">#&gt;    year      product receipts_gbp_m</span></span>
+<span><span class="co">#&gt; 1  2015   cigarettes           8032</span></span>
+<span><span class="co">#&gt; 11 2025   cigarettes           5859</span></span>
+<span><span class="co">#&gt; 12 2015 hand_rolling           1134</span></span>
+<span><span class="co">#&gt; 22 2025 hand_rolling           1759</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -382,14 +413,14 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">cgt</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax_year"</span>, <span class="st">"value"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # Capital Gains Tax statistics (Table 1)</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/capital-gains-tax-statistics</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:50 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 5 rows x 3 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:39 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 5 rows x 3 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  tax_year value      status</span></span>
-<span><span class="co">#&gt;   2020-21 14561        &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;   2021-22 17035        &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;   2022-23 14681 provisional</span></span>
-<span><span class="co">#&gt;   2023-24 12773 provisional</span></span>
-<span><span class="co">#&gt;   2024-25 24169 provisional</span></span></code></pre></div>
+<span><span class="co">#&gt;    tax_year value      status</span></span>
+<span><span class="co">#&gt; 34  2020-21 14561        &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 35  2021-22 17035        &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 36  2022-23 14681 provisional</span></span>
+<span><span class="co">#&gt; 37  2023-24 12773 provisional</span></span>
+<span><span class="co">#&gt; 38  2024-25 24169 provisional</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -401,31 +432,31 @@
 <span><span class="va">iht</span><span class="op">[</span><span class="va">iht</span><span class="op">$</span><span class="va">estate_band</span> <span class="op">==</span> <span class="st">"Total"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax_year"</span>, <span class="st">"measure"</span>, <span class="st">"value"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; # Inheritance Tax liabilities statistics (Table 12.1a)</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/inheritance-tax-liabilities-statistics</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:50 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 5 rows x 3 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:39 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 5 rows x 3 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  tax_year            measure  value</span></span>
-<span><span class="co">#&gt;   2023-24        avg_tax_gbp 231000</span></span>
-<span><span class="co">#&gt;   2023-24 effective_rate_pct     13</span></span>
-<span><span class="co">#&gt;   2023-24   number_not_taxed  38000</span></span>
-<span><span class="co">#&gt;   2023-24       number_taxed  30400</span></span>
-<span><span class="co">#&gt;   2023-24      tax_due_gbp_m   7030</span></span></code></pre></div>
+<span><span class="co">#&gt;    tax_year            measure  value</span></span>
+<span><span class="co">#&gt; 91  2023-24        avg_tax_gbp 231000</span></span>
+<span><span class="co">#&gt; 92  2023-24 effective_rate_pct     13</span></span>
+<span><span class="co">#&gt; 93  2023-24   number_not_taxed  38000</span></span>
+<span><span class="co">#&gt; 94  2023-24       number_taxed  30400</span></span>
+<span><span class="co">#&gt; 95  2023-24      tax_due_gbp_m   7030</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
-<h3 id="hmrc_patent_box-patent-box-elections-and-relief">
-<code>hmrc_patent_box()</code>: Patent Box elections and relief<a class="anchor" aria-label="anchor" href="#hmrc_patent_box-patent-box-elections-and-relief"></a>
+<h3 id="hmrc_patent_box-companies-claiming-and-relief">
+<code>hmrc_patent_box()</code>: companies claiming and relief<a class="anchor" aria-label="anchor" href="#hmrc_patent_box-companies-claiming-and-relief"></a>
 </h3>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="reference/hmrc_patent_box.html">hmrc_patent_box</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # Patent Box reliefs statistics (Table 1)</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/patent-box-reliefs-statistics</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:50 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 4 rows x 4 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:39 UTC | Vintage: latest | Cells: accruals | Freq: annual | 4 rows x 4 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  tax_year companies relief_gbp_m     status</span></span>
-<span><span class="co">#&gt;   2021-22      1635         1317       &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;   2022-23      1645         1428       &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;   2023-24      1695         1857       &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;   2024-25      1735         2283 projection</span></span></code></pre></div>
+<span><span class="co">#&gt;    tax_year companies relief_gbp_m     status</span></span>
+<span><span class="co">#&gt; 9   2021-22      1635         1317       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 10  2022-23      1645         1428       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 11  2023-24      1695         1857       &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 12  2024-25      1735         2283 projection</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -437,13 +468,13 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">film</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax_year"</span>, <span class="st">"companies"</span>, <span class="st">"productions"</span>, <span class="st">"relief_gbp_m"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # Creative Industries tax relief statistics (Table 1)</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/creative-industries-statistics-september-2026</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:51 UTC | Vintage: latest | Cells: accruals | Freq: annual | 4 rows x 5 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:39 UTC | Vintage: latest | Cells: accruals | Freq: annual | 4 rows x 5 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  tax_year companies productions relief_gbp_m               status</span></span>
-<span><span class="co">#&gt;   2021-22       725         880          521              Revised</span></span>
-<span><span class="co">#&gt;   2022-23       810         995          550              Revised</span></span>
-<span><span class="co">#&gt;   2023-24       815         990          504 Provisional, revised</span></span>
-<span><span class="co">#&gt;   2024-25       885        1025          702          Provisional</span></span></code></pre></div>
+<span><span class="co">#&gt;    tax_year companies productions relief_gbp_m               status</span></span>
+<span><span class="co">#&gt; 16  2021-22       725         880          521              Revised</span></span>
+<span><span class="co">#&gt; 17  2022-23       810         995          550              Revised</span></span>
+<span><span class="co">#&gt; 18  2023-24       815         990          504 Provisional, revised</span></span>
+<span><span class="co">#&gt; 19  2024-25       885        1025          702          Provisional</span></span></code></pre></div>
 <p>From 2023-24 the film, TV, animation and video games figures are HMRC’s totals across the legacy tax relief and the expenditure credits that replace it (AVEC, the Independent Film Tax Credit and VGEC).</p>
 <hr>
 </div>
@@ -457,18 +488,18 @@
 <span><span class="va">sd</span><span class="op">[</span><span class="va">sd</span><span class="op">$</span><span class="va">tax_year</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2020-21"</span>, <span class="st">"2021-22"</span>, <span class="st">"2024-25"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax_year"</span>, <span class="st">"type"</span>, <span class="st">"receipts_gbp_m"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; # UK Stamp Tax statistics</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/uk-stamp-tax-statistics</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:51 UTC | Vintage: latest | Cells: cash | Freq: annual | 9 rows x 3 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:40 UTC | Vintage: latest | Cells: cash | Freq: annual | 9 rows x 3 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  tax_year         type receipts_gbp_m</span></span>
-<span><span class="co">#&gt;   2020-21   sdlt_total           8670</span></span>
-<span><span class="co">#&gt;   2021-22   sdlt_total          14100</span></span>
-<span><span class="co">#&gt;   2024-25   sdlt_total          13885</span></span>
-<span><span class="co">#&gt;   2020-21 shares_total           3675</span></span>
-<span><span class="co">#&gt;   2021-22 shares_total           4370</span></span>
-<span><span class="co">#&gt;   2024-25 shares_total           4320</span></span>
-<span><span class="co">#&gt;   2020-21        total          12345</span></span>
-<span><span class="co">#&gt;   2021-22        total          18465</span></span>
-<span><span class="co">#&gt;   2024-25        total          18205</span></span></code></pre></div>
+<span><span class="co">#&gt;    tax_year         type receipts_gbp_m</span></span>
+<span><span class="co">#&gt; 18  2020-21   sdlt_total           8670</span></span>
+<span><span class="co">#&gt; 19  2021-22   sdlt_total          14100</span></span>
+<span><span class="co">#&gt; 22  2024-25   sdlt_total          13885</span></span>
+<span><span class="co">#&gt; 41  2020-21 shares_total           3675</span></span>
+<span><span class="co">#&gt; 42  2021-22 shares_total           4370</span></span>
+<span><span class="co">#&gt; 45  2024-25 shares_total           4320</span></span>
+<span><span class="co">#&gt; 64  2020-21        total          12345</span></span>
+<span><span class="co">#&gt; 65  2021-22        total          18465</span></span>
+<span><span class="co">#&gt; 68  2024-25        total          18205</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -477,21 +508,21 @@
 </h3>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ct</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/hmrc_corporation_tax.html">hmrc_corporation_tax</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">ct</span><span class="op">[</span><span class="va">ct</span><span class="op">$</span><span class="va">tax_year</span> <span class="op">==</span> <span class="st">"2024-25"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"type"</span>, <span class="st">"receipts_gbp_m"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">ct</span><span class="op">[</span><span class="va">ct</span><span class="op">$</span><span class="va">tax_year</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">ct</span><span class="op">$</span><span class="va">tax_year</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax_year"</span>, <span class="st">"type"</span>, <span class="st">"receipts_gbp_m"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; # Corporation Tax statistics</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:51 UTC | Vintage: latest | Cells: cash | Freq: annual | 9 rows x 2 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:40 UTC | Vintage: latest | Cells: cash | Freq: annual | 9 rows x 3 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;                         type receipts_gbp_m</span></span>
-<span><span class="co">#&gt;          all_corporate_taxes     96917.4772</span></span>
-<span><span class="co">#&gt;                    bank_levy      1319.9804</span></span>
-<span><span class="co">#&gt;               bank_surcharge       973.8726</span></span>
-<span><span class="co">#&gt;  electricity_generators_levy       748.8566</span></span>
-<span><span class="co">#&gt;          energy_profits_levy      2857.1898</span></span>
-<span><span class="co">#&gt;                  offshore_ct      1962.1107</span></span>
-<span><span class="co">#&gt;                   onshore_ct     88953.0274</span></span>
-<span><span class="co">#&gt;                         rpdt       102.4398</span></span>
-<span><span class="co">#&gt;                     total_ct     90915.1381</span></span></code></pre></div>
+<span><span class="co">#&gt;    tax_year                        type receipts_gbp_m</span></span>
+<span><span class="co">#&gt; 6   2025-26         all_corporate_taxes   100410.64892</span></span>
+<span><span class="co">#&gt; 12  2025-26                   bank_levy     1442.34156</span></span>
+<span><span class="co">#&gt; 18  2025-26              bank_surcharge     1170.03366</span></span>
+<span><span class="co">#&gt; 24  2025-26 electricity_generators_levy       40.70399</span></span>
+<span><span class="co">#&gt; 30  2025-26         energy_profits_levy     2563.67935</span></span>
+<span><span class="co">#&gt; 36  2025-26                 offshore_ct     2209.76002</span></span>
+<span><span class="co">#&gt; 42  2025-26                  onshore_ct    92895.13029</span></span>
+<span><span class="co">#&gt; 48  2025-26                        rpdt       89.00006</span></span>
+<span><span class="co">#&gt; 54  2025-26                    total_ct    95104.89031</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -505,16 +536,16 @@
 <span><span class="va">rd</span><span class="op">[</span><span class="va">rd</span><span class="op">$</span><span class="va">tax_year</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2022-23"</span>, <span class="st">"2023-24"</span>, <span class="st">"2024-25"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax_year"</span>, <span class="st">"scheme"</span>, <span class="st">"value"</span>, <span class="st">"status"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; # R&amp;D Tax Credits Statistics</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:52 UTC | Vintage: latest | Cells: counts/cash | Freq: annual | 6 rows x 4 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:40 UTC | Vintage: latest | Cells: accruals | Freq: annual | 6 rows x 4 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  tax_year scheme value                status</span></span>
-<span><span class="co">#&gt;   2022-23   rdec  3245  Provisional, Revised</span></span>
-<span><span class="co">#&gt;   2023-24   rdec  4605  Provisional, Revised</span></span>
-<span><span class="co">#&gt;   2024-25   rdec  5925 Provisional, Uplifted</span></span>
-<span><span class="co">#&gt;   2022-23    sme  4515  Provisional, Revised</span></span>
-<span><span class="co">#&gt;   2023-24    sme  3190  Provisional, Revised</span></span>
-<span><span class="co">#&gt;   2024-25    sme  2275 Provisional, Uplifted</span></span></code></pre></div>
-<p>Accounting periods from 1 April 2024 fall under the merged scheme and ERIS. HMRC reports the merged scheme within its RDEC total and ERIS within its SME total, so <code>rdec</code> and <code>sme</code> remain comparable across the change.</p>
+<span><span class="co">#&gt;    tax_year scheme value                status</span></span>
+<span><span class="co">#&gt; 7   2022-23   rdec  3245  Provisional, Revised</span></span>
+<span><span class="co">#&gt; 8   2023-24   rdec  4605  Provisional, Revised</span></span>
+<span><span class="co">#&gt; 9   2024-25   rdec  5925 Provisional, Uplifted</span></span>
+<span><span class="co">#&gt; 16  2022-23    sme  4515  Provisional, Revised</span></span>
+<span><span class="co">#&gt; 17  2023-24    sme  3190  Provisional, Revised</span></span>
+<span><span class="co">#&gt; 18  2024-25    sme  2275 Provisional, Uplifted</span></span></code></pre></div>
+<p>Accounting periods from 1 April 2024 fall under the merged scheme and ERIS. HMRC reports the merged scheme within its RDEC total and ERIS within its SME total. Most small companies now claim under the merged scheme, so their claims move from <code>sme</code> to <code>rdec</code> in 2024-25: do not compare either with earlier years.</p>
 <hr>
 </div>
 <div class="section level3">
@@ -526,22 +557,22 @@
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">gap</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax_year"</span>, <span class="st">"gap_pct"</span>, <span class="st">"gap_gbp_bn"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # Measuring Tax Gaps</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/measuring-tax-gaps-tables</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:52 UTC | Vintage: latest | Cells: estimates | Freq: annual | 5 rows x 3 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:40 UTC | Vintage: latest | Cells: estimates | Freq: annual | 5 rows x 3 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  tax_year gap_pct gap_gbp_bn</span></span>
-<span><span class="co">#&gt;   2020-21     5.7       36.9</span></span>
-<span><span class="co">#&gt;   2021-22     6.0       44.6</span></span>
-<span><span class="co">#&gt;   2022-23     6.6       55.3</span></span>
-<span><span class="co">#&gt;   2023-24     6.0       52.8</span></span>
-<span><span class="co">#&gt;   2024-25     6.4       59.2</span></span>
+<span><span class="co">#&gt;    tax_year gap_pct gap_gbp_bn</span></span>
+<span><span class="co">#&gt; 16  2020-21     5.7       36.9</span></span>
+<span><span class="co">#&gt; 17  2021-22     6.0       44.6</span></span>
+<span><span class="co">#&gt; 18  2022-23     6.6       55.3</span></span>
+<span><span class="co">#&gt; 19  2023-24     6.0       52.8</span></span>
+<span><span class="co">#&gt; 20  2024-25     6.4       59.2</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/hmrc_tax_gap.html">hmrc_tax_gap</a></span><span class="op">(</span>tax <span class="op">=</span> <span class="st">"VAT"</span>, tax_year <span class="op">=</span> <span class="st">"latest"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # Measuring Tax Gaps</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/measuring-tax-gaps-tables</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:52 UTC | Vintage: latest | Cells: estimates | Freq: annual | 1 rows x 6 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:42 UTC | Vintage: latest | Cells: estimates | Freq: annual | 1 rows x 6 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  tax_year tax      type component gap_pct gap_gbp_bn</span></span>
-<span><span class="co">#&gt;   2024-25 VAT Total VAT Total VAT     6.6       12.1</span></span></code></pre></div>
+<span><span class="co">#&gt;   tax_year tax      type component gap_pct gap_gbp_bn</span></span>
+<span><span class="co">#&gt; 1  2024-25 VAT Total VAT Total VAT     6.6       12.1</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -553,21 +584,21 @@
 <span><span class="va">it</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"income_range"</span>, <span class="st">"taxpayers_thousands"</span>, <span class="st">"tax_liability_gbp_m"</span>, <span class="st">"average_rate_pct"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; # Income Tax liabilities by income range (Table 2.5)</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:52 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 12 rows x 4 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:44 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 12 rows x 4 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  income_range taxpayers_thousands tax_liability_gbp_m average_rate_pct</span></span>
-<span><span class="co">#&gt;         12570                2850                 590              1.5</span></span>
-<span><span class="co">#&gt;         15000                5530                4640              4.8</span></span>
-<span><span class="co">#&gt;         20000               10200               22700              9.0</span></span>
-<span><span class="co">#&gt;         30000               10800               51200             12.3</span></span>
-<span><span class="co">#&gt;         50000                5710               70800             18.9</span></span>
-<span><span class="co">#&gt;        100000                 878               30600             29.2</span></span>
-<span><span class="co">#&gt;        150000                 294               17200             34.0</span></span>
-<span><span class="co">#&gt;        200000                 311               33900             37.9</span></span>
-<span><span class="co">#&gt;        500000                  54               14700             40.6</span></span>
-<span><span class="co">#&gt;       1000000                  18                9570             40.3</span></span>
-<span><span class="co">#&gt;      2000000+                   9               18100             39.3</span></span>
-<span><span class="co">#&gt;    All Ranges               36700              274000             17.9</span></span></code></pre></div>
+<span><span class="co">#&gt;    income_range taxpayers_thousands tax_liability_gbp_m average_rate_pct</span></span>
+<span><span class="co">#&gt; 1         12570                2850                 590              1.5</span></span>
+<span><span class="co">#&gt; 2         15000                5530                4640              4.8</span></span>
+<span><span class="co">#&gt; 3         20000               10200               22700              9.0</span></span>
+<span><span class="co">#&gt; 4         30000               10800               51200             12.3</span></span>
+<span><span class="co">#&gt; 5         50000                5710               70800             18.9</span></span>
+<span><span class="co">#&gt; 6        100000                 878               30600             29.2</span></span>
+<span><span class="co">#&gt; 7        150000                 294               17200             34.0</span></span>
+<span><span class="co">#&gt; 8        200000                 311               33900             37.9</span></span>
+<span><span class="co">#&gt; 9        500000                  54               14700             40.6</span></span>
+<span><span class="co">#&gt; 10      1000000                  18                9570             40.3</span></span>
+<span><span class="co">#&gt; 11     2000000+                   9               18100             39.3</span></span>
+<span><span class="co">#&gt; 12   All Ranges               36700              274000             17.9</span></span></code></pre></div>
 <p>2023-24 is outturn from the Survey of Personal Incomes; later years in the same table are HMRC projections, marked in the <code>estimate</code> column.</p>
 <hr>
 </div>
@@ -582,12 +613,23 @@
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"date"</span>, <span class="st">"transactions"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt; # Monthly UK property transactions</span></span>
 <span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above</span></span>
-<span><span class="co">#&gt; # Fetched 2026-11-01 08:47:53 UTC | Vintage: latest | Cells: counts | Freq: monthly | 3 rows x 2 cols</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:47 UTC | Vintage: latest | Cells: counts | Freq: monthly | 3 rows x 2 cols</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;        date transactions</span></span>
-<span><span class="co">#&gt;  2021-03-01       151850</span></span>
-<span><span class="co">#&gt;  2021-06-01       191300</span></span>
-<span><span class="co">#&gt;  2021-10-01        67790</span></span></code></pre></div>
+<span><span class="co">#&gt;          date transactions</span></span>
+<span><span class="co">#&gt; 3  2021-03-01       151850</span></span>
+<span><span class="co">#&gt; 6  2021-06-01       191300</span></span>
+<span><span class="co">#&gt; 10 2021-10-01        67790</span></span>
+<span></span>
+<span><span class="co"># HMRC's headline figures: seasonally adjusted, UK only</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="fu"><a href="reference/hmrc_property_transactions.html">hmrc_property_transactions</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"residential"</span>, adjusted <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # Monthly UK property transactions</span></span>
+<span><span class="co">#&gt; # Source: https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above</span></span>
+<span><span class="co">#&gt; # Fetched 2026-12-26 10:42:48 UTC | Vintage: latest | Cells: counts | Freq: monthly | 3 rows x 5 cols</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;           date nation        type transactions provisional</span></span>
+<span><span class="co">#&gt; 257 2026-08-01     uk residential        94990        TRUE</span></span>
+<span><span class="co">#&gt; 258 2026-09-01     uk residential        94420        TRUE</span></span>
+<span><span class="co">#&gt; 259 2026-10-01     uk residential        92310        TRUE</span></span></code></pre></div>
 <hr>
 </div>
 </div>
@@ -629,7 +671,7 @@
 <li>
 <strong>Provisional figures.</strong> Recent years in the CGT, R&amp;D, Patent Box and Creative Industries series, and recent months in the monthly bulletins, are provisional and are revised in later publications. The <code>status</code> and <code>provisional</code> columns carry HMRC’s labels.</li>
 <li>
-<strong>Suppressed cells.</strong> HMRC suppresses cells where small sample sizes risk identifying taxpayers (<code>[c]</code>) or where the value is structurally absent (<code>[z]</code> for IHT estates below the nil-rate band). These return <code>NA</code>.</li>
+<strong>Suppressed cells.</strong> HMRC suppresses cells where small sample sizes risk identifying taxpayers (<code>[c]</code>) or where the value is structurally absent (<code>[z]</code> for IHT estates below the nil-rate band). In the monthly receipts, <code>[X]</code> marks months before a tax existed or where a figure could reveal what one taxpayer paid. All of these return <code>NA</code>.</li>
 <li>
 <strong>Rolling windows.</strong> HMRC’s monthly receipts table is a rolling window (currently April 2017 onwards) and the Corporation Tax table covers the latest six years. Older periods drop out when HMRC rolls the window forward.</li>
 <li>

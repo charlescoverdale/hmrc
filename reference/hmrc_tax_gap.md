@@ -71,7 +71,12 @@ components) have `gap_pct` of `NA`. Estimates HMRC shows as `<0.1`
 (below GBP 0.05bn) are returned as `NA`. Each June edition revises the
 whole series, so results change between editions;
 [`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md)
-records the edition's publication date.
+records the edition's publication date. HMRC says about two thirds of
+the tax gap in 2023-24 and 2024-25 is projected, not measured.
+
+Totals and subtotals are rows too, with a `component` that starts with
+"Total". Leave them out before adding up or ranking components, but keep
+VAT, which has a total only.
 
 ## See also
 
@@ -100,17 +105,17 @@ try({
   tail(gap)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [202ms]
+#> ✔ Resolving download URL from GOV.UK Content API [154ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [1.1s]
+#> ✔ Downloading data file [179ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [121ms]
+#> ✔ Parsing data [152ms]
 #> 
 #> # Measuring Tax Gaps
 #> # Source: https://www.gov.uk/government/statistics/measuring-tax-gaps-tables
-#> # Fetched 2026-12-15 20:05:11 UTC | Vintage: latest | Cells: estimates | Freq: annual | 6 rows x 6 cols
+#> # Fetched 2026-12-26 10:47:14 UTC | Vintage: latest | Cells: estimates | Freq: annual | 6 rows x 6 cols
 #> 
 #>    tax_year           tax          type     component gap_pct gap_gbp_bn
 #> 15  2019-20 Total tax gap Total tax gap Total tax gap     6.0       40.1

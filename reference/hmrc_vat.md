@@ -41,10 +41,18 @@ An `hmrc_tbl` with columns `date`, `measure`, `description`,
 
 ## Details
 
-Note that early years (pre-1985) have suppressed payment and repayment
-splits; only the total is available for those periods. From January
-2021, import VAT collected via postponed VAT accounting is recorded
-within payments and repayments rather than the import VAT column.
+`total` is net of repayments: it is `payments` plus `repayments` (which
+are negative) plus `import_vat`, and `home_vat` is the first two
+together.
+
+Only the total goes back to April 1973. Import and home VAT start in
+April 1989, and payments and repayments in August 1992. Earlier months
+are `NA`. From January 2021, import VAT collected via postponed VAT
+accounting is recorded within payments and repayments rather than the
+import VAT column.
+
+HMRC treats the latest financial year as provisional until its annual
+accounts are published.
 
 ## See also
 
@@ -73,25 +81,25 @@ try({
   head(vat)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [176ms]
+#> ✔ Resolving download URL from GOV.UK Content API [633ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [1.1s]
+#> ✔ Downloading data file [661ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [80ms]
+#> ✔ Parsing data [100ms]
 #> 
 #> # VAT annual statistics (monthly receipts)
 #> # Source: https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics
-#> # Fetched 2026-12-15 20:05:14 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
+#> # Fetched 2026-12-26 10:47:17 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
 #> 
 #>         date    measure    description receipts_gbp_m
 #> 1 2024-01-01 repayments VAT repayments          -8670
-#> 2 2024-02-01 repayments VAT repayments         -10000
-#> 3 2024-03-01 repayments VAT repayments          -8360
-#> 4 2024-04-01 repayments VAT repayments          -9240
-#> 5 2024-05-01 repayments VAT repayments         -10900
-#> 6 2024-06-01 repayments VAT repayments          -7890
+#> 2 2024-02-01 repayments VAT repayments         -10033
+#> 3 2024-03-01 repayments VAT repayments          -8361
+#> 4 2024-04-01 repayments VAT repayments          -9241
+#> 5 2024-05-01 repayments VAT repayments         -10938
+#> 6 2024-06-01 repayments VAT repayments          -7887
 options(op)
 # }
 ```

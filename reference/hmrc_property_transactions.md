@@ -4,7 +4,8 @@ Downloads and tidies the HMRC Monthly Property Transactions bulletin,
 which counts residential and non-residential property transactions (SDLT
 returns, LBTT in Scotland, LTT in Wales) for England, Scotland, Wales,
 Northern Ireland, and the UK total. Data runs from April 2005 to the
-most recent completed month.
+most recent completed month. Transactions of GBP 40,000 or more are
+counted, in the month they were completed.
 
 ## Usage
 
@@ -14,7 +15,8 @@ hmrc_property_transactions(
   nation = NULL,
   start = NULL,
   end = NULL,
-  cache = TRUE
+  cache = TRUE,
+  adjusted = FALSE
 )
 ```
 
@@ -45,6 +47,14 @@ hmrc_property_transactions(
 - cache:
 
   Logical. Use cached file if available (default `TRUE`).
+
+- adjusted:
+
+  Logical. If `TRUE`, return the seasonally adjusted figures, which are
+  HMRC's headline ones. HMRC publishes them for the UK only. The
+  default, `FALSE`, returns unadjusted figures for the UK and each
+  nation: these rise and fall with the time of year, so compare a month
+  with the same month a year earlier.
 
 ## Value
 
@@ -79,17 +89,17 @@ try({
   head(mpt)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [185ms]
+#> ✔ Resolving download URL from GOV.UK Content API [158ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [943ms]
+#> ✔ Downloading data file [423ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [114ms]
+#> ✔ Parsing data [150ms]
 #> 
 #> # Monthly UK property transactions
 #> # Source: https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above
-#> # Fetched 2026-12-15 20:05:06 UTC | Vintage: latest | Cells: counts | Freq: monthly | 6 rows x 5 cols
+#> # Fetched 2026-12-26 10:47:10 UTC | Vintage: latest | Cells: counts | Freq: monthly | 6 rows x 5 cols
 #> 
 #>         date  nation        type transactions provisional
 #> 1 2025-01-01 england residential        70030       FALSE

@@ -13,7 +13,7 @@ published annually each summer."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">hmrc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -88,13 +88,20 @@ Valid values: <code>"taxpayers_total_thousands"</code>,
 <code>value</code>, and <code>status</code> (<code>"provisional"</code> for the years HMRC marks as
 provisional, otherwise <code>NA</code>). Numbers of taxpayers are in thousands;
 amounts in millions of pounds; percentages in per cent. Suppressed
-cells return <code>NA</code>.</p>
+cells return <code>NA</code>. The male and female percentages start in 2004-05.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Gains are after the deduction of taper relief and losses plus attributed
 gains, but before deduction of the Annual Exempt Amount. Trusts include
-personal representatives of the deceased. Statistics for the latest tax
+personal representatives of the deceased.</p>
+<p>The series has two breaks. Until 1989-90 a married couple counted as one
+individual. Gains and tax from 2008-09 are not directly comparable with
+earlier years, because taper relief ended in April 2008.</p>
+<p>Liabilities belong to the year in which the asset was sold, and most of
+the tax is paid the year after. For cash received, use
+<code><a href="hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code> with <code>tax = "capital_gains_tax"</code>.</p>
+<p>Statistics for the latest tax
 years are provisional and are revised in subsequent publications as late
 returns arrive.</p>
     </div>
@@ -125,17 +132,17 @@ returns arrive.</p>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">cgt</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Resolving download URL from GOV.UK Content API</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Resolving download URL from GOV.UK Content API <span style="color: #B2B2B2;">[248ms]</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Resolving download URL from GOV.UK Content API <span style="color: #B2B2B2;">[295ms]</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Downloading data file</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Downloading data file <span style="color: #B2B2B2;">[768ms]</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Downloading data file <span style="color: #B2B2B2;">[488ms]</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Parsing data</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Parsing data <span style="color: #B2B2B2;">[28ms]</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Parsing data <span style="color: #B2B2B2;">[53ms]</span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> # Capital Gains Tax statistics (Table 1)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> # Source: https://www.gov.uk/government/statistics/capital-gains-tax-statistics</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # Fetched 2026-12-15 20:04:57 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 6 rows x 4 cols</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> # Fetched 2026-12-26 10:47:01 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 6 rows x 4 cols</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    tax_year         measure value      status</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 33  2019-20 tax_total_gbp_m 10095        &lt;NA&gt;</span>

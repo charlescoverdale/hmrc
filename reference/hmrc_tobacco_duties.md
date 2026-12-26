@@ -1,7 +1,7 @@
 # Download HMRC tobacco duty receipts
 
 Downloads and tidies the HMRC Tobacco Bulletin, which reports monthly
-tobacco products duty receipts by product type. Data runs from January
+tobacco products duty receipts by product type. Data runs from February
 1991 to the most recent published month.
 
 ## Usage
@@ -39,6 +39,11 @@ An `hmrc_tbl` with columns `date`, `product`, `description`,
 `receipts_gbp_m`, and `provisional` (logical, `TRUE` for months HMRC
 flags as provisional).
 
+## Details
+
+`other` includes tobacco for heating. Traders stock up just before a
+duty rise, so receipts can jump and then fall back around one.
+
 ## See also
 
 Other data fetchers:
@@ -69,14 +74,14 @@ try({
 #> ✔ Resolving download URL from GOV.UK Content API [175ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [971ms]
+#> ✔ Downloading data file [777ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [68ms]
+#> ✔ Parsing data [95ms]
 #> 
 #> # Tobacco Bulletin
 #> # Source: https://www.gov.uk/government/statistics/tobacco-bulletin
-#> # Fetched 2026-12-15 20:05:12 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 5 cols
+#> # Fetched 2026-12-26 10:47:15 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 5 cols
 #> 
 #>         date    product description receipts_gbp_m provisional
 #> 1 2024-01-01 cigarettes  Cigarettes       694.3751       FALSE

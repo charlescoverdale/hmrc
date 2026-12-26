@@ -96,7 +96,7 @@ hmrc_publications()
 #> 10            hmrc_patent_box    annual 2013-14         HMRC
 #> 11            hmrc_rd_credits    annual 2016-17         HMRC
 #> 12        hmrc_list_tax_heads    static    <NA> hmrc package
-#> 13        hmrc_tobacco_duties   monthly 1991-01         HMRC
+#> 13        hmrc_tobacco_duties   monthly 1991-02         HMRC
 #> 14            hmrc_stamp_duty    annual 2003-04         HMRC
 #> 15                   hmrc_vat   monthly 1973-04         HMRC
 #> 16                       <NA>   monthly    <NA>         HMRC
@@ -141,10 +141,10 @@ hmrc_publications()
 #> 7                                  Estates, tax due, average tax and effective rate by net-estate band for the latest year of death (Table 12.1a).
 #> 8                     Tax gap by tax, taxpayer group and component, as a per cent of liabilities and in GBP bn, from 2005-06 (Tables 1.1 and 1.2).
 #> 9                   Monthly residential and non-residential property transactions for England, Scotland, Wales, NI, and UK total, from April 2005.
-#> 10                                                                                           Annual Patent Box election counts and relief claimed.
+#> 10                                                                          Annual number of companies claiming Patent Box relief, and the amount.
 #> 11                  Annual R&D tax credit claims and cost for SME R&D Relief and RDEC schemes (including ERIS and the merged scheme) from 2016-17.
 #> 12                                                Static reference table mapping tax head identifiers used in hmrc_tax_receipts() to descriptions.
-#> 13                                           Monthly tobacco duty receipts by product (cigarettes, cigars, hand-rolling, other) from January 1991.
+#> 13                                          Monthly tobacco duty receipts by product (cigarettes, cigars, hand-rolling, other) from February 1991.
 #> 14                    Annual Stamp Duty Land Tax, Stamp Duty Reserve Tax and stamp duty on documents, with share and overall totals, from 2003-04.
 #> 15                                                Monthly VAT receipts split into payments, repayments, import VAT, and home VAT, from April 1973.
 #> 16                                                                      Monthly alcohol duty receipts and clearances (beer, wine, spirits, cider).

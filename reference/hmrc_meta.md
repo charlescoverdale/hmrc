@@ -40,13 +40,13 @@ try({
   hmrc_meta(tr)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [191ms]
+#> ✔ Resolving download URL from GOV.UK Content API [160ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [15ms]
+#> ✔ Downloading data file [427ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [49ms]
+#> ✔ Parsing data [62ms]
 #> 
 #> $dataset
 #> [1] "tax_receipts_monthly"
@@ -58,7 +58,7 @@ try({
 #> [1] "https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk"
 #> 
 #> $attachment_url
-#> [1] "https://assets.publishing.service.gov.uk/media/6af706889be17c68c69ca800/NS_Table.ods"
+#> [1] "https://assets.publishing.service.gov.uk/media/6b28f573963d6bb841d0cb3c/NS_Table.ods"
 #> 
 #> $slug
 #> [1] "hmrc-tax-and-nics-receipts-for-the-uk"
@@ -73,13 +73,13 @@ try({
 #> [1] NA
 #> 
 #> $published_at
-#> [1] "2026-11-20 07:00:02 UTC"
+#> [1] "2026-12-22 07:00:03 UTC"
 #> 
 #> $fetched_at
-#> [1] "2026-12-15 20:05:04 UTC"
+#> [1] "2026-12-26 10:47:08 UTC"
 #> 
 #> $package_version
-#> [1] "0.4.1"
+#> [1] "0.4.1.9000"
 #> 
 options(op)
 # }

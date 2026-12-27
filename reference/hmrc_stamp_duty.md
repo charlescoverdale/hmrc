@@ -67,17 +67,17 @@ try({
   tail(sd)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [156ms]
+#> ✔ Resolving download URL from GOV.UK Content API [2.1s]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [1000ms]
+#> ✔ Downloading data file [457ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [208ms]
+#> ✔ Parsing data [165ms]
 #> 
 #> # UK Stamp Tax statistics
 #> # Source: https://www.gov.uk/government/statistics/uk-stamp-tax-statistics
-#> # Fetched 2026-12-26 10:47:13 UTC | Vintage: latest | Cells: cash | Freq: annual | 6 rows x 4 cols
+#> # Fetched 2026-12-27 07:29:33 UTC | Vintage: latest | Cells: cash | Freq: annual | 6 rows x 4 cols
 #> 
 #>    tax_year  type       description receipts_gbp_m
 #> 41  2020-21 total Total stamp taxes          12345

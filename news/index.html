@@ -74,6 +74,7 @@
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li>A lost connection, a page that GOV.UK does not have and a GOV.UK error are now told apart. The error gives the reason and has class <code>hmrc_error_network</code>, <code>hmrc_error_not_found</code> or <code>hmrc_error_upstream</code>.</li>
 <li>A download that fails or is not a spreadsheet no longer replaces a good copy in the cache.</li>
+<li>Requests are limited to five in ten seconds, as intended; the first 30 used to go at once. If GOV.UK asks for a wait of over 20 seconds, that is an error and not a pause that could last an hour. hmrc now needs httr2 1.2.2 or later.</li>
 <li>
 <code>start</code> and <code>end</code> must be a single month, and <code>start</code> cannot be after <code>end</code>. Values such as <code>"2025-13"</code> gave a confusing error, and reversed dates gave an empty table.</li>
 <li>All functions warn when the months or tax years asked for are not in the table. <code><a href="../reference/hmrc_creative_industries.html">hmrc_creative_industries()</a></code> and the monthly functions returned no rows without saying why.</li>

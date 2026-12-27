@@ -61,6 +61,10 @@
   `hmrc_error_network`, `hmrc_error_not_found` or `hmrc_error_upstream`.
 - A download that fails or is not a spreadsheet no longer replaces a
   good copy in the cache.
+- Requests are limited to five in ten seconds, as intended; the first 30
+  used to go at once. If GOV.UK asks for a wait of over 20 seconds, that
+  is an error and not a pause that could last an hour. hmrc now needs
+  httr2 1.2.2 or later.
 - `start` and `end` must be a single month, and `start` cannot be after
   `end`. Values such as `"2025-13"` gave a confusing error, and reversed
   dates gave an empty table.

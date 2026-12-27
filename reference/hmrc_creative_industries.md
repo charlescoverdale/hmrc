@@ -114,17 +114,17 @@ try({
   tail(film)
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [780ms]
+#> ✔ Resolving download URL from GOV.UK Content API [275ms]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [589ms]
+#> ✔ Downloading data file [527ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [115ms]
+#> ✔ Parsing data [86ms]
 #> 
 #> # Creative Industries tax relief statistics (Table 1)
 #> # Source: https://www.gov.uk/government/statistics/creative-industries-statistics-september-2026
-#> # Fetched 2026-12-26 10:47:04 UTC | Vintage: latest | Cells: accruals | Freq: annual | 6 rows x 7 cols
+#> # Fetched 2026-12-27 07:29:22 UTC | Vintage: latest | Cells: accruals | Freq: annual | 6 rows x 7 cols
 #> 
 #>    sector tax_year companies claims productions relief_gbp_m
 #> 14   film  2019-20       830    950         955          627

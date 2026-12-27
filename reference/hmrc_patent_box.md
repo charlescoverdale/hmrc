@@ -80,17 +80,17 @@ try({
   hmrc_patent_box()
 })
 #> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [158ms]
+#> ✔ Resolving download URL from GOV.UK Content API [2.1s]
 #> 
 #> ℹ Downloading data file
-#> ✔ Downloading data file [500ms]
+#> ✔ Downloading data file [429ms]
 #> 
 #> ℹ Parsing data
-#> ✔ Parsing data [17ms]
+#> ✔ Parsing data [11ms]
 #> 
 #> # Patent Box reliefs statistics (Table 1)
 #> # Source: https://www.gov.uk/government/statistics/patent-box-reliefs-statistics
-#> # Fetched 2026-12-26 10:47:09 UTC | Vintage: latest | Cells: accruals | Freq: annual | 12 rows x 4 cols
+#> # Fetched 2026-12-27 07:29:27 UTC | Vintage: latest | Cells: accruals | Freq: annual | 12 rows x 4 cols
 #> 
 #>    tax_year companies relief_gbp_m     status
 #> 1   2013-14       835          376       <NA>

@@ -24,11 +24,18 @@ hmrc_user_agent <- function() {
 govuk_perform <- function(url, timeout) {
   req <- httr2::request(url)
   req <- httr2::req_user_agent(req, hmrc_user_agent())
-  req <- httr2::req_throttle(req, rate = 5 / 10)
+  # Five requests in ten seconds. `rate =` alone would let 30 go at once.
+  req <- httr2::req_throttle(req, capacity = 5, fill_time_s = 10)
   req <- httr2::req_timeout(req, timeout)
   req <- httr2::req_retry(
     req, max_tries = 3,
-    is_transient = function(r) httr2::resp_status(r) %in% c(429L, 500L, 502L, 503L, 504L)
+    # httr2 sleeps for as long as the server asks, which can be an hour. Report
+    # a long wait instead.
+    is_transient = function(r) {
+      wait <- httr2::resp_retry_after(r)
+      httr2::resp_status(r) %in% c(429L, 500L, 502L, 503L, 504L) &&
+        (is.na(wait) || wait <= 20)
+    }
   )
   req <- httr2::req_error(req, is_error = function(r) FALSE)
 

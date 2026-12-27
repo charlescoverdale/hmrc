@@ -107,3 +107,17 @@ test_that("a damaged file in the cache is fetched again", {
   writeLines("half a file", path)
   expect_identical(readBin(quiet(download_cached(f)), "raw", 1e6), good)
 })
+
+test_that("a wait of an hour is reported, not slept through", {
+  sent <- NULL
+  httr2::local_mocked_responses(function(req) {
+    sent <<- req
+    httr2::response(200L, body = charToRaw("{}"))
+  })
+  govuk_perform("https://www.gov.uk/x", timeout = 5)
+  worth <- sent$policies$retry_is_transient
+  busy <- function(...) httr2::response(503L, headers = list(...))
+  expect_true(worth(busy()))
+  expect_true(worth(busy(`Retry-After` = "5")))
+  expect_false(worth(busy(`Retry-After` = "3600")))
+})

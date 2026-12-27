@@ -24,7 +24,7 @@ Language: en-GB
 Roxygen: list(markdown = TRUE)
 Imports:
     cli (>= 3.6.0),
-    httr2 (>= 1.0.0),
+    httr2 (>= 1.2.2),
     lifecycle (>= 1.0.0),
     readODS (>= 2.3.0),
     readxl (>= 1.4.0),

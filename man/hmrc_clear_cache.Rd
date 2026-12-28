@@ -2,42 +2,29 @@
 % Please edit documentation in R/hmrc_clear_cache.R
 \name{hmrc_clear_cache}
 \alias{hmrc_clear_cache}
-\title{Clear the local HMRC data cache}
+\title{Delete saved files}
 \usage{
 hmrc_clear_cache(max_age_days = NULL)
 }
 \arguments{
-\item{max_age_days}{Numeric or \code{NULL}. If \code{NULL} (default), every cached
-file is removed. If a number, only files modified more than that many
-days ago are removed.}
+\item{max_age_days}{Delete only files saved more than this many days ago. \code{NULL}
+deletes them all.}
 }
 \value{
-Invisibly returns the number of files deleted.
+The number of files deleted, invisibly.
 }
 \description{
-Deletes locally cached data files downloaded by the package. By default
-all cached files are removed; pass \code{max_age_days} to remove only files
-older than that.
+The files that this package downloads are saved in
+\code{tools::R_user_dir("hmrc", "cache")}, so that each edition is downloaded only
+once. This deletes them.
 }
 \details{
-In a folder set with \code{options(hmrc.cache_dir = )}, only files that hmrc
-downloaded are deleted. Anything else there is left alone.
+To save files elsewhere, use \code{options(hmrc.cache_dir = "path")}. In that folder
+only files that this package saved are deleted.
 }
 \examples{
-\donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 hmrc_clear_cache(max_age_days = 30)
 hmrc_clear_cache()
 options(op)
 }
-
-}
-\seealso{
-Other infrastructure:
-\code{\link[=hmrc_cache_info]{hmrc_cache_info()}},
-\code{\link[=hmrc_list_tax_heads]{hmrc_list_tax_heads()}},
-\code{\link[=hmrc_meta]{hmrc_meta()}},
-\code{\link[=hmrc_publications]{hmrc_publications()}},
-\code{\link[=hmrc_search]{hmrc_search()}}
-}
-\concept{infrastructure}

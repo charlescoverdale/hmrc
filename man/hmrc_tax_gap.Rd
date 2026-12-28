@@ -2,82 +2,65 @@
 % Please edit documentation in R/hmrc_tax_gap.R
 \name{hmrc_tax_gap}
 \alias{hmrc_tax_gap}
-\title{Download HMRC tax gap estimates}
+\title{The tax gap}
 \source{
-\url{https://www.gov.uk/government/statistics/measuring-tax-gaps}
+HMRC, \href{https://www.gov.uk/government/statistics/measuring-tax-gaps-tables}{Measuring tax gaps tables},
+Tables 1.1 and 1.2 in the 2026 edition. Open Government Licence v3.0.
 }
 \usage{
 hmrc_tax_gap(tax = NULL, tax_year = NULL, cache = TRUE)
 }
 \arguments{
-\item{tax}{Character vector or \code{NULL} (default = all taxes). Filter on the
-\code{tax} column: \code{"VAT"}, \code{"Excise duty"},
-\code{"Income Tax, NICs, Capital Gains Tax"}, \code{"Corporation Tax"},
-\code{"Other taxes"}, \code{"Total tax gap"}.}
+\item{tax}{One or more of \code{"VAT"}, \code{"Excise duty"},
+\code{"Income Tax, NICs, Capital Gains Tax"}, \code{"Corporation Tax"}, \code{"Other taxes"} and
+\code{"Total tax gap"}, or \code{NULL} for all of them.}
 
-\item{tax_year}{Character vector, \code{"latest"}, or \code{NULL} (default = all
-years). Filter to specific tax years, e.g. \code{"2024-25"}.}
+\item{tax_year}{One or more tax years, such as \code{"2024-25"}, or \code{"latest"}, or
+\code{NULL} for all of them.}
 
-\item{cache}{Logical. Use cached file if available (default \code{TRUE}).}
+\item{cache}{\code{TRUE} uses the saved file if HMRC has not published a newer one.
+\code{FALSE} downloads it again. See \code{\link[=hmrc_clear_cache]{hmrc_clear_cache()}}.}
 }
 \value{
-An \code{hmrc_tbl} with columns:
+A data frame with one row for each component and tax year:
 \describe{
-\item{tax_year}{Character. Tax year, e.g. \code{"2024-25"}.}
-\item{tax}{Character. Tax group, e.g. \code{"VAT"}, \code{"Corporation Tax"}.}
-\item{type}{Character. Sub-group, e.g. \code{"Self Assessment"},
-\code{"Tobacco duty"}, or the group total.}
-\item{component}{Character. Taxpayer group or duty, e.g.
-\code{"Small businesses"}, \code{"Cigarette duty"}.}
-\item{gap_pct}{Numeric. Tax gap as a per cent of theoretical
-liabilities (Table 1.1).}
-\item{gap_gbp_bn}{Numeric. Tax gap in GBP billion (Table 1.2).}
+\item{tax_year}{Such as \code{"2024-25"}, April to April}
+\item{tax}{Group of taxes, as in the \code{tax} argument}
+\item{type}{Part of the group, such as \code{"Self Assessment"} or
+\code{"Tobacco duty"}}
+\item{component}{Type of taxpayer or duty, such as \code{"Small businesses"}
+or \code{"Cigarette duty"}}
+\item{gap_pct}{The gap as a per cent of the tax that should be paid}
+\item{gap_gbp_bn}{The gap in GBP billion, not adjusted for inflation}
 }
+\code{attr(x, "source")} holds the address of the file and the date HMRC published
+it.
 }
 \description{
-Downloads and tidies the HMRC Measuring Tax Gaps tables: estimates of the
-difference between the tax that should in theory be paid and the tax
-actually collected, by tax, taxpayer type and component. Since the 2026
-edition HMRC publishes a consistent time series from 2005-06, and every
-edition revises earlier years. Published annually in June.
+HMRC's estimates of the difference between the tax that should be paid and the
+tax that is, for each tax year since 2005-06, by tax and type of taxpayer. A new
+edition comes out each June.
 }
 \details{
-Rows that appear only in the GBP table (avoidance and hidden economy
-components) have \code{gap_pct} of \code{NA}. Estimates HMRC shows as \verb{<0.1} (below
-GBP 0.05bn) are returned as \code{NA}. Each June edition revises the whole
-series, so results change between editions; \code{\link[=hmrc_meta]{hmrc_meta()}} records the
-edition's publication date. HMRC says about two thirds of the tax gap in
-2023-24 and 2024-25 is projected, not measured.
+\strong{These are estimates, and they change.} Each edition revises the whole series,
+so do not compare figures from two editions. HMRC says about two thirds of the
+gap in 2023-24 and 2024-25 is projected, and that the Corporation Tax gap for small
+businesses may be too low before 2019-20, so that it may not be comparable with
+later years.
 
-Totals and subtotals are rows too, with a \code{component} that starts with
-"Total". Leave them out before adding up or ranking components, but keep
-VAT, which has a total only.
+\strong{Totals are rows too.} Their \code{component} starts with "Total". Leave them out
+before you add up or rank components, but keep VAT, which has a total only.
+
+\strong{Missing values.} \code{gap_pct} is \code{NA} for avoidance and the hidden economy, which
+HMRC gives in pounds only. \code{gap_gbp_bn} is \code{NA} where HMRC writes \verb{<0.1}.
 }
 \examples{
 \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  gap <- hmrc_tax_gap(tax = "Total tax gap")
-  tail(gap)
+  x <- hmrc_tax_gap("Total tax gap")
+  tail(x)
 })
 options(op)
 }
-
 }
-\seealso{
-Other data fetchers:
-\code{\link[=hmrc_capital_gains]{hmrc_capital_gains()}},
-\code{\link[=hmrc_corporation_tax]{hmrc_corporation_tax()}},
-\code{\link[=hmrc_creative_industries]{hmrc_creative_industries()}},
-\code{\link[=hmrc_fuel_duties]{hmrc_fuel_duties()}},
-\code{\link[=hmrc_income_tax_stats]{hmrc_income_tax_stats()}},
-\code{\link[=hmrc_inheritance_tax]{hmrc_inheritance_tax()}},
-\code{\link[=hmrc_patent_box]{hmrc_patent_box()}},
-\code{\link[=hmrc_property_transactions]{hmrc_property_transactions()}},
-\code{\link[=hmrc_rd_credits]{hmrc_rd_credits()}},
-\code{\link[=hmrc_stamp_duty]{hmrc_stamp_duty()}},
-\code{\link[=hmrc_tax_receipts]{hmrc_tax_receipts()}},
-\code{\link[=hmrc_tobacco_duties]{hmrc_tobacco_duties()}},
-\code{\link[=hmrc_vat]{hmrc_vat()}}
-}
-\concept{data fetchers}

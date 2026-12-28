@@ -2,62 +2,60 @@
 % Please edit documentation in R/hmrc_income_tax_stats.R
 \name{hmrc_income_tax_stats}
 \alias{hmrc_income_tax_stats}
-\title{Download HMRC Income Tax liabilities by income range}
+\title{Income Tax by income range}
 \source{
-\url{https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range}
+HMRC, \href{https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range}{Table 2.5 Income Tax liabilities by income range}.
+Open Government Licence v3.0.
 }
 \usage{
 hmrc_income_tax_stats(tax_year = NULL, cache = TRUE)
 }
 \arguments{
-\item{tax_year}{Character vector or \code{NULL} (default = all years). Filter to
-specific tax years, e.g. \code{"2023-24"}.}
+\item{tax_year}{One or more tax years, such as \code{"2023-24"}, or \code{NULL} for all in
+the table.}
 
-\item{cache}{Logical. Use cached file if available (default \code{TRUE}).}
+\item{cache}{\code{TRUE} uses the saved file if HMRC has not published a newer one.
+\code{FALSE} downloads it again. See \code{\link[=hmrc_clear_cache]{hmrc_clear_cache()}}.}
 }
 \value{
-An \code{hmrc_tbl} with columns \code{tax_year}, \code{income_range},
-\code{income_lower_gbp}, \code{taxpayers_thousands}, \code{total_income_gbp_m},
-\code{tax_liability_gbp_m}, \code{average_rate_pct} (in per cent),
-\code{average_tax_gbp}, and \code{estimate} (\code{"outturn"} or \code{"projection"}).
+A data frame with one row for each tax year and income range:
+\describe{
+\item{tax_year}{Such as \code{"2023-24"}, April to April}
+\item{income_range}{Lower limit of the range in pounds, as text.
+\code{"2000000+"} is the top range and \code{"All Ranges"} the total}
+\item{income_lower_gbp}{The lower limit as a number, \code{NA} for the total}
+\item{taxpayers_thousands}{People who pay Income Tax, in thousands}
+\item{total_income_gbp_m}{Their total income, GBP million}
+\item{tax_liability_gbp_m}{Income Tax due, GBP million}
+\item{average_rate_pct}{Income Tax as a per cent of total income}
+\item{average_tax_gbp}{Average Income Tax for each taxpayer, in pounds}
+\item{estimate}{\code{"outturn"} if measured, \code{"projection"} if projected}
+}
+\code{attr(x, "source")} holds the address of the file and the date HMRC published
+it.
 }
 \description{
-Downloads and tidies HMRC Table 2.5, which reports the number of Income Tax
-payers and their liabilities grouped by total income range, for each
-available tax year. Numbers of taxpayers are in thousands; amounts are in
-millions of pounds unless otherwise noted. Published each summer.
+How many people pay Income Tax, what their income is and how much tax they owe,
+by range of income, from HMRC's Table 2.5. A new edition comes out each summer.
 }
 \details{
-The earliest tax year is outturn from the Survey of Personal Incomes;
-later years are HMRC projections from that survey. The \code{estimate}
-column marks which is which. Values suppressed for small sample sizes
-are returned as \code{NA}.
+The first year in the table is measured, from the Survey of Personal Incomes,
+a sample of HMRC's records. The later years are HMRC's projections from that
+survey. \code{estimate} says which is which. The July 2026 edition covers 2023-24 to
+2026-27, and only 2023-24 is measured.
+
+These are liabilities: the tax due on a year's income, whenever it is paid. They
+will not match the cash in \code{\link[=hmrc_tax_receipts]{hmrc_tax_receipts()}}. Only people who pay Income Tax
+are counted, and income is their total income before tax. HMRC rounds the
+figures, so the ranges may not add up exactly to \code{"All Ranges"}.
 }
 \examples{
 \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  it <- hmrc_income_tax_stats()
-  it[it$income_range == "All Ranges", ]
+  x <- hmrc_income_tax_stats()
+  x[x$income_range == "All Ranges", ]
 })
 options(op)
 }
-
 }
-\seealso{
-Other data fetchers:
-\code{\link[=hmrc_capital_gains]{hmrc_capital_gains()}},
-\code{\link[=hmrc_corporation_tax]{hmrc_corporation_tax()}},
-\code{\link[=hmrc_creative_industries]{hmrc_creative_industries()}},
-\code{\link[=hmrc_fuel_duties]{hmrc_fuel_duties()}},
-\code{\link[=hmrc_inheritance_tax]{hmrc_inheritance_tax()}},
-\code{\link[=hmrc_patent_box]{hmrc_patent_box()}},
-\code{\link[=hmrc_property_transactions]{hmrc_property_transactions()}},
-\code{\link[=hmrc_rd_credits]{hmrc_rd_credits()}},
-\code{\link[=hmrc_stamp_duty]{hmrc_stamp_duty()}},
-\code{\link[=hmrc_tax_gap]{hmrc_tax_gap()}},
-\code{\link[=hmrc_tax_receipts]{hmrc_tax_receipts()}},
-\code{\link[=hmrc_tobacco_duties]{hmrc_tobacco_duties()}},
-\code{\link[=hmrc_vat]{hmrc_vat()}}
-}
-\concept{data fetchers}

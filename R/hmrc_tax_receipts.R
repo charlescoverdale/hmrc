@@ -1,214 +1,132 @@
-#' Download HMRC tax receipts and National Insurance contributions
+#' Monthly tax receipts
 #'
-#' Downloads and tidies the monthly HMRC Tax Receipts and National Insurance
-#' Contributions bulletin published on GOV.UK. The bulletin covers all major
-#' UK taxes and duties at monthly frequency and is updated on approximately
-#' the 15th working day of each month. HMRC's monthly table is a rolling
-#' window: it currently starts in April 2017.
+#' What HMRC collected each month from every tax and duty it runs, from the
+#' table behind its monthly bulletin.
 #'
-#' @param tax Character vector of tax head identifiers, or `NULL` (default)
-#'   to return all available series. Use [hmrc_list_tax_heads()] to see valid
-#'   values and descriptions.
-#' @param start Character `"YYYY-MM"` or a `Date` object. If provided, rows
-#'   before this month are dropped.
-#' @param end Character `"YYYY-MM"` or a `Date` object. If provided, rows
-#'   after this month are dropped.
-#' @param cache Logical. If `TRUE` (default), the downloaded file is cached
-#'   locally and reused on subsequent calls. Use [hmrc_clear_cache()] to
-#'   reset.
+#' Figures are cash: money counted in the month HMRC received it, not the month
+#' the tax was due or the income was earned. They are not adjusted for inflation
+#' or for the time of year. HMRC publishes a new edition each month, about three
+#' weeks after the month ends, and earlier months can change. The latest
+#' tax year stays provisional until HMRC's annual accounts are out the summer
+#' after it ends.
 #'
-#' @return An `hmrc_tbl` (subclass of `data.frame`) with columns:
+#' **Period.** The table covers about ten years, and its start moves. It was April
+#' 2016 in early 2026, and April 2017 by December 2026. Older editions are in the
+#' [National Archives](https://webarchive.nationalarchives.gov.uk/).
+#'
+#' **Do not add up the rows of a month.** `total_receipts` and `total_paid_over`
+#' are totals. `nics_employer`, `nics_employee` and `nics_self_employed` are parts
+#' of `nics_total`, which also has some smaller classes.
+#'
+#' **Missing values.** HMRC marks a month `[X]`, returned as `NA`, when the tax was
+#' not in force, or when the figure could show what one taxpayer paid. Some taxes,
+#' such as the Bank Levy, therefore have figures for a few months of the year only.
+#'
+#' **Comparisons over time.** HMRC advises caution when comparing Income Tax,
+#' National Insurance and VAT from April 2026 with earlier years, because it now
+#' lines them up with its accounts each month. It also says that the split between
+#' wine and cider duties from April 2023 is under review (as of December 2026).
+#'
+#' **Not returned.** HMRC's split of Income Tax into PAYE and Self Assessment,
+#' its figure for offshore Corporation Tax, and the Swiss Capital Tax, which has no
+#' receipts in the monthly table.
+#'
+#' If HMRC adds a tax to the table, it is returned with a message, under a name
+#' made from its label. If a tax has gone from the table, there is a warning, or an
+#' error if you asked for it by name.
+#'
+#' @param tax One or more names from [hmrc_list_tax_heads()], such as `"vat"`, or
+#'   `NULL` for all of them.
+#' @param start,end First and last month: text like `"2024-04"`, or a `Date`.
+#'   `NULL` means the start or end of the table.
+#' @param cache `TRUE` uses the saved file if HMRC has not published a newer one.
+#'   `FALSE` downloads it again. See [hmrc_clear_cache()].
+#'
+#' @return A data frame with one row for each tax and month:
 #'   \describe{
-#'     \item{date}{`Date`. The first day of the reference month.}
-#'     \item{tax_head}{Character. Tax or duty identifier (see
-#'       [hmrc_list_tax_heads()]).}
-#'     \item{description}{Character. Plain-English series label.}
-#'     \item{receipts_gbp_m}{Numeric. Cash receipts in millions of pounds (GBP).}
+#'     \item{date}{First day of the month (`Date`)}
+#'     \item{tax_head}{Name of the tax, as in [hmrc_list_tax_heads()]}
+#'     \item{description}{Its name in words}
+#'     \item{receipts_gbp_m}{Receipts in GBP million. Repayments larger than
+#'       receipts give a negative number}
 #'   }
-#'   Provenance metadata (source URL, fetch time, vintage) is attached as
-#'   the `"hmrc_meta"` attribute and can be inspected with [hmrc_meta()].
+#'   `attr(x, "source")` holds the address of the file and the date HMRC published
+#'   it.
 #'
-#' @details
-#' HMRC marks a month `[X]`, returned as `NA`, when the tax did not exist or
-#' when a monthly figure could reveal what one taxpayer paid. Taxes such as
-#' Bank Levy are then reported in a few months of the year. The months of a
-#' complete tax year still add up to HMRC's annual figure.
-#'
-#' Do not add up the rows of a month. `total_receipts` and `total_paid_over`
-#' are totals, and `nics_employer`, `nics_employee` and `nics_self_employed`
-#' are parts of `nics_total`, which also includes some smaller classes. HMRC's
-#' split of Income Tax into PAYE and Self Assessment, and its figure for
-#' offshore Corporation Tax, are not returned.
-#'
-#' HMRC advises caution in two places. Income Tax, National Insurance and VAT
-#' receipts from April 2026 are allocated to months in a new way, so
-#' comparisons with earlier years may mislead. The split between wine and
-#' cider duties from April 2023 is under review (as of December 2026).
-#'
-#' If HMRC adds a new series to the bulletin, it is returned under a
-#' snake_case `tax_head` built from its column label, with a one-off message,
-#' until the package adds it to [hmrc_list_tax_heads()]. That name works in
-#' `tax` too.
-#'
-#' @source
-#' <https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk>
+#' @source HMRC, [tax receipts and National Insurance contributions for the
+#'   UK](https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk).
+#'   Open Government Licence v3.0.
 #'
 #' @examples
 #' \donttest{
 #' op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 #' try({
-#'   tr <- hmrc_tax_receipts(tax = c("income_tax", "vat"), start = "2025-04")
-#'   head(tr)
+#'   x <- hmrc_tax_receipts(c("income_tax", "vat"), start = "2025-04")
+#'   head(x)
 #' })
 #' options(op)
 #' }
-#'
-#' @family data fetchers
 #' @export
 hmrc_tax_receipts <- function(tax = NULL, start = NULL, end = NULL, cache = TRUE) {
-
-  if (!is.null(tax) && (!is.character(tax) || length(tax) == 0L || anyNA(tax))) {
-    cli::cli_abort("{.arg tax} must be {.code NULL} or a character vector of tax heads.")
+  if (!is.null(tax) && (!is.character(tax) || !length(tax) || anyNA(tax))) {
+    cli::cli_abort(c("{.arg tax} must be names from {.code hmrc_list_tax_heads()}, or {.code NULL} for all.",
+                     "x" = "Got {shown(tax)}."), call = NULL)
   }
   months <- check_months(start, end)
+  file <- fetch_publication("receipts", cache)
+  out <- read_receipts(file$path)
 
-  slug <- "hmrc-tax-and-nics-receipts-for-the-uk"
-  loc  <- resolve_govuk_attachment(slug, "NS_Table\\.ods")
-  path <- download_cached(loc$attachment_url, cache = cache)
-
-  cli::cli_progress_step("Parsing data")
-  raw <- parse_ns_table(path)
-
-  if (!is.null(tax)) {
-    absent <- setdiff(tax, unique(raw$tax_head))
-    # A head that HMRC has added since this release is in the bulletin only
-    bad <- setdiff(absent, tax_heads$tax_head)
-    if (length(bad) > 0) {
-      cli::cli_abort(c(
-        "Unknown tax head{?s}: {.val {bad}}",
-        "i" = "Run {.fn hmrc_list_tax_heads} to see valid values."
-      ))
+  have <- unique(out$tax_head)
+  new <- setdiff(have, TAX_HEADS$tax_head)
+  if (is.null(tax)) {
+    gone <- setdiff(TAX_HEADS$tax_head[!is.na(TAX_HEADS$available_from)], have)
+    if (length(gone)) {
+      cli::cli_warn(c("HMRC's table no longer has a column for {.val {gone}}.",
+                      if (length(new)) c("i" = "It has new ones: {.val {new}}.")), call = NULL)
     }
-    if (length(absent) > 0) {
-      cli::cli_warn("Not in the current bulletin: {.val {absent}}")
+  } else {
+    tax <- tolower(trimws(tax))
+    bad <- setdiff(tax, have)
+    if (length(bad)) {
+      cli::cli_abort(c("{.arg tax} must be names from {.code hmrc_list_tax_heads()}, or {.code NULL} for all.",
+                       "x" = "Not in HMRC's current table: {.val {bad}}.",
+                       if (length(new)) c("i" = "New in the table: {.val {new}}.")), call = NULL)
     }
-    raw <- raw[raw$tax_head %in% tax, ]
+    out <- out[out$tax_head %in% tax, ]
+    new <- intersect(new, tax)
   }
-  raw <- filter_dates(raw, months)
-  rownames(raw) <- NULL
-
-  cli::cli_progress_done()
-
-  new_hmrc_tbl(
-    raw,
-    dataset          = "tax_receipts_monthly",
-    hmrc_publication = "HMRC tax receipts and NICs (monthly bulletin)",
-    source_url       = loc$page_url,
-    attachment_url   = loc$attachment_url,
-    slug             = slug,
-    cell_methods     = "cash",
-    frequency        = "monthly",
-    published_at     = loc$public_updated_at
-  )
+  if (length(new)) {
+    cli::cli_inform("New in HMRC's table, and not yet in {.code hmrc_list_tax_heads()}: {.val {new}}.")
+  }
+  new_hmrc_tbl(filter_months(out, months), file$source)
 }
 
-# -- Internal: parse the NS_Table.ods -------------------------------------------
+read_receipts <- function(path) {
+  title <- "HMRC tax receipts"
+  raw <- read_sheet(path, find_sheet(path, "^receipts.?monthly$", title))
+  months <- read_months(raw, title)
 
-# Column header label -> snake_case identifier. Columns marked "(included
-# within ...)" are skipped.
-NS_COL_MAP <- c(
-  "Total Paid Over"                   = "total_paid_over",
-  "Total HMRC Receipts"               = "total_receipts",
-  "Income Tax"                        = "income_tax",
-  "Capital Gains Tax"                 = "capital_gains_tax",
-  "Apprenticeship Levy"               = "apprenticeship_levy",
-  "National Insurance Contributions"  = "nics_total",
-  "PAYE NIC1 (EMP'er)"                = "nics_employer",
-  "PAYE NIC1 (EMP'ee)"                = "nics_employee",
-  "SA NIC2&4"                         = "nics_self_employed",
-  "Value Added Tax"                   = "vat",
-  "Corporation Tax"                   = "corporation_tax",
-  "Bank Levy"                         = "bank_levy",
-  "Bank Surcharge"                    = "bank_surcharge",
-  "Diverted Profits Tax"              = "diverted_profits_tax",
-  "Digital Services Tax"              = "digital_services_tax",
-  "Residential Property Developer Tax"= "residential_property_developer_tax",
-  "Energy Profits Levy"               = "energy_profits_levy",
-  "Electricity Generators Levy"       = "electricity_generators_levy",
-  "Electricity Generator Levy"        = "electricity_generators_levy",
-  "Economic Crime Levy"               = "economic_crime_levy",
-  "Bank payroll tax"                  = "bank_payroll_tax",
-  "Petroleum Revenue Tax"             = "petroleum_revenue_tax",
-  "Hydrocarbon Oil (Fuel duties)"     = "fuel_duty",
-  "Inheritance Tax"                   = "inheritance_tax",
-  "Stamp Duty Shares"                 = "stamp_duty_shares",
-  "Stamp Duty Land Tax"               = "sdlt",
-  "Annual Tax on Enveloped Dwellings" = "ated",
-  "Tobacco Duties"                    = "tobacco_duty",
-  "Spirits Duties"                    = "spirits_duty",
-  "Beer Duties"                       = "beer_duty",
-  "Wines Duties"                      = "wine_duty",
-  "Cider Duties"                      = "cider_duty",
-  "Betting & Gaming"                  = "gambling_duties",
-  "Air Passenger Duty"                = "air_passenger_duty",
-  "Insurance Premium Tax"             = "insurance_premium_tax",
-  "Landfill Tax"                      = "landfill_tax",
-  "Climate Change Levy"               = "climate_change_levy",
-  "Aggregates Levy"                   = "aggregates_levy",
-  "Soft Drinks Industry Levy"         = "soft_drinks_levy",
-  "Plastic Packaging Tax"             = "plastic_packaging_tax",
-  "Customs Duties"                    = "customs_duties",
-  "Misc"                              = "miscellaneous",
-  "Penalties"                         = "penalties"
-)
-
-# Columns HMRC still prints but that hold no data in the current window.
-NS_SKIP <- c("Swiss Capital Tax")
-
-parse_ns_table <- function(path) {
-  pub <- "HMRC tax receipts and NICs bulletin"
-  raw <- read_sheet_raw(path, "Receipts_Monthly", pub)
-  blk <- read_monthly_block(raw, pub)
-  hdr <- clean_header(blk$header)
-
-  known <- unname(NS_COL_MAP)
-  names(known) <- tolower(names(NS_COL_MAP))
-  skip  <- tolower(NS_SKIP)
-
-  results <- list()
-  for (j in seq_along(hdr)[-1L]) {
-    h <- hdr[j]
-    if (!nzchar(h)) next
-    if (grepl("included within", h, ignore.case = TRUE)) next
-    if (tolower(h) %in% skip) next
-
-    key <- known[tolower(h)]
-    if (is.na(key)) {
-      key  <- snake_case(h)
-      desc <- h
-      cli::cli_inform(
-        c("i" = "New series in the HMRC receipts bulletin: {.val {h}}, returned as tax_head {.val {key}}."),
-        .frequency = "once", .frequency_id = paste0("hmrc_ns_new_", key)
-      )
-    } else {
-      key  <- unname(key)
-      desc <- tax_heads$description[match(key, tax_heads$tax_head)]
-      if (is.na(desc)) desc <- h
-    }
-
-    results[[length(results) + 1L]] <- data.frame(
-      date           = blk$dates,
-      tax_head       = key,
-      description    = desc,
-      receipts_gbp_m = parse_num(raw[[j]][blk$rows]),
-      stringsAsFactors = FALSE
-    )
+  label <- tidy_label(months$header)
+  use <- which(seq_along(label) > 1L & nzchar(label) & !grepl("included within", label) &
+                 label != "swiss capital tax")
+  i <- match(label_key(label[use]), label_key(TAX_HEADS$label))
+  key <- ifelse(is.na(i), gsub("^_|_$", "", gsub("[^a-z0-9]+", "_", label[use])),
+                TAX_HEADS$tax_head[i])
+  text <- ifelse(is.na(i), trimws(months$header[use]), TAX_HEADS$description[i])
+  if (anyDuplicated(key)) {
+    stop_layout(title, "one column for each tax", unique(key[duplicated(key)]))
   }
 
-  if (length(results) == 0L) abort_schema(pub, "any tax head columns")
+  out <- do.call(rbind, lapply(seq_along(use), function(j) {
+    data.frame(date = months$dates, tax_head = key[j], description = text[j],
+               receipts_gbp_m = parse_number(raw[[use[j]]][months$rows], title),
+               stringsAsFactors = FALSE)
+  }))
+  out[order(out$tax_head, out$date, method = "radix"), ]
+}
 
-  out <- do.call(rbind, results)
-  out <- out[order(out$tax_head, out$date), ]
-  rownames(out) <- NULL
-  out
+# Compares labels without punctuation or plurals: "Wines Duties" is "Wine Duty"
+label_key <- function(x) {
+  x <- gsub("[^a-z0-9 ]", "", tolower(x))
+  gsub("(ies|y|s)\\b", "", x)
 }

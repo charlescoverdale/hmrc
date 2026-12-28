@@ -2,13 +2,14 @@
 % Please edit documentation in R/hmrc_property_transactions.R
 \name{hmrc_property_transactions}
 \alias{hmrc_property_transactions}
-\title{Download monthly UK property transaction counts}
+\title{Monthly property sales in the UK}
 \source{
-\url{https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above}
+HMRC, \href{https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above}{monthly property transactions completed in the UK with value of GBP 40,000 or above}.
+Open Government Licence v3.0.
 }
 \usage{
 hmrc_property_transactions(
-  type = c("all", "residential", "non_residential"),
+  type = "all",
   nation = NULL,
   start = NULL,
   end = NULL,
@@ -17,64 +18,58 @@ hmrc_property_transactions(
 )
 }
 \arguments{
-\item{type}{Character. One of \code{"all"} (default), \code{"residential"}, or
-\code{"non_residential"}.}
+\item{type}{\code{"all"} for both types, \code{"residential"} or \code{"non_residential"}.}
 
-\item{nation}{Character vector or \code{NULL} (default = all nations).
-Valid values: \code{"uk"}, \code{"england"}, \code{"scotland"}, \code{"wales"},
-\code{"northern_ireland"}.}
+\item{nation}{One or more of \code{"uk"}, \code{"england"}, \code{"scotland"}, \code{"wales"} and
+\code{"northern_ireland"}, or \code{NULL} for all of them.}
 
-\item{start}{Character \code{"YYYY-MM"} or a \code{Date} object.}
+\item{start, end}{First and last month: text like \code{"2024-04"}, or a \code{Date}.
+\code{NULL} means the start or end of the table.}
 
-\item{end}{Character \code{"YYYY-MM"} or a \code{Date} object.}
+\item{cache}{\code{TRUE} uses the saved file if HMRC has not published a newer one.
+\code{FALSE} downloads it again. See \code{\link[=hmrc_clear_cache]{hmrc_clear_cache()}}.}
 
-\item{cache}{Logical. Use cached file if available (default \code{TRUE}).}
-
-\item{adjusted}{Logical. If \code{TRUE}, return the seasonally adjusted figures,
-which are HMRC's headline ones. HMRC publishes them for the UK only.
-The default, \code{FALSE}, returns unadjusted figures for the UK and each
-nation: these rise and fall with the time of year, so compare a month
-with the same month a year earlier.}
+\item{adjusted}{\code{TRUE} for the seasonally adjusted figures for the UK.}
 }
 \value{
-An \code{hmrc_tbl} with columns \code{date}, \code{nation}, \code{type},
-\code{transactions}, and \code{provisional} (logical, \code{TRUE} for months HMRC
-flags as provisional).
+A data frame with one row for each month, nation and type:
+\describe{
+\item{date}{First day of the month (\code{Date})}
+\item{nation}{As in the \code{nation} argument}
+\item{type}{\code{"residential"} or \code{"non_residential"}}
+\item{transactions}{Number of transactions}
+\item{provisional}{\code{TRUE} if HMRC marks the month as provisional}
+}
+\code{attr(x, "source")} holds the address of the file and the date HMRC published
+it.
 }
 \description{
-Downloads and tidies the HMRC Monthly Property Transactions bulletin,
-which counts residential and non-residential property transactions
-(SDLT returns, LBTT in Scotland, LTT in Wales) for England, Scotland,
-Wales, Northern Ireland, and the UK total. Data runs from April 2005
-to the most recent completed month. Transactions of GBP 40,000 or more are
-counted, in the month they were completed.
+The number of property transactions completed each month, residential and
+non-residential, for the UK and each nation since April 2005. HMRC counts the
+tax returns that buyers send: Stamp Duty Land Tax in England and Northern
+Ireland, and its counterparts in Scotland and Wales.
+}
+\details{
+Sales of GBP 40,000 or more are counted, in the month they were completed.
+HMRC says that is on average two to four months after an offer is made. Numbers
+are rounded to the nearest 10.
+
+\strong{Provisional months.} The latest month is an estimate, made before all returns
+are in, and HMRC says figures settle after about three months. \code{provisional}
+marks the months that HMRC marks.
+
+\strong{Seasonal adjustment.} Sales rise in summer and fall in winter. By default
+the figures are not adjusted for this, so compare a month with the same month a
+year before. \code{adjusted = TRUE} gives HMRC's headline figures, which are adjusted.
+HMRC publishes those for the UK only.
 }
 \examples{
 \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  mpt <- hmrc_property_transactions(type = "residential", nation = "england",
-                                    start = "2025-01")
-  head(mpt)
+  x <- hmrc_property_transactions("residential", nation = "scotland", start = "2025-01")
+  head(x)
 })
 options(op)
 }
-
 }
-\seealso{
-Other data fetchers:
-\code{\link[=hmrc_capital_gains]{hmrc_capital_gains()}},
-\code{\link[=hmrc_corporation_tax]{hmrc_corporation_tax()}},
-\code{\link[=hmrc_creative_industries]{hmrc_creative_industries()}},
-\code{\link[=hmrc_fuel_duties]{hmrc_fuel_duties()}},
-\code{\link[=hmrc_income_tax_stats]{hmrc_income_tax_stats()}},
-\code{\link[=hmrc_inheritance_tax]{hmrc_inheritance_tax()}},
-\code{\link[=hmrc_patent_box]{hmrc_patent_box()}},
-\code{\link[=hmrc_rd_credits]{hmrc_rd_credits()}},
-\code{\link[=hmrc_stamp_duty]{hmrc_stamp_duty()}},
-\code{\link[=hmrc_tax_gap]{hmrc_tax_gap()}},
-\code{\link[=hmrc_tax_receipts]{hmrc_tax_receipts()}},
-\code{\link[=hmrc_tobacco_duties]{hmrc_tobacco_duties()}},
-\code{\link[=hmrc_vat]{hmrc_vat()}}
-}
-\concept{data fetchers}

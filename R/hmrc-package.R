@@ -1,54 +1,26 @@
-#' hmrc: Download and Tidy HMRC Statistical Data
+#' UK tax statistics from HMRC
 #'
-#' Provides functions to download, parse, and tidy statistical data published
-#' by HM Revenue and Customs (HMRC) on GOV.UK. Returns annotated `hmrc_tbl`
-#' data frames with provenance metadata (source URL, fetch time, vintage,
-#' cell methods) for reproducible fiscal research. File URLs are resolved at
-#' runtime via the GOV.UK Content API, so data is always current.
+#' Downloads four tables that HM Revenue and Customs (HMRC) publishes on GOV.UK, and
+#' returns each as a data frame:
 #'
-#' @section Data fetchers:
-#' - [hmrc_tax_receipts()]: monthly tax receipts and NICs (rolling window, currently April 2017 onwards)
-#' - [hmrc_property_transactions()]: monthly property transactions (April 2005 onwards)
-#' - [hmrc_income_tax_stats()]: Income Tax liabilities by income range, outturn and projections
-#' - [hmrc_tax_gap()]: tax gap estimates by tax and taxpayer group (2005-06 onwards)
-#' - [hmrc_stamp_duty()]: annual stamp duty receipts (SDLT, SDRT, 2003-04 onwards)
-#' - [hmrc_vat()]: monthly VAT receipts breakdown (April 1973 onwards)
-#' - [hmrc_rd_credits()]: annual R&D tax credit statistics (2016-17 onwards)
-#' - [hmrc_fuel_duties()]: monthly fuel duty receipts (January 1990 onwards)
-#' - [hmrc_tobacco_duties()]: monthly tobacco duty receipts (February 1991 onwards)
-#' - [hmrc_corporation_tax()]: annual Corporation Tax receipts by type
-#' - [hmrc_capital_gains()]: annual CGT taxpayers, gains, liabilities (1987-88 onwards)
-#' - [hmrc_inheritance_tax()]: IHT estates and liabilities by net-estate band
-#' - [hmrc_patent_box()]: annual Patent Box companies and relief
-#' - [hmrc_creative_industries()]: annual Film, High-end TV, Games, Theatre and other reliefs
+#' - [hmrc_tax_receipts()]: what each tax brings in, by month.
+#'   [hmrc_list_tax_heads()] lists the taxes
+#' - [hmrc_property_transactions()]: property sales in the UK, by month
+#' - [hmrc_income_tax_stats()]: who pays Income Tax, by range of income
+#' - [hmrc_tax_gap()]: how much tax goes unpaid, by year
 #'
-#' @section Discovery and infrastructure:
-#' - [hmrc_search()]: keyword search of the dataset catalogue
-#' - [hmrc_publications()]: index of implemented and planned publications
-#' - [hmrc_list_tax_heads()]: lookup table of tax-receipts identifiers
-#' - [hmrc_cache_info()]: inspect locally cached files
-#' - [hmrc_clear_cache()]: manage locally cached files
-#' - [hmrc_meta()]: extract provenance metadata from any `hmrc_tbl` result
+#' Every call asks GOV.UK for the current file, so a connection is needed. The file is
+#' saved and downloaded again only when HMRC publishes a new edition.
+#' [hmrc_clear_cache()] deletes the saved files. If GOV.UK cannot be reached, the last
+#' saved copy is used, with a warning that gives its date.
 #'
-#' @section Citation:
-#' Run `citation("hmrc")` for the structured citation, or see the
-#' `CITATION.cff` file at the package root for the GitHub citation widget.
-#'
-#' @section Data source:
-#' All data is published by HMRC on GOV.UK under the Open Government Licence.
-#' See <https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics>.
+#' The data are Crown copyright, published under the [Open Government Licence
+#' v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#' This package is not made or endorsed by HMRC.
 #'
 #' @keywords internal
-#' @concept HMRC
-#' @concept UK tax
-#' @concept tax revenue
-#' @concept VAT
-#' @concept income tax
-#' @concept corporation tax
-#' @concept stamp duty
-#' @concept fuel duty
-#' @concept tobacco duty
-#' @concept government revenue
 "_PACKAGE"
 
-utils::globalVariables(c("tax_heads", "catalogue"))
+# cli's cli_abort(), cli_warn() and cli_inform() call rlang, which cli only suggests
+#' @importFrom rlang abort
+NULL

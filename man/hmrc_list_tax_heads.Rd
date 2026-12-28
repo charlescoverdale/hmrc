@@ -2,37 +2,27 @@
 % Please edit documentation in R/hmrc_list_tax_heads.R
 \name{hmrc_list_tax_heads}
 \alias{hmrc_list_tax_heads}
-\title{List available tax heads in the HMRC Tax Receipts bulletin}
+\title{The taxes in \code{hmrc_tax_receipts()}}
 \usage{
 hmrc_list_tax_heads()
 }
 \value{
-A data frame with columns:
+A data frame with one row for each series:
 \describe{
-\item{tax_head}{Character. Identifier used in the \code{tax} argument of
-\code{\link[=hmrc_tax_receipts]{hmrc_tax_receipts()}}.}
-\item{description}{Character. Plain-English description.}
-\item{category}{Character. Broad grouping.}
-\item{available_from}{Character. First year with receipts in HMRC's
-monthly table at the package release (\code{NA} if none in the current
-window).}
+\item{tax_head}{The name to use}
+\item{description}{What it is}
+\item{category}{A broad group: \code{"income"} (which includes taxes on
+profits), \code{"nics"}, \code{"consumption"}, \code{"property"}, \code{"environment"},
+\code{"other"} or \code{"total"}. The groups are this package's, not HMRC's}
+\item{available_from}{The first year with a figure in HMRC's monthly table
+as of December 2026. The table started in 2017 then, so older taxes show
+2017. \code{NA} means the table has no figures for it}
 }
 }
 \description{
-Returns a data frame describing all tax and duty heads available in
-\code{\link[=hmrc_tax_receipts]{hmrc_tax_receipts()}}. No network connection is required: the data is
-bundled with the package.
+The names to use in the \code{tax} argument of \code{\link[=hmrc_tax_receipts]{hmrc_tax_receipts()}}. The list comes
+with the package, so this needs no connection.
 }
 \examples{
 hmrc_list_tax_heads()
-
 }
-\seealso{
-Other infrastructure:
-\code{\link[=hmrc_cache_info]{hmrc_cache_info()}},
-\code{\link[=hmrc_clear_cache]{hmrc_clear_cache()}},
-\code{\link[=hmrc_meta]{hmrc_meta()}},
-\code{\link[=hmrc_publications]{hmrc_publications()}},
-\code{\link[=hmrc_search]{hmrc_search()}}
-}
-\concept{infrastructure}

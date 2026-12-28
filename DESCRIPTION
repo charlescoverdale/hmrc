@@ -1,23 +1,17 @@
 Package: hmrc
-Title: Download and Tidy 'HMRC' Statistical Data
+Title: Download UK Tax Statistics from 'HM Revenue and Customs'
 Version: 0.4.1.9000
 Authors@R:
     person("Charles", "Coverdale", , "charlesfcoverdale@gmail.com",
            role = c("aut", "cre"),
            comment = c(ORCID = "0009-0005-0405-6153"))
-Description: Provides functions to download, parse, and tidy statistical
-    data published by 'HM Revenue and Customs' ('HMRC') on 'GOV.UK'.
-    Returns annotated 'hmrc_tbl' data frames with provenance metadata
-    (source URL, publication date, fetch time, cell methods) for
-    reproducible fiscal research. Covers monthly tax receipts (42 series),
-    'VAT' (from 1973), fuel duties (from 1990), tobacco duties (from 1991),
-    'Corporation Tax' receipts, stamp duty, research and development tax
-    credits (from 2016), tax gap estimates (from 2005), 'Income Tax'
-    liabilities by income range, Capital Gains Tax, Inheritance Tax, the
-    Patent Box, creative industries reliefs, and monthly property
-    transaction counts. File URLs are resolved at runtime via the 'GOV.UK'
-    Content API <https://www.gov.uk/api/content>, so data is always current
-    without hardcoded URLs. Files are cached locally between sessions.
+Description: Downloads tables that 'HM Revenue and Customs' ('HMRC') publishes
+    on 'GOV.UK' <https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics>
+    and returns them as data frames: monthly receipts from each tax and duty,
+    monthly property transactions in the UK, 'Income Tax' liabilities by range
+    of income, and estimates of the tax gap. The current file is looked up on
+    each call, because its address changes with every edition. Tables and
+    columns are found by their labels, never by their position.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-GB
@@ -25,23 +19,17 @@ Roxygen: list(markdown = TRUE)
 Imports:
     cli (>= 3.6.0),
     httr2 (>= 1.2.2),
-    lifecycle (>= 1.0.0),
     readODS (>= 2.3.0),
     readxl (>= 1.4.0),
+    rlang (>= 1.1.0),
     tools,
     utils
 Suggests:
-    knitr,
-    rmarkdown,
     testthat (>= 3.0.0),
-    ggplot2,
-    scales,
     withr (>= 2.3.0)
 Config/testthat/edition: 3
-VignetteBuilder: knitr
 URL: https://charlescoverdale.github.io/hmrc/, https://github.com/charlescoverdale/hmrc
 BugReports: https://github.com/charlescoverdale/hmrc/issues
 Depends:
     R (>= 4.1.0)
-LazyData: true
 Config/roxygen2/version: 8.1.0

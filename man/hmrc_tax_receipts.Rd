@@ -2,94 +2,80 @@
 % Please edit documentation in R/hmrc_tax_receipts.R
 \name{hmrc_tax_receipts}
 \alias{hmrc_tax_receipts}
-\title{Download HMRC tax receipts and National Insurance contributions}
+\title{Monthly tax receipts}
 \source{
-\url{https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk}
+HMRC, \href{https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk}{tax receipts and National Insurance contributions for the UK}.
+Open Government Licence v3.0.
 }
 \usage{
 hmrc_tax_receipts(tax = NULL, start = NULL, end = NULL, cache = TRUE)
 }
 \arguments{
-\item{tax}{Character vector of tax head identifiers, or \code{NULL} (default)
-to return all available series. Use \code{\link[=hmrc_list_tax_heads]{hmrc_list_tax_heads()}} to see valid
-values and descriptions.}
+\item{tax}{One or more names from \code{\link[=hmrc_list_tax_heads]{hmrc_list_tax_heads()}}, such as \code{"vat"}, or
+\code{NULL} for all of them.}
 
-\item{start}{Character \code{"YYYY-MM"} or a \code{Date} object. If provided, rows
-before this month are dropped.}
+\item{start, end}{First and last month: text like \code{"2024-04"}, or a \code{Date}.
+\code{NULL} means the start or end of the table.}
 
-\item{end}{Character \code{"YYYY-MM"} or a \code{Date} object. If provided, rows
-after this month are dropped.}
-
-\item{cache}{Logical. If \code{TRUE} (default), the downloaded file is cached
-locally and reused on subsequent calls. Use \code{\link[=hmrc_clear_cache]{hmrc_clear_cache()}} to
-reset.}
+\item{cache}{\code{TRUE} uses the saved file if HMRC has not published a newer one.
+\code{FALSE} downloads it again. See \code{\link[=hmrc_clear_cache]{hmrc_clear_cache()}}.}
 }
 \value{
-An \code{hmrc_tbl} (subclass of \code{data.frame}) with columns:
+A data frame with one row for each tax and month:
 \describe{
-\item{date}{\code{Date}. The first day of the reference month.}
-\item{tax_head}{Character. Tax or duty identifier (see
-\code{\link[=hmrc_list_tax_heads]{hmrc_list_tax_heads()}}).}
-\item{description}{Character. Plain-English series label.}
-\item{receipts_gbp_m}{Numeric. Cash receipts in millions of pounds (GBP).}
+\item{date}{First day of the month (\code{Date})}
+\item{tax_head}{Name of the tax, as in \code{\link[=hmrc_list_tax_heads]{hmrc_list_tax_heads()}}}
+\item{description}{Its name in words}
+\item{receipts_gbp_m}{Receipts in GBP million. Repayments larger than
+receipts give a negative number}
 }
-Provenance metadata (source URL, fetch time, vintage) is attached as
-the \code{"hmrc_meta"} attribute and can be inspected with \code{\link[=hmrc_meta]{hmrc_meta()}}.
+\code{attr(x, "source")} holds the address of the file and the date HMRC published
+it.
 }
 \description{
-Downloads and tidies the monthly HMRC Tax Receipts and National Insurance
-Contributions bulletin published on GOV.UK. The bulletin covers all major
-UK taxes and duties at monthly frequency and is updated on approximately
-the 15th working day of each month. HMRC's monthly table is a rolling
-window: it currently starts in April 2017.
+What HMRC collected each month from every tax and duty it runs, from the
+table behind its monthly bulletin.
 }
 \details{
-HMRC marks a month \verb{[X]}, returned as \code{NA}, when the tax did not exist or
-when a monthly figure could reveal what one taxpayer paid. Taxes such as
-Bank Levy are then reported in a few months of the year. The months of a
-complete tax year still add up to HMRC's annual figure.
+Figures are cash: money counted in the month HMRC received it, not the month
+the tax was due or the income was earned. They are not adjusted for inflation
+or for the time of year. HMRC publishes a new edition each month, about three
+weeks after the month ends, and earlier months can change. The latest
+tax year stays provisional until HMRC's annual accounts are out the summer
+after it ends.
 
-Do not add up the rows of a month. \code{total_receipts} and \code{total_paid_over}
-are totals, and \code{nics_employer}, \code{nics_employee} and \code{nics_self_employed}
-are parts of \code{nics_total}, which also includes some smaller classes. HMRC's
-split of Income Tax into PAYE and Self Assessment, and its figure for
-offshore Corporation Tax, are not returned.
+\strong{Period.} The table covers about ten years, and its start moves. It was April
+2016 in early 2026, and April 2017 by December 2026. Older editions are in the
+\href{https://webarchive.nationalarchives.gov.uk/}{National Archives}.
 
-HMRC advises caution in two places. Income Tax, National Insurance and VAT
-receipts from April 2026 are allocated to months in a new way, so
-comparisons with earlier years may mislead. The split between wine and
-cider duties from April 2023 is under review (as of December 2026).
+\strong{Do not add up the rows of a month.} \code{total_receipts} and \code{total_paid_over}
+are totals. \code{nics_employer}, \code{nics_employee} and \code{nics_self_employed} are parts
+of \code{nics_total}, which also has some smaller classes.
 
-If HMRC adds a new series to the bulletin, it is returned under a
-snake_case \code{tax_head} built from its column label, with a one-off message,
-until the package adds it to \code{\link[=hmrc_list_tax_heads]{hmrc_list_tax_heads()}}. That name works in
-\code{tax} too.
+\strong{Missing values.} HMRC marks a month \verb{[X]}, returned as \code{NA}, when the tax was
+not in force, or when the figure could show what one taxpayer paid. Some taxes,
+such as the Bank Levy, therefore have figures for a few months of the year only.
+
+\strong{Comparisons over time.} HMRC advises caution when comparing Income Tax,
+National Insurance and VAT from April 2026 with earlier years, because it now
+lines them up with its accounts each month. It also says that the split between
+wine and cider duties from April 2023 is under review (as of December 2026).
+
+\strong{Not returned.} HMRC's split of Income Tax into PAYE and Self Assessment,
+its figure for offshore Corporation Tax, and the Swiss Capital Tax, which has no
+receipts in the monthly table.
+
+If HMRC adds a tax to the table, it is returned with a message, under a name
+made from its label. If a tax has gone from the table, there is a warning, or an
+error if you asked for it by name.
 }
 \examples{
 \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  tr <- hmrc_tax_receipts(tax = c("income_tax", "vat"), start = "2025-04")
-  head(tr)
+  x <- hmrc_tax_receipts(c("income_tax", "vat"), start = "2025-04")
+  head(x)
 })
 options(op)
 }
-
 }
-\seealso{
-Other data fetchers:
-\code{\link[=hmrc_capital_gains]{hmrc_capital_gains()}},
-\code{\link[=hmrc_corporation_tax]{hmrc_corporation_tax()}},
-\code{\link[=hmrc_creative_industries]{hmrc_creative_industries()}},
-\code{\link[=hmrc_fuel_duties]{hmrc_fuel_duties()}},
-\code{\link[=hmrc_income_tax_stats]{hmrc_income_tax_stats()}},
-\code{\link[=hmrc_inheritance_tax]{hmrc_inheritance_tax()}},
-\code{\link[=hmrc_patent_box]{hmrc_patent_box()}},
-\code{\link[=hmrc_property_transactions]{hmrc_property_transactions()}},
-\code{\link[=hmrc_rd_credits]{hmrc_rd_credits()}},
-\code{\link[=hmrc_stamp_duty]{hmrc_stamp_duty()}},
-\code{\link[=hmrc_tax_gap]{hmrc_tax_gap()}},
-\code{\link[=hmrc_tobacco_duties]{hmrc_tobacco_duties()}},
-\code{\link[=hmrc_vat]{hmrc_vat()}}
-}
-\concept{data fetchers}

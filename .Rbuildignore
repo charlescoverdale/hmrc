@@ -1,5 +1,4 @@
 ^LICENSE\.md$
-^data-raw$
 ^\.github$
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
@@ -8,8 +7,6 @@
 ^pkgdown$
 ^CITATION\.cff$
 ^README\.Rmd$
-^vignettes/.*\.orig$
-^vignettes/(precompute|setup)\.R$
 ^llms-full\.txt$
 ^llms\.txt$
 ^doc$

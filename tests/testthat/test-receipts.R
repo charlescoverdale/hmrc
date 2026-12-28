@@ -38,6 +38,9 @@ test_that("the list of taxes has every series in the table", {
   heads <- hmrc_list_tax_heads()
   expect_setequal(heads$tax_head, receipts$tax_head)
   expect_equal(anyDuplicated(label_key(TAX_HEADS$label)), 0)
+  # The four taxes that HMRC's bulletin lists as environmental
+  expect_setequal(heads$tax_head[heads$category == "environment"],
+                  c("landfill_tax", "climate_change_levy", "aggregates_levy", "plastic_packaging_tax"))
   none <- tapply(is.na(receipts$receipts_gbp_m), receipts$tax_head, all)
   expect_true(all(none[heads$tax_head[is.na(heads$available_from)]]))
 })
@@ -64,7 +67,9 @@ test_that("a renamed, new or missing column is never a silent gap", {
   expect_error(quiet(hmrc_tax_receipts("vat")), "cider_duty", class = "hmrc_error_schema")
 
   serve("receipts", edited("receipts.ods", "Receipts_Monthly", identity, rename = "Monthly"))
-  expect_error(quiet(hmrc_tax_receipts("vat")), "sheet \"receipts monthly\".*Receipts_Annually", class = "hmrc_error_schema")
+  e <- expect_error(quiet(hmrc_tax_receipts("vat")), "sheet \"receipts monthly\".*Receipts_Annually", class = "hmrc_error_schema")
+  # One message, and not that the file cannot be read
+  expect_no_match(conditionMessage(e), "could not be read")
 })
 
 test_that("odd rows and cells are reported", {
@@ -92,6 +97,7 @@ test_that("arguments that make no sense stop at once", {
   for (bad in list("2025-13", "2025", 2025, NA, as.Date(NA), c("2025-01", "2025-02"), mean)) {
     expect_error(hmrc_tax_receipts(start = bad), "`start` must be one month")
   }
+  expect_error(hmrc_tax_receipts(start = c("2025-04", "x")), 'Got "2025-04", "x"', fixed = TRUE)
   expect_error(hmrc_tax_receipts(start = "2025-04", end = "2025-01"), "later than `end`")
   expect_error(hmrc_tax_receipts(cache = "yes"), "`cache` must be")
   expect_length(asked(), 0)

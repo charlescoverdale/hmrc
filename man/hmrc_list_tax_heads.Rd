@@ -2,7 +2,7 @@
 % Please edit documentation in R/hmrc_list_tax_heads.R
 \name{hmrc_list_tax_heads}
 \alias{hmrc_list_tax_heads}
-\title{The taxes in \code{hmrc_tax_receipts()}}
+\title{The taxes you can ask for}
 \usage{
 hmrc_list_tax_heads()
 }
@@ -12,8 +12,9 @@ A data frame with one row for each series:
 \item{tax_head}{The name to use}
 \item{description}{What it is}
 \item{category}{A broad group: \code{"income"} (which includes taxes on
-profits), \code{"nics"}, \code{"consumption"}, \code{"property"}, \code{"environment"},
-\code{"other"} or \code{"total"}. The groups are this package's, not HMRC's}
+profits, gains and inheritance, and levies on businesses),
+\code{"nics"}, \code{"consumption"}, \code{"property"}, \code{"environment"}, \code{"other"} or
+\code{"total"}. The groups are this package's, not HMRC's}
 \item{available_from}{The first year with a figure in HMRC's monthly table
 as of December 2026. The table started in 2017 then, so older taxes show
 2017. \code{NA} means the table has no figures for it}

@@ -92,7 +92,7 @@ options(op)
 
 ## `hmrc_list_tax_heads()`
 
-**The taxes in `hmrc_tax_receipts()`**
+**The taxes you can ask for**
 
 The names to use in the `tax` argument of `hmrc_tax_receipts()`. The list comes with the package, so this needs no connection.
 
@@ -108,7 +108,7 @@ A data frame with one row for each series:
 
 - `tax_head`: The name to use
 - `description`: What it is
-- `category`: A broad group: `"income"` (which includes taxes on profits), `"nics"`, `"consumption"`, `"property"`, `"environment"`, `"other"` or `"total"`. The groups are this package's, not HMRC's
+- `category`: A broad group: `"income"` (which includes taxes on profits, gains and inheritance, and levies on businesses), `"nics"`, `"consumption"`, `"property"`, `"environment"`, `"other"` or `"total"`. The groups are this package's, not HMRC's
 - `available_from`: The first year with a figure in HMRC's monthly table as of December 2026. The table started in 2017 then, so older taxes show 2017. `NA` means the table has no figures for it
 
 **Example**

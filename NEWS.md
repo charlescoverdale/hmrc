@@ -3,9 +3,9 @@
 ## Cut to six functions
 
 The package had 32 functions. It now reads four tables: monthly tax receipts,
-property sales, Income Tax by income, and the tax gap. Each function that has gone
-read a different GOV.UK spreadsheet with a layout of its own, and HMRC changes those
-layouts most years. A wrong column gives a wrong number with no warning, so it is
+property sales, Income Tax by income, and the tax gap. Ten functions that have gone
+each read a different GOV.UK spreadsheet with a layout of its own, and HMRC often
+changes those layouts. A wrong column gives a wrong number with no warning, so it is
 better to read a few tables carefully.
 
 | Removed | Use instead |
@@ -42,14 +42,18 @@ No figure changes in the four tables that stay. These things do:
 * Results carry less with them: `attr(x, "source")` has the title, the page, the file,
   the date HMRC published it and the date it was saved. The old `hmrc_meta`
   attribute has gone.
+* `hmrc_list_tax_heads()` puts Plastic Packaging Tax in the group `"environment"`, as
+  HMRC does, and not in `"consumption"`. The description of `penalties` is "Fines and
+  penalties", in HMRC's words. It said "Penalties and interest". `nics_employer`
+  covers Class 1A as well as Class 1, and its description now says so.
 
 ## New features
 
 * `hmrc_property_transactions(adjusted = TRUE)` returns HMRC's headline,
   seasonally adjusted figures for the UK. The help did not say that the other
   figures are not adjusted. They are not.
-* `hmrc_tax_receipts()` returns a tax that HMRC adds to its table, with a
-  message, under a name made from HMRC's label.
+* `hmrc_tax_receipts()` accepts the name of a tax that HMRC has just added to its
+  table. Before, you got it only by asking for every tax.
 
 ## Fixes
 
@@ -65,8 +69,8 @@ No figure changes in the four tables that stay. These things do:
 * `hmrc_clear_cache()` deletes only files that this package saved. If you had
   pointed `options(hmrc.cache_dir = )` at a folder with your own work in it, it
   deleted every file there. The default folder was never affected.
-* A download that fails, stops halfway or is not a spreadsheet no longer replaces a
-  good copy.
+* A file that was cut short no longer replaces a good copy. Only its first two bytes
+  were checked.
 * Requests are limited to five in ten seconds, as intended. The first 30 used to go
   at once. If GOV.UK asks for a wait of over 20 seconds, that is an error and not a
   pause that could last an hour.
@@ -76,9 +80,8 @@ No figure changes in the four tables that stay. These things do:
 * `hmrc_tax_receipts()`: the help says that `nics_employer`, `nics_employee` and
   `nics_self_employed` do not add up to `nics_total`, which includes smaller classes.
   It also explains HMRC's `[X]` mark, and the two places where HMRC advises caution.
-* `rlang` is now installed with the package. On a computer without it, every error
-  message was replaced by "there is no package called 'rlang'". `lifecycle` is no
-  longer needed.
+* `rlang` is now listed as a package that this one needs, because its error messages
+  use it. `lifecycle` is no longer listed.
 
 ## If you used a removed function
 
@@ -89,14 +92,12 @@ These faults are in version 0.4.1:
 * `hmrc_rd_credits()` and `hmrc_patent_box()` were labelled as cash. HMRC counts each
   claim in the year the company's accounting period ended.
 * `hmrc_rd_credits()`: the help said that `sme` and `rdec` stay comparable over time.
-  They do not. Most small companies moved to the merged scheme in 2024-25, so their
-  claims moved from `sme` to `rdec`.
+  They do not. In 2024-25 many small companies began to claim under the new merged
+  scheme, and those claims are in `rdec`.
 * `hmrc_vat()`: import and home VAT start in April 1989, and payments and repayments in
-  August 1992. The help said 1985. The guide took repayments off a total that was
-  already net of them.
+  August 1992. The help said 1985. The guide said that net VAT is the total minus
+  repayments, but the total is already net of them.
 * `hmrc_tobacco_duties()` starts in February 1991, not January.
-* `hmrc_patent_box()` counts companies that claim the relief, not companies that elect
-  into the regime.
 * `hmrc_capital_gains()` gives liabilities. The guide called them receipts.
 * `hmrc_creative_industries()` returned no rows, without saying why, for a year that is
   not in the table.

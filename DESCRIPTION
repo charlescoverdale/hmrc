@@ -11,7 +11,7 @@ Description: Downloads tables that 'HM Revenue and Customs' ('HMRC') publishes
     monthly property transactions in the UK, 'Income Tax' liabilities by range
     of income, and estimates of the tax gap. The current file is looked up on
     each call, because its address changes with every edition. Tables and
-    columns are found by their labels, never by their position.
+    columns are found by their labels, not by their position.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-GB

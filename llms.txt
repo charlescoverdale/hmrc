@@ -1,6 +1,6 @@
 # hmrc
 
-> Downloads tables that 'HM Revenue and Customs' ('HMRC') publishes on 'GOV.UK' (https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics) and returns them as data frames: monthly receipts from each tax and duty, monthly property transactions in the UK, 'Income Tax' liabilities by range of income, and estimates of the tax gap. The current file is looked up on each call, because its address changes with every edition. Tables and columns are found by their labels, never by their position. Install with `install.packages("hmrc")`.
+> Downloads tables that 'HM Revenue and Customs' ('HMRC') publishes on 'GOV.UK' (https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics) and returns them as data frames: monthly receipts from each tax and duty, monthly property transactions in the UK, 'Income Tax' liabilities by range of income, and estimates of the tax gap. The current file is looked up on each call, because its address changes with every edition. Tables and columns are found by their labels, not by their position. Install with `install.packages("hmrc")`.
 
 Full API reference (for agents): https://raw.githubusercontent.com/charlescoverdale/hmrc/main/llms-full.txt
 
@@ -10,13 +10,10 @@ Version: 0.4.1.9000. License: MIT.
 
 - [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.html): Delete saved files
 - [`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.html): Income Tax by income range
-- [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.html): The taxes in list("hmrc_tax_receipts()")
+- [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.html): The taxes you can ask for
 - [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.html): Monthly property sales in the UK
 - [`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.html): The tax gap
 - [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.html): Monthly tax receipts
-
-## Guides
-
 
 ## Documentation
 

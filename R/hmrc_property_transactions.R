@@ -18,6 +18,10 @@
 #' year before. `adjusted = TRUE` gives HMRC's headline figures, which are adjusted.
 #' HMRC publishes those for the UK only.
 #'
+#' **Comparisons over time.** Since 1 March 2019 buyers in England and Northern
+#' Ireland have had 14 days to send the return, not 30. HMRC says that their figures
+#' from before and after that date are not directly comparable.
+#'
 #' @param type `"all"` for both types, `"residential"` or `"non_residential"`.
 #' @param nation One or more of `"uk"`, `"england"`, `"scotland"`, `"wales"` and
 #'   `"northern_ireland"`, or `NULL` for all of them.

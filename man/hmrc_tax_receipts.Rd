@@ -60,10 +60,12 @@ such as the Bank Levy, therefore have figures for a few months of the year only.
 National Insurance and VAT from April 2026 with earlier years, because it now
 lines them up with its accounts each month. It also says that the split between
 wine and cider duties from April 2023 is under review (as of December 2026).
+Stamp Duty Land Tax and Landfill Tax leave out Scotland, and Wales from April
+2018, because those countries now have their own taxes.
 
 \strong{Not returned.} HMRC's split of Income Tax into PAYE and Self Assessment,
-its figure for offshore Corporation Tax, and the Swiss Capital Tax, which has no
-receipts in the monthly table.
+its figure for offshore Corporation Tax, and the Swiss Capital Tax, which brought
+in GBP 51m in March 2018 and next to nothing since.
 
 If HMRC adds a tax to the table, it is returned with a message, under a name
 made from its label. If a tax has gone from the table, there is a warning, or an

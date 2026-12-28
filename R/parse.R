@@ -34,6 +34,7 @@ sheet_names <- function(path) {
 #' Read a sheet, or part of it, as text with no header
 #' @noRd
 read_sheet <- function(path, sheet, range = NULL) {
+  force(sheet)  # so that a sheet that is missing is not reported as a file that cannot be read
   x <- readable(if (is_xlsx(path)) {
     readxl::read_excel(path, sheet, range = range, col_names = FALSE,
                        col_types = "text", .name_repair = "minimal")

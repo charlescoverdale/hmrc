@@ -31,8 +31,10 @@ it thinks goes unpaid.
 All of this is free, but it was made to be read, not to be used in code:
 
 - **The file moves.** Each edition has a new address, and sometimes a
-  new name. The table of receipts was `NS_table.xlsx` in March 2024,
-  `NS_Table_final.ods` in May 2025 and `NS_Table.ods` in December 2026
+  new name. An old address may lead to the new file or, like last year’s
+  tax gap file, to an error. The table of receipts was `NS_table.xlsx`
+  in March 2024, `NS_Table_final.ods` in May 2025 and `NS_Table.ods` in
+  December 2026
 - **The tables change places.** In the 2025 tax gap workbook, Table 1.2
   held percentages. In the 2026 one it holds billions of pounds
 - **Marks sit among the numbers.** `[X]` means that a tax was not in
@@ -52,7 +54,7 @@ again next month, this is the difference:
 
 ``` r
 # Without hmrc
-# Find this month's address on the page. Next month it will be a different one.
+# Find this month's address on the page. An old one may stop working.
 url <- "https://assets.publishing.service.gov.uk/media/6b28f573963d6bb841d0cb3c/NS_Table.ods"
 download.file(url, "receipts.ods", mode = "wb")
 raw <- readODS::read_ods("receipts.ods", sheet = "Receipts_Monthly", skip = 5)  # 47 columns
@@ -66,7 +68,8 @@ vat <- hmrc_tax_receipts("vat")
 A search of CRAN on 28 December 2026 found no other package that
 downloads these statistics.
 [Fiscal](https://CRAN.R-project.org/package=Fiscal) works out the Income
-Tax on a given income. For HMRC’s trade statistics there is
+Tax on a given income in England, Wales and Northern Ireland. For HMRC’s
+trade statistics there is
 [uktrade](https://github.com/pvdmeulen/uktrade), on GitHub.
 
 ## Installation
@@ -191,12 +194,12 @@ projected.
 
 ### 5. Did buyers rush to beat a tax deadline?
 
-Until 30 June 2021, homes in England and Northern Ireland that cost up
-to GBP 500,000 were [free of Stamp Duty Land
-Tax](https://www.gov.uk/guidance/stamp-duty-land-tax-temporary-reduced-rates).
-The limit then fell to GBP 250,000, and on 1 October 2021 to the usual
-GBP 125,000. The tax break was first due to end on 31 March 2021, before
-it was extended.
+From 8 July 2020 to 30 June 2021, homes in England and Northern Ireland
+that cost up to GBP 500,000 were [free of Stamp Duty Land
+Tax](https://www.gov.uk/guidance/stamp-duty-land-tax-temporary-reduced-rates),
+apart from surcharges such as the one on second homes. The limit then
+fell to GBP 250,000, and on 1 October 2021 to the usual GBP 125,000. The
+tax break was first due to end on 31 March 2021, before it was extended.
 
 ``` r
 sales <- hmrc_property_transactions("residential", start = "2019-01", end = "2023-12", adjusted = TRUE)
@@ -214,10 +217,10 @@ title("Homes sold in the UK, seasonally adjusted", adj = 0, font.main = 1)
 
 <img src="man/figures/README-deadline-1.png" alt="Line chart of monthly home sales in the UK from 2019 to 2023, with peaks in March, June and September 2021, the last months before each Stamp Duty deadline"  />
 
-Yes. In June 2021, 204,520 homes were sold, the most in these five
-years. In July it was 76,170. March and September show smaller rushes.
-Best and Kleven (2018) found the same kind of response to an earlier tax
-holiday.
+Yes. After seasonal adjustment, 204,520 homes were sold in June 2021,
+the most in these five years, and 76,170 in July. March and September
+show smaller rushes. Best and Kleven (2018) found the same kind of
+response to an earlier tax holiday.
 
 ## Functions
 
@@ -270,9 +273,10 @@ holiday.
   transaction taxes: evidence from notches and stimulus in the U.K. *The
   Review of Economic Studies*, 85(1), 157-193.
   [doi:10.1093/restud/rdx032](https://doi.org/10.1093/restud/rdx032).
-  Uses records of all UK property transactions from 2004 to 2012. A
-  temporary cut in the tax raised sales by 20 per cent in the short run,
-  and less than half of that was reversed afterwards.
+  Uses records of all UK property transactions from 2004 to 2012. The
+  tax holiday of 2008 and 2009 raised sales of the homes it covered by
+  up to 20 per cent in the short run, and less than half of that was
+  reversed afterwards.
 - Burkhauser, R. V., Hérault, N., Jenkins, S. P. and Wilkins, R. (2018).
   Survey under-coverage of top incomes and estimation of inequality:
   what is the role of the UK’s SPI adjustment? *Fiscal Studies*, 39(2),
@@ -299,7 +303,7 @@ holiday.
 | [boe](https://github.com/charlescoverdale/boe) | Interest rates, mortgages and exchange rates from the Bank of England |
 | [inflateR](https://github.com/charlescoverdale/inflateR) | Receipts in real terms |
 | [ato](https://github.com/charlescoverdale/ato) | Tax statistics for Australia |
-| [Fiscal](https://CRAN.R-project.org/package=Fiscal) | The Income Tax due on a given income |
+| [Fiscal](https://CRAN.R-project.org/package=Fiscal) | The Income Tax due on a given income, except in Scotland |
 
 ## Licence
 

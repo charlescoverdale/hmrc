@@ -5,8 +5,8 @@ shown <- function(x) {
   if (is.null(x)) return("NULL")
   if (!is.atomic(x)) return(paste0("an object of class ", class(x)[1L]))
   if (!length(x)) return("nothing")
-  if (is.character(x)) x <- ifelse(is.na(x), "NA", paste0("\"", x, "\""))
-  toString(utils::head(format(x, trim = TRUE), 5L))
+  x <- if (is.character(x)) ifelse(is.na(x), "NA", paste0("\"", x, "\"")) else format(x, trim = TRUE)
+  toString(utils::head(x, 5L))
 }
 
 check_flag <- function(x, arg) {

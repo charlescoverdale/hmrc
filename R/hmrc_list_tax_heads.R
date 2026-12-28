@@ -1,4 +1,4 @@
-#' The taxes in `hmrc_tax_receipts()`
+#' The taxes you can ask for
 #'
 #' The names to use in the `tax` argument of [hmrc_tax_receipts()]. The list comes
 #' with the package, so this needs no connection.
@@ -8,8 +8,9 @@
 #'     \item{tax_head}{The name to use}
 #'     \item{description}{What it is}
 #'     \item{category}{A broad group: `"income"` (which includes taxes on
-#'       profits), `"nics"`, `"consumption"`, `"property"`, `"environment"`,
-#'       `"other"` or `"total"`. The groups are this package's, not HMRC's}
+#'       profits, gains and inheritance, and levies on businesses),
+#'       `"nics"`, `"consumption"`, `"property"`, `"environment"`, `"other"` or
+#'       `"total"`. The groups are this package's, not HMRC's}
 #'     \item{available_from}{The first year with a figure in HMRC's monthly table
 #'       as of December 2026. The table started in 2017 then, so older taxes show
 #'       2017. `NA` means the table has no figures for it}
@@ -30,7 +31,7 @@ TAX_HEADS <- strsplit(c(
   "Inheritance Tax|inheritance_tax|Inheritance Tax|income|2017",
   "Apprenticeship Levy|apprenticeship_levy|Apprenticeship Levy|income|2017",
   "National Insurance Contributions|nics_total|National Insurance Contributions (all classes)|nics|2017",
-  "PAYE NIC1 (EMP'er)|nics_employer|National Insurance Contributions - employer (Class 1 PAYE)|nics|2017",
+  "PAYE NIC1 (EMP'er)|nics_employer|National Insurance Contributions - employer (Class 1 and 1A, PAYE)|nics|2017",
   "PAYE NIC1 (EMP'ee)|nics_employee|National Insurance Contributions - employee (Class 1 PAYE)|nics|2017",
   "SA NIC2&4|nics_self_employed|National Insurance Contributions - self-employed (Class 2 & 4)|nics|2017",
   "Value Added Tax|vat|Value Added Tax|consumption|2017",
@@ -61,10 +62,10 @@ TAX_HEADS <- strsplit(c(
   "Climate Change Levy|climate_change_levy|Climate Change Levy|environment|2017",
   "Aggregates Levy|aggregates_levy|Aggregates Levy|environment|2017",
   "Soft Drinks Industry Levy|soft_drinks_levy|Soft Drinks Industry Levy|consumption|2018",
-  "Plastic Packaging Tax|plastic_packaging_tax|Plastic Packaging Tax|consumption|2022",
+  "Plastic Packaging Tax|plastic_packaging_tax|Plastic Packaging Tax|environment|2022",
   "Customs Duties|customs_duties|Customs Duties|other|2017",
   "Misc|miscellaneous|Miscellaneous receipts|other|NA",
-  "Penalties|penalties|Penalties and interest|other|2017"
+  "Penalties|penalties|Fines and penalties|other|2017"
 ), "|", fixed = TRUE)
 TAX_HEADS <- as.data.frame(do.call(rbind, TAX_HEADS), stringsAsFactors = FALSE)
 names(TAX_HEADS) <- c("label", "tax_head", "description", "category", "available_from")

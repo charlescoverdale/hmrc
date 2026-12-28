@@ -1,6 +1,6 @@
 # hmrc: full API reference
 
-> Provides functions to download, parse, and tidy statistical data published by 'HM Revenue and Customs' ('HMRC') on 'GOV.UK'.
+> Downloads tables that 'HM Revenue and Customs' ('HMRC') publishes on 'GOV.UK' and returns them as data frames: monthly receipts from each tax and duty, monthly property transactions in the UK, 'Income Tax' liabilities by range of income, and estimates of the tax gap.
 
 - Version: 0.4.1.9000
 - Install: `install.packages("hmrc")`
@@ -13,73 +13,11 @@ function with its signature, arguments, return value, and example.
 
 ---
 
-## `hmrc_cache_info()`
-
-**Inspect the local HMRC cache**
-
-Returns a tidy table of files currently held in the package cache, with size and age. Useful for understanding what is stored locally and deciding when to clear stale files via `hmrc_clear_cache()`.
-
-**Usage**
-
-```r
-hmrc_cache_info()
-```
-
-**Returns**
-
-A data frame with columns `file`, `extension`, `size_bytes`, `size_mb`, `modified` (POSIXct), `age_days`, `path`. The data frame is empty (zero rows) if the cache directory does not exist or is empty. The cache directory itself is attached as the attribute `"cache_dir"`.
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-info <- hmrc_cache_info()
-attr(info, "cache_dir")
-options(op)
-```
-
----
-
-## `hmrc_capital_gains()`
-
-**Download HMRC Capital Gains Tax statistics**
-
-Downloads and tidies HMRC Table 1 of the Capital Gains Tax statistics bulletin: estimated number of CGT taxpayers, amounts of gains, and tax liabilities by year of disposal. Data runs from 1987-88 onwards and is published annually each summer.
-
-**Usage**
-
-```r
-hmrc_capital_gains(tax_year = NULL, measure = NULL, cache = TRUE)
-```
-
-**Arguments**
-
-- `tax_year`: Character vector or `NULL` (default = all years). Filter to specific tax years, e.g. `"2022-23"`.
-- `measure`: Character vector or `NULL` (default = all measures). Valid values: `"taxpayers_total_thousands"`, `"taxpayers_individuals_thousands"`, `"taxpayers_trusts_thousands"`, `"males_pct"`, `"females_pct"`, `"gains_individuals_gbp_m"`, `"gains_trusts_gbp_m"`, `"gains_total_gbp_m"`, `"tax_individuals_gbp_m"`, `"tax_trusts_gbp_m"`, `"tax_total_gbp_m"`.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` (long format) with columns `tax_year`, `measure`, `value`, and `status` (`"provisional"` for the years HMRC marks as provisional, otherwise `NA`). Numbers of taxpayers are in thousands; amounts in millions of pounds; percentages in per cent. Suppressed cells return `NA`. The male and female percentages start in 2004-05.
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  cgt <- hmrc_capital_gains(measure = "tax_total_gbp_m")
-  tail(cgt)
-})
-options(op)
-```
-
----
-
 ## `hmrc_clear_cache()`
 
-**Clear the local HMRC data cache**
+**Delete saved files**
 
-Deletes locally cached data files downloaded by the package. By default all cached files are removed; pass `max_age_days` to remove only files older than that.
+The files that this package downloads are saved in `tools::R_user_dir("hmrc", "cache")`, so that each edition is downloaded only once. This deletes them.
 
 **Usage**
 
@@ -89,11 +27,11 @@ hmrc_clear_cache(max_age_days = NULL)
 
 **Arguments**
 
-- `max_age_days`: Numeric or `NULL`. If `NULL` (default), every cached file is removed. If a number, only files modified more than that many days ago are removed.
+- `max_age_days`: Delete only files saved more than this many days ago. `NULL` deletes them all.
 
 **Returns**
 
-Invisibly returns the number of files deleted.
+The number of files deleted, invisibly.
 
 **Example**
 
@@ -106,123 +44,11 @@ options(op)
 
 ---
 
-## `hmrc_corporation_tax()`
-
-**Download HMRC Corporation Tax receipts by type**
-
-Downloads and tidies the HMRC Corporation Tax Statistics annual publication, reporting receipts broken down by tax type for the most recent six financial years. Published annually in September.
-
-**Usage**
-
-```r
-hmrc_corporation_tax(cache = TRUE)
-```
-
-**Arguments**
-
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` with columns `tax_year`, `type`, `description`, `receipts_gbp_m`.
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  ct <- hmrc_corporation_tax()
-  ct[ct$type == "all_corporate_taxes", ]
-})
-options(op)
-```
-
----
-
-## `hmrc_creative_industries()`
-
-**Download HMRC Creative Industries tax relief statistics**
-
-Downloads and tidies Table 1 (annual time series) of the HMRC Creative Industries Statistics for each of the eight creative-industries reliefs: Film, High-end TV, Animation, Children's TV, Video Games, Theatre, Orchestra, and Museums and Galleries Exhibition. Published annually in August or September.
-
-**Usage**
-
-```r
-hmrc_creative_industries(sector = NULL, tax_year = NULL, cache = TRUE)
-```
-
-**Arguments**
-
-- `sector`: Character vector or `NULL` (default = all sectors). Valid values: `"film"`, `"high_end_tv"`, `"animation"`, `"childrens_tv"`, `"video_games"`, `"theatre"`, `"orchestra"`, `"museum"`. Any relief HMRC adds to the release later as its own Table_1_* sheet is included when `sector = NULL`, keyed by a snake_case version of its sheet name.
-- `tax_year`: Character vector or `NULL` (default = all years).
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` with columns:
-
-- `sector`: Character. Creative-industries sector identifier.
-- `tax_year`: Character. Tax year, e.g. `"2023-24"`.
-- `companies`: Numeric. Number of companies (where reported).
-- `claims`: Numeric. Number of claims (where reported).
-- `productions`: Numeric. Number of productions (films, programmes, games, exhibitions, etc., where reported).
-- `relief_gbp_m`: Numeric. Amount of relief paid, GBP million.
-- `status`: Character. HMRC revision status (e.g. `"Unchanged"`, `"Provisional"`).
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  film <- hmrc_creative_industries(sector = "film")
-  tail(film)
-})
-options(op)
-```
-
----
-
-## `hmrc_fuel_duties()`
-
-**Download HMRC hydrocarbon oil (fuel duty) receipts**
-
-Downloads and tidies the HMRC Hydrocarbon Oils Bulletin, which reports monthly fuel duty receipts. Data runs from January 1990 to the most recent published month, updated twice per year (January and July).
-
-**Usage**
-
-```r
-hmrc_fuel_duties(fuel = NULL, start = NULL, end = NULL, cache = TRUE)
-```
-
-**Arguments**
-
-- `fuel`: Character vector or `NULL` (default = all). Valid values: `"total"`, `"petrol"`, `"diesel"`, `"other"`.
-- `start`: Character `"YYYY-MM"` or a `Date` object.
-- `end`: Character `"YYYY-MM"` or a `Date` object.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` with columns `date`, `fuel`, `description`, `receipts_gbp_m`, and `provisional` (logical, `TRUE` for months HMRC flags as provisional).
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  fuel <- hmrc_fuel_duties(fuel = "total", start = "2024-01")
-  head(fuel)
-})
-options(op)
-```
-
----
-
 ## `hmrc_income_tax_stats()`
 
-**Download HMRC Income Tax liabilities by income range**
+**Income Tax by income range**
 
-Downloads and tidies HMRC Table 2.5, which reports the number of Income Tax payers and their liabilities grouped by total income range, for each available tax year. Numbers of taxpayers are in thousands; amounts are in millions of pounds unless otherwise noted. Published each summer.
+How many people pay Income Tax, what their income is and how much tax they owe, by range of income, from HMRC's Table 2.5. A new edition comes out each summer.
 
 **Usage**
 
@@ -232,59 +58,32 @@ hmrc_income_tax_stats(tax_year = NULL, cache = TRUE)
 
 **Arguments**
 
-- `tax_year`: Character vector or `NULL` (default = all years). Filter to specific tax years, e.g. `"2023-24"`.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
+- `tax_year`: One or more tax years, such as `"2023-24"`, or `NULL` for all in the table.
+- `cache`: `TRUE` uses the saved file if HMRC has not published a newer one. `FALSE` downloads it again. See `hmrc_clear_cache()`.
 
 **Returns**
 
-An `hmrc_tbl` with columns `tax_year`, `income_range`, `income_lower_gbp`, `taxpayers_thousands`, `total_income_gbp_m`, `tax_liability_gbp_m`, `average_rate_pct` (in per cent), `average_tax_gbp`, and `estimate` (`"outturn"` or `"projection"`).
+A data frame with one row for each tax year and income range:
+
+- `tax_year`: Such as `"2023-24"`, April to April
+- `income_range`: Lower limit of the range in pounds, as text. `"2000000+"` is the top range and `"All Ranges"` the total
+- `income_lower_gbp`: The lower limit as a number, `NA` for the total
+- `taxpayers_thousands`: People who pay Income Tax, in thousands
+- `total_income_gbp_m`: Their total income, GBP million
+- `tax_liability_gbp_m`: Income Tax due, GBP million
+- `average_rate_pct`: Income Tax as a per cent of total income
+- `average_tax_gbp`: Average Income Tax for each taxpayer, in pounds
+- `estimate`: `"outturn"` if measured, `"projection"` if projected
+
+`attr(x, "source")` holds the address of the file and the date HMRC published it.
 
 **Example**
 
 ```r
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  it <- hmrc_income_tax_stats()
-  it[it$income_range == "All Ranges", ]
-})
-options(op)
-```
-
----
-
-## `hmrc_inheritance_tax()`
-
-**Download HMRC Inheritance Tax liabilities by estate band**
-
-Downloads and tidies HMRC Table 12.1a of the Inheritance Tax Liabilities Statistics: numbers of estates, tax due, average tax, and average effective tax rate, broken down by net-estate band, for the latest published year of death. Published annually in July, about two years after the end of the year of death because estates take time to settle.
-
-**Usage**
-
-```r
-hmrc_inheritance_tax(cache = TRUE)
-```
-
-**Arguments**
-
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` (long format) with columns:
-
-- `tax_year`: Character. Year of death, e.g. `"2022-23"`.
-- `estate_band_lower_gbp`: Numeric. Lower limit of the net-estate band in pounds.
-- `estate_band`: Character. Plain-English label, e.g. `"GBP 0-100k"`, `"Total"`.
-- `measure`: Character. One of `"number_not_taxed"`, `"number_taxed"`, `"tax_due_gbp_m"`, `"avg_tax_gbp"`, `"effective_rate_pct"` (in per cent).
-- `value`: Numeric. Value, with [z] (no tax due to NRB) and [c] (disclosure suppression) returned as `NA`.
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  iht <- hmrc_inheritance_tax()
-  iht[iht$estate_band == "Total", ]
+  x <- hmrc_income_tax_stats()
+  x[x$income_range == "All Ranges", ]
 })
 options(op)
 ```
@@ -293,9 +92,9 @@ options(op)
 
 ## `hmrc_list_tax_heads()`
 
-**List available tax heads in the HMRC Tax Receipts bulletin**
+**The taxes in `hmrc_tax_receipts()`**
 
-Returns a data frame describing all tax and duty heads available in `hmrc_tax_receipts()`. No network connection is required: the data is bundled with the package.
+The names to use in the `tax` argument of `hmrc_tax_receipts()`. The list comes with the package, so this needs no connection.
 
 **Usage**
 
@@ -305,103 +104,32 @@ hmrc_list_tax_heads()
 
 **Returns**
 
-A data frame with columns:
+A data frame with one row for each series:
 
-- `tax_head`: Character. Identifier used in the `tax` argument of `hmrc_tax_receipts()`.
-- `description`: Character. Plain-English description.
-- `category`: Character. Broad grouping.
-- `available_from`: Character. First year with receipts in HMRC's monthly table at the package release (`NA` if none in the current window).
+- `tax_head`: The name to use
+- `description`: What it is
+- `category`: A broad group: `"income"` (which includes taxes on profits), `"nics"`, `"consumption"`, `"property"`, `"environment"`, `"other"` or `"total"`. The groups are this package's, not HMRC's
+- `available_from`: The first year with a figure in HMRC's monthly table as of December 2026. The table started in 2017 then, so older taxes show 2017. `NA` means the table has no figures for it
 
 **Example**
 
 ```r
 hmrc_list_tax_heads()
-```
-
----
-
-## `hmrc_meta()`
-
-**Provenance metadata of an `hmrc_tbl`**
-
-Returns the provenance list attached to a result from any hmrc_* data fetcher: source URL, attachment URL, the GOV.UK publication timestamp of the edition (`published_at`), fetch time, vintage, cell methods, and so on. Useful for citation, audit trails, and reproducibility.
-
-**Usage**
-
-```r
-hmrc_meta(x)
-```
-
-**Arguments**
-
-- `x`: An object returned by an hmrc_* data function.
-
-**Returns**
-
-A named list, or `NULL` if `x` has no metadata.
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  tr <- hmrc_tax_receipts(tax = "vat", start = "2024-01")
-  hmrc_meta(tr)
-})
-options(op)
-```
-
----
-
-## `hmrc_patent_box()`
-
-**Download HMRC Patent Box relief statistics**
-
-Downloads and tidies Table 1 of the HMRC Patent Box Relief Statistics: annual number of companies claiming relief under the Patent Box and the amount of relief (in GBP million). The Patent Box was introduced from 1 April 2013; data runs from 2013-14 to the most recent published year, which is a projection. Published annually each September.
-
-**Usage**
-
-```r
-hmrc_patent_box(tax_year = NULL, cache = TRUE)
-```
-
-**Arguments**
-
-- `tax_year`: Character vector or `NULL` (default = all years). Filter to specific tax years, e.g. `"2023-24"`.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` with columns:
-
-- `tax_year`: Character. Tax year, e.g. `"2023-24"`.
-- `companies`: Numeric. Number of companies claiming the relief (rounded to nearest 5 by HMRC).
-- `relief_gbp_m`: Numeric. Total relief in millions of pounds.
-- `status`: Character. HMRC's label for the year where it gives one (e.g. `"projection"` for the latest year), otherwise `NA`.
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  hmrc_patent_box()
-})
-options(op)
 ```
 
 ---
 
 ## `hmrc_property_transactions()`
 
-**Download monthly UK property transaction counts**
+**Monthly property sales in the UK**
 
-Downloads and tidies the HMRC Monthly Property Transactions bulletin, which counts residential and non-residential property transactions (SDLT returns, LBTT in Scotland, LTT in Wales) for England, Scotland, Wales, Northern Ireland, and the UK total. Data runs from April 2005 to the most recent completed month. Transactions of GBP 40,000 or more are counted, in the month they were completed.
+The number of property transactions completed each month, residential and non-residential, for the UK and each nation since April 2005. HMRC counts the tax returns that buyers send: Stamp Duty Land Tax in England and Northern Ireland, and its counterparts in Scotland and Wales.
 
 **Usage**
 
 ```r
 hmrc_property_transactions(
-  type = c("all", "residential", "non_residential"),
+  type = "all",
   nation = NULL,
   start = NULL,
   end = NULL,
@@ -412,163 +140,31 @@ hmrc_property_transactions(
 
 **Arguments**
 
-- `type`: Character. One of `"all"` (default), `"residential"`, or `"non_residential"`.
-- `nation`: Character vector or `NULL` (default = all nations). Valid values: `"uk"`, `"england"`, `"scotland"`, `"wales"`, `"northern_ireland"`.
-- `start`: Character `"YYYY-MM"` or a `Date` object.
-- `end`: Character `"YYYY-MM"` or a `Date` object.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-- `adjusted`: Logical. If `TRUE`, return the seasonally adjusted figures, which are HMRC's headline ones. HMRC publishes them for the UK only. The default, `FALSE`, returns unadjusted figures for the UK and each nation: these rise and fall with the time of year, so compare a month with the same month a year earlier.
+- `type`: `"all"` for both types, `"residential"` or `"non_residential"`.
+- `nation`: One or more of `"uk"`, `"england"`, `"scotland"`, `"wales"` and `"northern_ireland"`, or `NULL` for all of them.
+- `start, end`: First and last month: text like `"2024-04"`, or a `Date`. `NULL` means the start or end of the table.
+- `cache`: `TRUE` uses the saved file if HMRC has not published a newer one. `FALSE` downloads it again. See `hmrc_clear_cache()`.
+- `adjusted`: `TRUE` for the seasonally adjusted figures for the UK.
 
 **Returns**
 
-An `hmrc_tbl` with columns `date`, `nation`, `type`, `transactions`, and `provisional` (logical, `TRUE` for months HMRC flags as provisional).
+A data frame with one row for each month, nation and type:
+
+- `date`: First day of the month (`Date`)
+- `nation`: As in the `nation` argument
+- `type`: `"residential"` or `"non_residential"`
+- `transactions`: Number of transactions
+- `provisional`: `TRUE` if HMRC marks the month as provisional
+
+`attr(x, "source")` holds the address of the file and the date HMRC published it.
 
 **Example**
 
 ```r
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  mpt <- hmrc_property_transactions(type = "residential", nation = "england",
-                                    start = "2025-01")
-  head(mpt)
-})
-options(op)
-```
-
----
-
-## `hmrc_publications()`
-
-**Index of HMRC publications known to the package**
-
-Tidy roster of HMRC publications, marking which are exposed via an hmrc_* function and which are on the development roadmap. Useful for planning analyses, citing the package, and tracking coverage over time.
-
-**Usage**
-
-```r
-hmrc_publications(status = c("all", "implemented", "planned"))
-```
-
-**Arguments**
-
-- `status`: One of `"all"` (default), `"implemented"`, or `"planned"`.
-
-**Returns**
-
-A data frame with one row per publication and a `status` column (`"implemented"` or `"planned"`).
-
-**Example**
-
-```r
-# Everything in the catalogue
-hmrc_publications()
-
-# Only roadmap items
-hmrc_publications("planned")
-```
-
----
-
-## `hmrc_rd_credits()`
-
-**Download HMRC R&D tax credit statistics**
-
-Downloads and tidies the HMRC Research and Development Tax Credits Statistics publication, covering the SME R&D Relief and Research and Development Expenditure Credit (RDEC) schemes and, from 2024-25, the merged scheme and Enhanced R&D Intensive Support (ERIS). Annual data runs from 2016-17 to the most recent financial year, published annually in September.
-
-**Usage**
-
-```r
-hmrc_rd_credits(scheme = NULL, measure = NULL, cache = TRUE)
-```
-
-**Arguments**
-
-- `scheme`: Character vector or `NULL` (default = all schemes). Valid values: `"sme"`, `"rdec"`, `"total"`.
-- `measure`: Character vector or `NULL` (default = all measures). Valid values: `"claims"`, `"amount_gbp_m"`.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` with columns `tax_year`, `scheme`, `description`, `measure`, `value`, and `status` (HMRC's revision label, e.g. `"Unchanged"`, `"Provisional, Revised"`, `"Provisional, Uplifted"`).
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  rd <- hmrc_rd_credits(measure = "amount_gbp_m")
-  tail(rd)
-})
-options(op)
-```
-
----
-
-## `hmrc_search()`
-
-**Search the HMRC dataset catalogue**
-
-Fuzzy keyword search across publication name, description, tags, and dataset identifier. Returns a tidy table of matching rows so users can discover what the package exposes (and what is on the roadmap).
-
-**Usage**
-
-```r
-hmrc_search(query = NULL, implemented = NULL, frequency = NULL)
-```
-
-**Arguments**
-
-- `query`: Character. Keyword or regex pattern. Case-insensitive. Matches anywhere in `dataset`, `publication`, `description`, or `tags`. If `NULL` or empty, the full catalogue is returned.
-- `implemented`: Logical or `NULL`. If `TRUE`, only rows with a working `function_name` are returned. If `FALSE`, only roadmap rows. `NULL` (default) returns both.
-- `frequency`: Optional character vector to filter by frequency (e.g. `"monthly"`, `"annual"`).
-
-**Returns**
-
-A data frame, sorted with implemented datasets first.
-
-**Example**
-
-```r
-# Everything mentioning VAT
-hmrc_search("vat")
-
-# Only annual publications already implemented
-hmrc_search(implemented = TRUE, frequency = "annual")
-
-# Roadmap items mentioning capital gains
-hmrc_search("capital gains", implemented = FALSE)
-```
-
----
-
-## `hmrc_stamp_duty()`
-
-**Download HMRC stamp duty receipts**
-
-Downloads and tidies the HMRC Annual Stamp Tax Statistics, covering Stamp Duty Land Tax (SDLT), Stamp Duty Reserve Tax (SDRT) on shares, and other stamp duties. Annual data from 2003-04 to the most recent financial year, published each December.
-
-**Usage**
-
-```r
-hmrc_stamp_duty(type = NULL, cache = TRUE)
-```
-
-**Arguments**
-
-- `type`: Character vector or `NULL` (default = all types). Valid values: `"sdlt_property"`, `"sdlt_leases"`, `"sdlt_total"`, `"sdrt"`, `"stamp_duty"`, `"shares_total"`, `"total"`.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` with columns `tax_year`, `type`, `description`, `receipts_gbp_m` (rounded to nearest GBP 5m by HMRC).
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  sd <- hmrc_stamp_duty(type = c("sdlt_total", "total"))
-  tail(sd)
+  x <- hmrc_property_transactions("residential", nation = "scotland", start = "2025-01")
+  head(x)
 })
 options(op)
 ```
@@ -577,9 +173,9 @@ options(op)
 
 ## `hmrc_tax_gap()`
 
-**Download HMRC tax gap estimates**
+**The tax gap**
 
-Downloads and tidies the HMRC Measuring Tax Gaps tables: estimates of the difference between the tax that should in theory be paid and the tax actually collected, by tax, taxpayer type and component. Since the 2026 edition HMRC publishes a consistent time series from 2005-06, and every edition revises earlier years. Published annually in June.
+HMRC's estimates of the difference between the tax that should be paid and the tax that is, for each tax year since 2005-06, by tax and type of taxpayer. A new edition comes out each June.
 
 **Usage**
 
@@ -589,28 +185,30 @@ hmrc_tax_gap(tax = NULL, tax_year = NULL, cache = TRUE)
 
 **Arguments**
 
-- `tax`: Character vector or `NULL` (default = all taxes). Filter on the `tax` column: `"VAT"`, `"Excise duty"`, `"Income Tax, NICs, Capital Gains Tax"`, `"Corporation Tax"`, `"Other taxes"`, `"Total tax gap"`.
-- `tax_year`: Character vector, `"latest"`, or `NULL` (default = all years). Filter to specific tax years, e.g. `"2024-25"`.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
+- `tax`: One or more of `"VAT"`, `"Excise duty"`, `"Income Tax, NICs, Capital Gains Tax"`, `"Corporation Tax"`, `"Other taxes"` and `"Total tax gap"`, or `NULL` for all of them.
+- `tax_year`: One or more tax years, such as `"2024-25"`, or `"latest"`, or `NULL` for all of them.
+- `cache`: `TRUE` uses the saved file if HMRC has not published a newer one. `FALSE` downloads it again. See `hmrc_clear_cache()`.
 
 **Returns**
 
-An `hmrc_tbl` with columns:
+A data frame with one row for each component and tax year:
 
-- `tax_year`: Character. Tax year, e.g. `"2024-25"`.
-- `tax`: Character. Tax group, e.g. `"VAT"`, `"Corporation Tax"`.
-- `type`: Character. Sub-group, e.g. `"Self Assessment"`, `"Tobacco duty"`, or the group total.
-- `component`: Character. Taxpayer group or duty, e.g. `"Small businesses"`, `"Cigarette duty"`.
-- `gap_pct`: Numeric. Tax gap as a per cent of theoretical liabilities (Table 1.1).
-- `gap_gbp_bn`: Numeric. Tax gap in GBP billion (Table 1.2).
+- `tax_year`: Such as `"2024-25"`, April to April
+- `tax`: Group of taxes, as in the `tax` argument
+- `type`: Part of the group, such as `"Self Assessment"` or `"Tobacco duty"`
+- `component`: Type of taxpayer or duty, such as `"Small businesses"` or `"Cigarette duty"`
+- `gap_pct`: The gap as a per cent of the tax that should be paid
+- `gap_gbp_bn`: The gap in GBP billion, not adjusted for inflation
+
+`attr(x, "source")` holds the address of the file and the date HMRC published it.
 
 **Example**
 
 ```r
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  gap <- hmrc_tax_gap(tax = "Total tax gap")
-  tail(gap)
+  x <- hmrc_tax_gap("Total tax gap")
+  tail(x)
 })
 options(op)
 ```
@@ -619,9 +217,9 @@ options(op)
 
 ## `hmrc_tax_receipts()`
 
-**Download HMRC tax receipts and National Insurance contributions**
+**Monthly tax receipts**
 
-Downloads and tidies the monthly HMRC Tax Receipts and National Insurance Contributions bulletin published on GOV.UK. The bulletin covers all major UK taxes and duties at monthly frequency and is updated on approximately the 15th working day of each month. HMRC's monthly table is a rolling window: it currently starts in April 2017.
+What HMRC collected each month from every tax and duty it runs, from the table behind its monthly bulletin.
 
 **Usage**
 
@@ -631,101 +229,28 @@ hmrc_tax_receipts(tax = NULL, start = NULL, end = NULL, cache = TRUE)
 
 **Arguments**
 
-- `tax`: Character vector of tax head identifiers, or `NULL` (default) to return all available series. Use `hmrc_list_tax_heads()` to see valid values and descriptions.
-- `start`: Character `"YYYY-MM"` or a `Date` object. If provided, rows before this month are dropped.
-- `end`: Character `"YYYY-MM"` or a `Date` object. If provided, rows after this month are dropped.
-- `cache`: Logical. If `TRUE` (default), the downloaded file is cached locally and reused on subsequent calls. Use `hmrc_clear_cache()` to reset.
+- `tax`: One or more names from `hmrc_list_tax_heads()`, such as `"vat"`, or `NULL` for all of them.
+- `start, end`: First and last month: text like `"2024-04"`, or a `Date`. `NULL` means the start or end of the table.
+- `cache`: `TRUE` uses the saved file if HMRC has not published a newer one. `FALSE` downloads it again. See `hmrc_clear_cache()`.
 
 **Returns**
 
-An `hmrc_tbl` (subclass of `data.frame`) with columns:
+A data frame with one row for each tax and month:
 
-- `date`: `Date`. The first day of the reference month.
-- `tax_head`: Character. Tax or duty identifier (see `hmrc_list_tax_heads()`).
-- `description`: Character. Plain-English series label.
-- `receipts_gbp_m`: Numeric. Cash receipts in millions of pounds (GBP).
+- `date`: First day of the month (`Date`)
+- `tax_head`: Name of the tax, as in `hmrc_list_tax_heads()`
+- `description`: Its name in words
+- `receipts_gbp_m`: Receipts in GBP million. Repayments larger than receipts give a negative number
 
-Provenance metadata (source URL, fetch time, vintage) is attached as the `"hmrc_meta"` attribute and can be inspected with `hmrc_meta()`.
+`attr(x, "source")` holds the address of the file and the date HMRC published it.
 
 **Example**
 
 ```r
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  tr <- hmrc_tax_receipts(tax = c("income_tax", "vat"), start = "2025-04")
-  head(tr)
-})
-options(op)
-```
-
----
-
-## `hmrc_tobacco_duties()`
-
-**Download HMRC tobacco duty receipts**
-
-Downloads and tidies the HMRC Tobacco Bulletin, which reports monthly tobacco products duty receipts by product type. Data runs from February 1991 to the most recent published month.
-
-**Usage**
-
-```r
-hmrc_tobacco_duties(product = NULL, start = NULL, end = NULL, cache = TRUE)
-```
-
-**Arguments**
-
-- `product`: Character vector or `NULL` (default = all products). Valid values: `"cigarettes"`, `"cigars"`, `"hand_rolling"`, `"other"`, `"total"`.
-- `start`: Character `"YYYY-MM"` or a `Date` object.
-- `end`: Character `"YYYY-MM"` or a `Date` object.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` with columns `date`, `product`, `description`, `receipts_gbp_m`, and `provisional` (logical, `TRUE` for months HMRC flags as provisional).
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  tob <- hmrc_tobacco_duties(product = "cigarettes", start = "2024-01")
-  head(tob)
-})
-options(op)
-```
-
----
-
-## `hmrc_vat()`
-
-**Download HMRC VAT receipts**
-
-Downloads and tidies the HMRC VAT Annual Statistics bulletin, which reports monthly VAT receipts broken down into payments, repayments, import VAT, and home VAT. Monthly data runs from April 1973; the bulletin is published annually (December).
-
-**Usage**
-
-```r
-hmrc_vat(measure = NULL, start = NULL, end = NULL, cache = TRUE)
-```
-
-**Arguments**
-
-- `measure`: Character vector or `NULL` (default = all measures). Valid values: `"total"`, `"payments"`, `"repayments"`, `"import_vat"`, `"home_vat"`.
-- `start`: Character `"YYYY-MM"` or a `Date` object.
-- `end`: Character `"YYYY-MM"` or a `Date` object.
-- `cache`: Logical. Use cached file if available (default `TRUE`).
-
-**Returns**
-
-An `hmrc_tbl` with columns `date`, `measure`, `description`, `receipts_gbp_m`. Repayments are negative.
-
-**Example**
-
-```r
-op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
-try({
-  vat <- hmrc_vat(measure = c("total", "repayments"), start = "2024-01")
-  head(vat)
+  x <- hmrc_tax_receipts(c("income_tax", "vat"), start = "2025-04")
+  head(x)
 })
 options(op)
 ```

@@ -1,70 +1,105 @@
 # hmrc (development version)
 
-## Fixes that change what is returned
+## Cut to six functions
 
-* `hmrc_corporation_tax()` and `hmrc_creative_industries()` returned last
-  year's edition, without a warning, if GOV.UK failed to answer for this
-  year's. They now go back a year only when GOV.UK says this year's page does
-  not exist, and stop with an error otherwise.
-* `hmrc_rd_credits()` and `hmrc_patent_box()` were labelled as cash
-  (`cell_methods = "counts/cash"`). HMRC counts each claim in the year the
-  company's accounting period ended, so they are now labelled `"accruals"`.
+The package had 32 functions. It now reads four tables: monthly tax receipts,
+property sales, Income Tax by income, and the tax gap. Each function that has gone
+read a different GOV.UK spreadsheet with a layout of its own, and HMRC changes those
+layouts most years. A wrong column gives a wrong number with no warning, so it is
+better to read a few tables carefully.
 
-## Corrections to the help pages and guides
+| Removed | Use instead |
+|---|---|
+| `hmrc_vat()` | [Value Added Tax annual statistics](https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics). For monthly receipts, `hmrc_tax_receipts("vat")` |
+| `hmrc_fuel_duties()` | [Hydrocarbon Oils Bulletin](https://www.gov.uk/government/statistics/hydrocarbon-oils-bulletin). For the monthly total, `hmrc_tax_receipts("fuel_duty")` |
+| `hmrc_tobacco_duties()` | [Tobacco Bulletin](https://www.gov.uk/government/statistics/tobacco-bulletin). For the monthly total, `hmrc_tax_receipts("tobacco_duty")` |
+| `hmrc_corporation_tax()` | [Corporation Tax statistics](https://www.gov.uk/government/collections/analyses-of-corporation-tax-receipts-and-liabilities). For monthly receipts, `hmrc_tax_receipts("corporation_tax")` |
+| `hmrc_stamp_duty()` | [Annual Stamp Tax statistics](https://www.gov.uk/government/statistics/uk-stamp-tax-statistics). For monthly receipts, `hmrc_tax_receipts(c("sdlt", "stamp_duty_shares"))` |
+| `hmrc_capital_gains()` | [Capital Gains Tax statistics](https://www.gov.uk/government/statistics/capital-gains-tax-statistics) |
+| `hmrc_inheritance_tax()` | [Inheritance Tax liabilities statistics](https://www.gov.uk/government/statistics/inheritance-tax-liabilities-statistics) |
+| `hmrc_rd_credits()` | [Research and Development tax credits statistics](https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit) |
+| `hmrc_patent_box()` | [Patent Box relief statistics](https://www.gov.uk/government/statistics/patent-box-reliefs-statistics) |
+| `hmrc_creative_industries()` | [Creative industries statistics](https://www.gov.uk/government/collections/creative-industries-statistics) |
+| `hmrc_search()`, `hmrc_publications()`, the `catalogue` data | [All statistics from HMRC](https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics) |
+| `hmrc_meta()` | `attr(x, "source")` |
+| `hmrc_cache_info()` | `list.files(tools::R_user_dir("hmrc", "cache"))` |
+| The `tax_heads` data | `hmrc_list_tax_heads()` |
+| `clear_cache()`, `list_tax_heads()`, `get_tax_receipts()`, `get_property_transactions()`, `get_income_tax_stats()`, `get_tax_gap()` | The same names starting with `hmrc_`, such as `hmrc_tax_receipts()` |
+| `get_vat()`, `get_fuel_duties()`, `get_tobacco_duties()`, `get_corporation_tax()`, `get_stamp_duty()`, `get_rd_credits()` | See the matching `hmrc_` function above |
 
-* `hmrc_rd_credits()`: the help said that `sme` and `rdec` stay comparable
-  over time. They do not. Most small companies moved to the merged scheme in
-  2024-25, so their claims moved from `sme` to `rdec`.
-* `hmrc_vat()`: import and home VAT start in April 1989, and payments and
-  repayments in August 1992. The help said 1985.
-* `hmrc_tobacco_duties()` starts in February 1991, not January.
-* `hmrc_tax_receipts()`: `nics_employer`, `nics_employee` and
-  `nics_self_employed` do not add up to `nics_total`, which includes smaller
-  classes. The help also explains HMRC's `[X]` mark, the columns that are not
-  returned, and the two places where HMRC advises caution.
-* `hmrc_property_transactions()`: the help did not say that the figures are
-  not seasonally adjusted.
-* `hmrc_patent_box()` counts companies claiming the relief, not companies
-  electing into the regime.
-* `hmrc_capital_gains()` and `hmrc_inheritance_tax()` describe the breaks in
-  their series.
-* The guide took repayments off a VAT total that was already net of them,
-  ranked totals among the components of the tax gap, and called Capital Gains
-  Tax liabilities receipts. The guide and README are now built by running
-  their code.
+The guide has gone too. Its examples used the removed functions, and the README has
+new ones.
+
+## Results that change
+
+No figure changes in the four tables that stay. These things do:
+
+* If GOV.UK cannot be reached, you get the last saved copy of the table, with a
+  warning that gives its date. It was an error. With `cache = FALSE`, or if no
+  copy was saved, it still is.
+* `hmrc_tax_gap()` stops if you ask for a tax that is not in the table.
+  `hmrc_tax_gap(c("VAT", "Beer"))` gave a warning and returned VAT only.
+* Results carry less with them: `attr(x, "source")` has the title, the page, the file,
+  the date HMRC published it and the date it was saved. The old `hmrc_meta`
+  attribute has gone.
 
 ## New features
 
 * `hmrc_property_transactions(adjusted = TRUE)` returns HMRC's headline,
-  seasonally adjusted figures for the UK.
-* `hmrc_tax_receipts(tax = )` accepts a tax that HMRC has added to the
-  bulletin since the package was released.
+  seasonally adjusted figures for the UK. The help did not say that the other
+  figures are not adjusted. They are not.
+* `hmrc_tax_receipts()` returns a tax that HMRC adds to its table, with a
+  message, under a name made from HMRC's label.
 
-## Bug fixes
+## Fixes
 
-* A lost connection, a page that GOV.UK does not have and a GOV.UK error are
-  now told apart. The error gives the reason and has class
-  `hmrc_error_network`, `hmrc_error_not_found` or `hmrc_error_upstream`.
-* A download that fails or is not a spreadsheet no longer replaces a good copy
-  in the cache.
-* Requests are limited to five in ten seconds, as intended; the first 30 used to
-  go at once. If GOV.UK asks for a wait of over 20 seconds, that is an error and
-  not a pause that could last an hour. hmrc now needs httr2 1.2.2 or later.
-* `start` and `end` must be a single month, and `start` cannot be after `end`.
-  Values such as `"2025-13"` gave a confusing error, and reversed dates gave
-  an empty table.
-* All functions warn when the months or tax years asked for are not in the
-  table. `hmrc_creative_industries()` and the monthly functions returned
-  no rows without saying why.
-* A file whose layout has changed is more likely to stop with an error. That
-  covers a heading that fits two columns, a month, year or type that appears
-  twice, and an Inheritance Tax table without all its columns. Cells that are
-  not numbers, and rows whose date cannot be read, are reported. A figure
-  followed by a marker, such as `1,234 [r]`, is kept.
-* `hmrc_clear_cache()` deletes only files that hmrc downloaded. If you had
-  pointed `options(hmrc.cache_dir = )` at a folder that held your own work,
-  it deleted every file in it. The default cache folder was never affected.
-  `hmrc_cache_info()` counts the same files.
+* Files are found on the GOV.UK page whatever HMRC calls them. The monthly receipts
+  were `NS_table.xlsx` in 2024 and `NS_Table_final.ods` in 2025, and the package
+  looked only for `NS_Table.ods`. A page that has moved to a new address is followed.
+* The tax gap tables are found by their titles, not their numbers, which HMRC
+  changed in 2026.
+* A changed layout stops with one message that says what is missing and what was
+  found: a sheet or column that has gone, two columns with one meaning, a month or
+  year that appears twice. Cells that are not numbers and dates that cannot be read
+  give a warning. A figure followed by a mark, such as `1,234 [r]`, is kept.
+* `hmrc_clear_cache()` deletes only files that this package saved. If you had
+  pointed `options(hmrc.cache_dir = )` at a folder with your own work in it, it
+  deleted every file there. The default folder was never affected.
+* A download that fails, stops halfway or is not a spreadsheet no longer replaces a
+  good copy.
+* Requests are limited to five in ten seconds, as intended. The first 30 used to go
+  at once. If GOV.UK asks for a wait of over 20 seconds, that is an error and not a
+  pause that could last an hour.
+* `start` and `end` must each be one month, and `start` cannot be after `end`.
+  `"2025-13"` gave a confusing error, and reversed dates gave an empty table. Months
+  that are not in the table give a warning.
+* `hmrc_tax_receipts()`: the help says that `nics_employer`, `nics_employee` and
+  `nics_self_employed` do not add up to `nics_total`, which includes smaller classes.
+  It also explains HMRC's `[X]` mark, and the two places where HMRC advises caution.
+* `rlang` is now installed with the package. On a computer without it, every error
+  message was replaced by "there is no package called 'rlang'". `lifecycle` is no
+  longer needed.
+
+## If you used a removed function
+
+These faults are in version 0.4.1:
+
+* `hmrc_corporation_tax()` and `hmrc_creative_industries()` returned last year's
+  edition, without a warning, if GOV.UK failed to answer for this year's.
+* `hmrc_rd_credits()` and `hmrc_patent_box()` were labelled as cash. HMRC counts each
+  claim in the year the company's accounting period ended.
+* `hmrc_rd_credits()`: the help said that `sme` and `rdec` stay comparable over time.
+  They do not. Most small companies moved to the merged scheme in 2024-25, so their
+  claims moved from `sme` to `rdec`.
+* `hmrc_vat()`: import and home VAT start in April 1989, and payments and repayments in
+  August 1992. The help said 1985. The guide took repayments off a total that was
+  already net of them.
+* `hmrc_tobacco_duties()` starts in February 1991, not January.
+* `hmrc_patent_box()` counts companies that claim the relief, not companies that elect
+  into the regime.
+* `hmrc_capital_gains()` gives liabilities. The guide called them receipts.
+* `hmrc_creative_industries()` returned no rows, without saying why, for a year that is
+  not in the table.
 
 # hmrc 0.4.1
 

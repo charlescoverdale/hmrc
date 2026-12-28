@@ -9,7 +9,7 @@ vers <- meta$Version
 
 bibentry(
   bibtype  = "Manual",
-  title    = "hmrc: Download and Tidy HMRC Statistical Data",
+  title    = "hmrc: Download UK Tax Statistics from HM Revenue and Customs",
   author   = person("Charles", "Coverdale",
                     email = "charlesfcoverdale@gmail.com",
                     role  = c("aut", "cre")),
@@ -18,7 +18,7 @@ bibentry(
   url      = "https://CRAN.R-project.org/package=hmrc",
   textVersion = paste0(
     "Coverdale, C. (", year, "). ",
-    "hmrc: Download and Tidy HMRC Statistical Data. ",
+    "hmrc: Download UK Tax Statistics from HM Revenue and Customs. ",
     "R package version ", vers, ". ",
     "https://CRAN.R-project.org/package=hmrc"
   )

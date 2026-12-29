@@ -43,12 +43,14 @@ vat <- raw[c("Table 1 HMRC Receipts by month", "Value Added Tax")]
 vat <- hmrc_tax_receipts("vat")
 ```
 
-A search of CRAN on 28 December 2026 found no other package that
-downloads these statistics.
 [Fiscal](https://CRAN.R-project.org/package=Fiscal) works out the Income
-Tax on a given income in England, Wales and Northern Ireland. For HMRC’s
-trade statistics there is
-[uktrade](https://github.com/pvdmeulen/uktrade), on GitHub.
+Tax on a given income in England, Wales and Northern Ireland, and
+[uktrade](https://github.com/pvdmeulen/uktrade) on GitHub reads HMRC’s
+trade statistics.
+
+We found no package on CRAN for HMRC’s tax statistics (December 2026),
+so we built `hmrc`. One line gets the latest figures, and the same line
+works next month, because the package finds the new file for you.
 
 ## Installation
 

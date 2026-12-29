@@ -8,8 +8,10 @@ output:
 <!-- README.md is made from README.Rmd: install the package, then run rmarkdown::render("README.Rmd"). -->
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, fig.path = "man/figures/README-",
-                      dev.args = list(type = "cairo"))
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, fig.path = "man/figures/README-")
+# The style of the charts. Their code is in the chunks with echo = FALSE
+source(".github/chart-style.R")
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 200, fig.width = 8, fig.height = 4.6)
 options(width = 100, hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 library(hmrc)
 fmt <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = ",")
@@ -28,23 +30,22 @@ stopifnot(year == c("2025-04", "2026-03"))  # the dates typed in the examples
 # hmrc
 
 <!-- badges: start -->
-[![CRAN status](https://www.r-pkg.org/badges/version/hmrc)](https://CRAN.R-project.org/package=hmrc) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/hmrc)](https://cran.r-project.org/package=hmrc) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/hmrc)](https://CRAN.R-project.org/package=hmrc) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![CRAN status](https://www.r-pkg.org/badges/version/hmrc)](https://CRAN.R-project.org/package=hmrc) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/hmrc)](https://cran.r-project.org/package=hmrc) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/hmrc)](https://CRAN.R-project.org/package=hmrc) [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 <!-- badges: end -->
+
+**This package is experimental.** It reads files whose addresses and layouts change, so a function can stop working until the package is updated.
 
 Download UK tax receipts, property sales, Income Tax statistics and tax gap estimates from HM Revenue and Customs (HMRC) into R.
 
-## HMRC reports what its taxes bring in every month. Using the numbers is another matter.
+## About the data
 
-HMRC collected GBP `r fmt(total)`bn in `r label`. The Treasury sets tax policy, and the Office for Budget Responsibility forecasts what it will raise. HMRC reports what actually arrived: each month, for each tax. It also publishes who pays Income Tax, how many homes are sold, and how much tax it thinks goes unpaid.
+HMRC collects the UK's taxes. Every month it publishes how much came in from each tax, and how many homes were sold. Once a year it publishes who pays Income Tax, and its estimate of how much tax goes unpaid. The figures are free, and come as spreadsheets on GOV.UK.
 
-All of this is free, but it was made to be read, not to be used in code:
+`hmrc` downloads these files and turns them into data frames. It handles these steps:
 
-- **The file moves.** Each edition has a new address, and sometimes a new name. An old address may lead to the new file or, like last year's tax gap file, to an error. The table of receipts was `NS_table.xlsx` in March 2024, `NS_Table_final.ods` in May 2025 and `NS_Table.ods` in December 2026
-- **The tables change places.** In the 2025 tax gap workbook, Table 1.2 held percentages. In the 2026 one it holds billions of pounds
-- **Marks sit among the numbers.** `[X]` means that a tax was not in force, or that the figure could show what one taxpayer paid. `<0.1` means less than GBP 0.1bn
-- **The past drops off.** In May 2025 the monthly table went back to April 2008. In December 2026 it starts in April 2017
-
-`hmrc` looks up the current file on every call, finds tables and columns by their labels, and returns a data frame. If a label has gone, it says so and does not guess, because a wrong number is worse than no number.
+- Each edition has a new address, so the package looks up the current one on every call
+- Tables and columns move between editions, so it finds them by their labels. If a label is missing you get an error
+- Codes such as `[X]` and `<0.1` in the tables are read as notes, not as numbers
 
 ## How is this different from what already exists?
 
@@ -83,7 +84,7 @@ Where does the money come from, who pays it, and what does tax do to behaviour?
 
 ### 1. Which taxes bring in the most?
 
-```{r taxes, fig.width = 8, fig.height = 4.4, dpi = 150, fig.cap = "", fig.alt = "Bar chart of the ten taxes with the largest receipts in 2025-26"}
+```{r}
 library(hmrc)
 
 receipts <- hmrc_tax_receipts(start = "2025-04", end = "2026-03")
@@ -92,14 +93,26 @@ receipts <- hmrc_tax_receipts(start = "2025-04", end = "2026-03")
 parts <- c("total_receipts", "total_paid_over", "nics_employer", "nics_employee", "nics_self_employed")
 taxes <- receipts[!receipts$tax_head %in% parts, ]
 year <- sort(tapply(taxes$receipts_gbp_m, taxes$description, sum, na.rm = TRUE) / 1000)
-
-par(mar = c(4, 17, 2.5, 3), las = 1)
-top <- tail(year, 10)
-names(top) <- sub(" [(].*", "", names(top))
-bars <- barplot(top, horiz = TRUE, col = "#1f4e79", border = NA, xlim = c(0, 350), xlab = "GBP billion")
-text(top, bars, round(top), pos = 4, xpd = TRUE)
-title("Tax receipts, April 2025 to March 2026", adj = 0, font.main = 1)
 ```
+
+```{r taxes, echo = FALSE, fig.cap = "", fig.alt = "Bar chart of the ten taxes with the largest receipts in 2025-26"}
+local({
+  top <- tail(year, 10)
+  bars <- data.frame(tax = factor(names(top), names(top)), bn = as.numeric(top))
+  big <- tail(bars$tax, 3)
+  ggplot(bars, aes(bn, tax, fill = tax %in% big)) +
+    geom_col(width = 0.72) +
+    geom_text(aes(label = round(bn)), hjust = -0.35, family = face, fontface = "bold", colour = ink, size = 4.1) +
+    scale_fill_manual(values = c(`FALSE` = "#9db8d2", `TRUE` = blue)) +
+    scale_x_continuous(limits = c(0, 345), expand = c(0, 0)) + coord_cartesian(clip = "off") +
+    words(paste0("Three taxes raise ", round(100 * sum(tail(year, 3)) / sum(year)), "% of what HMRC collects"),
+          "Ten largest taxes, GBP billion, April 2025 to March 2026", "HMRC tax receipts and National Insurance contributions") +
+    theme_readme("none", right = 34) +
+    theme(axis.text.x = element_blank(), axis.text.y = element_text(colour = ink, size = 12))
+})
+```
+
+<sub>The code for the charts on this page is in [README.Rmd](https://github.com/charlescoverdale/hmrc/blob/main/README.Rmd).</sub>
 
 ```{r, include = FALSE}
 big <- tail(year, 3)
@@ -176,18 +189,26 @@ HMRC puts the gap at GBP `r fmt(all$gap_gbp_bn, 1)`bn in `r all$tax_year`, or `r
 
 From 8 July 2020 to 30 June 2021, homes in England and Northern Ireland that cost up to GBP 500,000 were [free of Stamp Duty Land Tax](https://www.gov.uk/guidance/stamp-duty-land-tax-temporary-reduced-rates), apart from surcharges such as the one on second homes. The limit then fell to GBP 250,000, and on 1 October 2021 to the usual GBP 125,000. The tax break was first due to end on 31 March 2021, before it was extended.
 
-```{r deadline, fig.width = 8, fig.height = 4.2, dpi = 150, fig.cap = "", fig.alt = "Line chart of monthly home sales in the UK from 2019 to 2023, with peaks in March, June and September 2021, the last months before each Stamp Duty deadline"}
+```{r}
 sales <- hmrc_property_transactions("residential", start = "2019-01", end = "2023-12", adjusted = TRUE)
+```
 
-par(mar = c(2.5, 4, 2.5, 2), las = 1, bty = "l")
-plot(sales$date, sales$transactions / 1000, type = "l", lwd = 2, col = "#1f4e79", xaxt = "n",
-     ylim = c(0, 220), yaxs = "i", xlab = "", ylab = "Thousand a month")
-axis.Date(1, at = as.Date(paste0(2019:2024, "-01-01")), format = "%Y")
-last_month <- sales[format(sales$date, "%Y-%m") %in% c("2021-03", "2021-06", "2021-09"), ]
-points(last_month$date, last_month$transactions / 1000, pch = 19, col = "#c0504d")
-text(last_month$date, last_month$transactions / 1000, c("March 2021", "June 2021", "September 2021"),
-     pos = c(2, 4, 4), col = "#c0504d")
-title("Homes sold in the UK, seasonally adjusted", adj = 0, font.main = 1)
+```{r deadline, echo = FALSE, fig.cap = "", fig.alt = "Line chart of monthly home sales in the UK from 2019 to 2023, with peaks in March, June and September 2021, the last months before each Stamp Duty deadline"}
+local({
+  last_month <- sales[format(sales$date, "%Y-%m") %in% c("2021-03", "2021-06", "2021-09"), ]
+  marks <- data.frame(date = last_month$date, y = last_month$transactions / 1000)
+  ggplot(sales, aes(date, transactions / 1000)) +
+    geom_hline(yintercept = 0, colour = ink, linewidth = 0.4) +
+    geom_line(colour = blue, linewidth = 1) +
+    geom_point(data = marks, aes(date, y), colour = red, size = 2.8) +
+    tag(marks$date + c(-35, 35, 35), marks$y, paste(c("March", "June", "September"), 2021), red, hjust = c(1, 0, 0)) +
+    scale_y_continuous(breaks = seq(0, 200, 50), limits = c(0, 222), expand = c(0, 0)) +
+    scale_x_date(date_breaks = "1 year", date_labels = "%Y") +
+    words("Home sales jumped just before each Stamp Duty deadline",
+          "Homes sold in the UK, thousand a month, seasonally adjusted. Red: last month of each tax break",
+          "HMRC monthly property transactions") +
+    theme_readme()
+})
 ```
 
 ```{r, include = FALSE}

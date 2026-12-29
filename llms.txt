@@ -1,34 +1,28 @@
 # hmrc
 
+**This package is experimental.** It reads files whose addresses and
+layouts change, so a function can stop working until the package is
+updated.
+
 Download UK tax receipts, property sales, Income Tax statistics and tax
 gap estimates from HM Revenue and Customs (HMRC) into R.
 
-## HMRC reports what its taxes bring in every month. Using the numbers is another matter.
+## About the data
 
-HMRC collected GBP 938bn in 2025-26. The Treasury sets tax policy, and
-the Office for Budget Responsibility forecasts what it will raise. HMRC
-reports what actually arrived: each month, for each tax. It also
-publishes who pays Income Tax, how many homes are sold, and how much tax
-it thinks goes unpaid.
+HMRC collects the UK’s taxes. Every month it publishes how much came in
+from each tax, and how many homes were sold. Once a year it publishes
+who pays Income Tax, and its estimate of how much tax goes unpaid. The
+figures are free, and come as spreadsheets on GOV.UK.
 
-All of this is free, but it was made to be read, not to be used in code:
+`hmrc` downloads these files and turns them into data frames. It handles
+these steps:
 
-- **The file moves.** Each edition has a new address, and sometimes a
-  new name. An old address may lead to the new file or, like last year’s
-  tax gap file, to an error. The table of receipts was `NS_table.xlsx`
-  in March 2024, `NS_Table_final.ods` in May 2025 and `NS_Table.ods` in
-  December 2026
-- **The tables change places.** In the 2025 tax gap workbook, Table 1.2
-  held percentages. In the 2026 one it holds billions of pounds
-- **Marks sit among the numbers.** `[X]` means that a tax was not in
-  force, or that the figure could show what one taxpayer paid. `<0.1`
-  means less than GBP 0.1bn
-- **The past drops off.** In May 2025 the monthly table went back to
-  April 2008. In December 2026 it starts in April 2017
-
-`hmrc` looks up the current file on every call, finds tables and columns
-by their labels, and returns a data frame. If a label has gone, it says
-so and does not guess, because a wrong number is worse than no number.
+- Each edition has a new address, so the package looks up the current
+  one on every call
+- Tables and columns move between editions, so it finds them by their
+  labels. If a label is missing you get an error
+- Codes such as `[X]` and `<0.1` in the tables are read as notes, not as
+  numbers
 
 ## How is this different from what already exists?
 
@@ -88,17 +82,12 @@ receipts <- hmrc_tax_receipts(start = "2025-04", end = "2026-03")
 parts <- c("total_receipts", "total_paid_over", "nics_employer", "nics_employee", "nics_self_employed")
 taxes <- receipts[!receipts$tax_head %in% parts, ]
 year <- sort(tapply(taxes$receipts_gbp_m, taxes$description, sum, na.rm = TRUE) / 1000)
-
-par(mar = c(4, 17, 2.5, 3), las = 1)
-top <- tail(year, 10)
-names(top) <- sub(" [(].*", "", names(top))
-bars <- barplot(top, horiz = TRUE, col = "#1f4e79", border = NA, xlim = c(0, 350), xlab = "GBP billion")
-text(top, bars, round(top), pos = 4, xpd = TRUE)
-title("Tax receipts, April 2025 to March 2026", adj = 0, font.main = 1)
 ```
 
 ![Bar chart of the ten taxes with the largest receipts in
 2025-26](reference/figures/README-taxes-1.png)
+
+_(The code for the charts on this page is in [README.Rmd](https://github.com/charlescoverdale/hmrc/blob/main/README.Rmd).)
 
 Three taxes bring in 75 per cent of the total: Income Tax, National
 Insurance and VAT.
@@ -199,16 +188,6 @@ tax break was first due to end on 31 March 2021, before it was extended.
 ``` r
 
 sales <- hmrc_property_transactions("residential", start = "2019-01", end = "2023-12", adjusted = TRUE)
-
-par(mar = c(2.5, 4, 2.5, 2), las = 1, bty = "l")
-plot(sales$date, sales$transactions / 1000, type = "l", lwd = 2, col = "#1f4e79", xaxt = "n",
-     ylim = c(0, 220), yaxs = "i", xlab = "", ylab = "Thousand a month")
-axis.Date(1, at = as.Date(paste0(2019:2024, "-01-01")), format = "%Y")
-last_month <- sales[format(sales$date, "%Y-%m") %in% c("2021-03", "2021-06", "2021-09"), ]
-points(last_month$date, last_month$transactions / 1000, pch = 19, col = "#c0504d")
-text(last_month$date, last_month$transactions / 1000, c("March 2021", "June 2021", "September 2021"),
-     pos = c(2, 4, 4), col = "#c0504d")
-title("Homes sold in the UK, seasonally adjusted", adj = 0, font.main = 1)
 ```
 
 ![Line chart of monthly home sales in the UK from 2019 to 2023, with

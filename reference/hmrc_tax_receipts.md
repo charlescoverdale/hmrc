@@ -1,10 +1,7 @@
-# Download HMRC tax receipts and National Insurance contributions
+# Monthly tax receipts
 
-Downloads and tidies the monthly HMRC Tax Receipts and National
-Insurance Contributions bulletin published on GOV.UK. The bulletin
-covers all major UK taxes and duties at monthly frequency and is updated
-on approximately the 15th working day of each month. HMRC's monthly
-table is a rolling window: it currently starts in April 2017.
+What HMRC collected each month from every tax and duty it runs, from the
+table behind its monthly bulletin.
 
 ## Usage
 
@@ -14,100 +11,94 @@ hmrc_tax_receipts(tax = NULL, start = NULL, end = NULL, cache = TRUE)
 
 ## Source
 
-<https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk>
+HMRC, [tax receipts and National Insurance contributions for the
+UK](https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk).
+Open Government Licence v3.0.
 
 ## Arguments
 
 - tax:
 
-  Character vector of tax head identifiers, or `NULL` (default) to
-  return all available series. Use
-  [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md)
-  to see valid values and descriptions.
+  One or more names from
+  [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md),
+  such as `"vat"`, or `NULL` for all of them.
 
-- start:
+- start, end:
 
-  Character `"YYYY-MM"` or a `Date` object. If provided, rows before
-  this month are dropped.
-
-- end:
-
-  Character `"YYYY-MM"` or a `Date` object. If provided, rows after this
-  month are dropped.
+  First and last month: text like `"2024-04"`, or a `Date`. `NULL` means
+  the start or end of the table.
 
 - cache:
 
-  Logical. If `TRUE` (default), the downloaded file is cached locally
-  and reused on subsequent calls. Use
-  [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md)
-  to reset.
+  `TRUE` uses the saved file if HMRC has not published a newer one.
+  `FALSE` downloads it again. See
+  [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md).
 
 ## Value
 
-An `hmrc_tbl` (subclass of `data.frame`) with columns:
+A data frame with one row for each tax and month:
 
 - date:
 
-  `Date`. The first day of the reference month.
+  First day of the month (`Date`)
 
 - tax_head:
 
-  Character. Tax or duty identifier (see
-  [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md)).
+  Name of the tax, as in
+  [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md)
 
 - description:
 
-  Character. Plain-English series label.
+  Its name in words
 
 - receipts_gbp_m:
 
-  Numeric. Cash receipts in millions of pounds (GBP).
+  Receipts in GBP million. Repayments larger than receipts give a
+  negative number
 
-Provenance metadata (source URL, fetch time, vintage) is attached as the
-`"hmrc_meta"` attribute and can be inspected with
-[`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md).
+`attr(x, "source")` holds the address of the file and the date HMRC
+published it.
 
 ## Details
 
-HMRC marks a month `[X]`, returned as `NA`, when the tax did not exist
-or when a monthly figure could reveal what one taxpayer paid. Taxes such
-as Bank Levy are then reported in a few months of the year. The months
-of a complete tax year still add up to HMRC's annual figure.
+Figures are cash: money counted in the month HMRC received it, not the
+month the tax was due or the income was earned. They are not adjusted
+for inflation or for the time of year. HMRC publishes a new edition each
+month, about three weeks after the month ends, and earlier months can
+change. The latest tax year stays provisional until HMRC's annual
+accounts are out the summer after it ends.
 
-Do not add up the rows of a month. `total_receipts` and
-`total_paid_over` are totals, and `nics_employer`, `nics_employee` and
-`nics_self_employed` are parts of `nics_total`, which also includes some
-smaller classes. HMRC's split of Income Tax into PAYE and Self
-Assessment, and its figure for offshore Corporation Tax, are not
-returned.
+**Period.** The table covers about ten years, and its start moves. It
+was April 2016 in early 2026, and April 2017 by December 2026. Older
+editions are in the [National
+Archives](https://webarchive.nationalarchives.gov.uk/).
 
-HMRC advises caution in two places. Income Tax, National Insurance and
-VAT receipts from April 2026 are allocated to months in a new way, so
-comparisons with earlier years may mislead. The split between wine and
-cider duties from April 2023 is under review (as of December 2026).
+**Do not add up the rows of a month.** `total_receipts` and
+`total_paid_over` are totals. `nics_employer`, `nics_employee` and
+`nics_self_employed` are parts of `nics_total`, which also has some
+smaller classes.
 
-If HMRC adds a new series to the bulletin, it is returned under a
-snake_case `tax_head` built from its column label, with a one-off
-message, until the package adds it to
-[`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md).
-That name works in `tax` too.
+**Missing values.** HMRC marks a month `[X]`, returned as `NA`, when the
+tax was not in force, or when the figure could show what one taxpayer
+paid. Some taxes, such as the Bank Levy, therefore have figures for a
+few months of the year only.
 
-## See also
+**Comparisons over time.** HMRC advises caution when comparing Income
+Tax, National Insurance and VAT from April 2026 with earlier years,
+because it now lines them up with its accounts each month. It also says
+that the split between wine and cider duties from April 2023 is under
+review (as of December 2026). Stamp Duty Land Tax and Landfill Tax leave
+out Scotland, and Wales from April 2018, because those countries now
+have their own taxes.
 
-Other data fetchers:
-[`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md),
-[`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.md),
-[`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md),
-[`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md),
-[`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.md),
-[`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md),
-[`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md),
-[`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md),
-[`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md),
-[`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.md),
-[`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md),
-[`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md),
-[`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md)
+**Not returned.** HMRC's split of Income Tax into PAYE and Self
+Assessment, its figure for offshore Corporation Tax, and the Swiss
+Capital Tax, which brought in GBP 51m in March 2018 and next to nothing
+since.
+
+If HMRC adds a tax to the table, it is returned with a message, under a
+name made from its label. If a tax has gone from the table, there is a
+warning, or an error if you asked for it by name.
 
 ## Examples
 
@@ -115,22 +106,12 @@ Other data fetchers:
 # \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  tr <- hmrc_tax_receipts(tax = c("income_tax", "vat"), start = "2025-04")
-  head(tr)
+  x <- hmrc_tax_receipts(c("income_tax", "vat"), start = "2025-04")
+  head(x)
 })
-#> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [1s]
-#> 
-#> ℹ Using cached file
-#> ✔ Using cached file [5ms]
-#> 
-#> ℹ Parsing data
-#> ✔ Parsing data [48ms]
-#> 
-#> # HMRC tax receipts and NICs (monthly bulletin)
-#> # Source: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
-#> # Fetched 2026-12-27 07:29:36 UTC | Vintage: latest | Cells: cash | Freq: monthly | 6 rows x 4 cols
-#> 
+#> Downloading NS_Table.ods from GOV.UK.
+#> # HMRC tax receipts and National Insurance contributions for the UK, published 2026-12-22
+#> # https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
 #>         date   tax_head                           description receipts_gbp_m
 #> 1 2025-04-01 income_tax Income Tax (PAYE and Self Assessment)          29822
 #> 2 2025-05-01 income_tax Income Tax (PAYE and Self Assessment)          21208

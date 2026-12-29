@@ -16,10 +16,6 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/uk-tax-receipts.html">Getting UK tax data with hmrc</a></li>
-  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -38,7 +34,7 @@
     <div class="section level2">
       <h2 id="tax-receipts">Tax receipts<a class="anchor" aria-label="anchor" href="#tax-receipts"></a></h2>
 
-      <div class="section-desc"><p>Monthly and annual tax revenue data</p></div>
+      <div class="section-desc"><p>What each tax brings in, by month</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -50,131 +46,18 @@
           <code><a href="hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code>
 
         </dt>
-        <dd>Download HMRC tax receipts and National Insurance contributions</dd>
+        <dd>Monthly tax receipts</dd>
 
         <dt>
 
           <code><a href="hmrc_list_tax_heads.html">hmrc_list_tax_heads()</a></code>
 
         </dt>
-        <dd>List available tax heads in the HMRC Tax Receipts bulletin</dd>
-
-        <dt>
-
-          <code><a href="hmrc_vat.html">hmrc_vat()</a></code>
-
-        </dt>
-        <dd>Download HMRC VAT receipts</dd>
-
-        <dt>
-
-          <code><a href="hmrc_corporation_tax.html">hmrc_corporation_tax()</a></code>
-
-        </dt>
-        <dd>Download HMRC Corporation Tax receipts by type</dd>
+        <dd>The taxes you can ask for</dd>
       </dl></div><div class="section level2">
-      <h2 id="duties">Duties<a class="anchor" aria-label="anchor" href="#duties"></a></h2>
-
-      <div class="section-desc"><p>Monthly excise duty receipts</p></div>
-
-      <dl></dl></div><div class="section level2">
+      <h2 id="who-pays-what-is-sold-and-what-is-missing">Who pays, what is sold and what is missing<a class="anchor" aria-label="anchor" href="#who-pays-what-is-sold-and-what-is-missing"></a></h2>
 
 
-
-
-      <dl><dt>
-
-          <code><a href="hmrc_fuel_duties.html">hmrc_fuel_duties()</a></code>
-
-        </dt>
-        <dd>Download HMRC hydrocarbon oil (fuel duty) receipts</dd>
-
-        <dt>
-
-          <code><a href="hmrc_tobacco_duties.html">hmrc_tobacco_duties()</a></code>
-
-        </dt>
-        <dd>Download HMRC tobacco duty receipts</dd>
-      </dl></div><div class="section level2">
-      <h2 id="property-and-stamp-duty">Property and stamp duty<a class="anchor" aria-label="anchor" href="#property-and-stamp-duty"></a></h2>
-
-      <div class="section-desc"><p>Stamp duty receipts and property transactions</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="hmrc_stamp_duty.html">hmrc_stamp_duty()</a></code>
-
-        </dt>
-        <dd>Download HMRC stamp duty receipts</dd>
-
-        <dt>
-
-          <code><a href="hmrc_property_transactions.html">hmrc_property_transactions()</a></code>
-
-        </dt>
-        <dd>Download monthly UK property transaction counts</dd>
-      </dl></div><div class="section level2">
-      <h2 id="wealth-taxes">Wealth taxes<a class="anchor" aria-label="anchor" href="#wealth-taxes"></a></h2>
-
-      <div class="section-desc"><p>Capital Gains Tax and Inheritance Tax statistics</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="hmrc_capital_gains.html">hmrc_capital_gains()</a></code>
-
-        </dt>
-        <dd>Download HMRC Capital Gains Tax statistics</dd>
-
-        <dt>
-
-          <code><a href="hmrc_inheritance_tax.html">hmrc_inheritance_tax()</a></code>
-
-        </dt>
-        <dd>Download HMRC Inheritance Tax liabilities by estate band</dd>
-      </dl></div><div class="section level2">
-      <h2 id="tax-reliefs-and-incentives">Tax reliefs and incentives<a class="anchor" aria-label="anchor" href="#tax-reliefs-and-incentives"></a></h2>
-
-      <div class="section-desc"><p>R&amp;D, Patent Box, and Creative Industries reliefs</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="hmrc_rd_credits.html">hmrc_rd_credits()</a></code>
-
-        </dt>
-        <dd>Download HMRC R&amp;D tax credit statistics</dd>
-
-        <dt>
-
-          <code><a href="hmrc_patent_box.html">hmrc_patent_box()</a></code>
-
-        </dt>
-        <dd>Download HMRC Patent Box relief statistics</dd>
-
-        <dt>
-
-          <code><a href="hmrc_creative_industries.html">hmrc_creative_industries()</a></code>
-
-        </dt>
-        <dd>Download HMRC Creative Industries tax relief statistics</dd>
-      </dl></div><div class="section level2">
-      <h2 id="income-tax-and-tax-gap">Income Tax and tax gap<a class="anchor" aria-label="anchor" href="#income-tax-and-tax-gap"></a></h2>
-
-      <div class="section-desc"><p>Income Tax liabilities and tax gap estimates</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -186,18 +69,25 @@
           <code><a href="hmrc_income_tax_stats.html">hmrc_income_tax_stats()</a></code>
 
         </dt>
-        <dd>Download HMRC Income Tax liabilities by income range</dd>
+        <dd>Income Tax by income range</dd>
+
+        <dt>
+
+          <code><a href="hmrc_property_transactions.html">hmrc_property_transactions()</a></code>
+
+        </dt>
+        <dd>Monthly property sales in the UK</dd>
 
         <dt>
 
           <code><a href="hmrc_tax_gap.html">hmrc_tax_gap()</a></code>
 
         </dt>
-        <dd>Download HMRC tax gap estimates</dd>
+        <dd>The tax gap</dd>
       </dl></div><div class="section level2">
-      <h2 id="discovery-and-provenance">Discovery and provenance<a class="anchor" aria-label="anchor" href="#discovery-and-provenance"></a></h2>
+      <h2 id="saved-files">Saved files<a class="anchor" aria-label="anchor" href="#saved-files"></a></h2>
 
-      <div class="section-desc"><p>Search the catalogue and inspect result metadata</p></div>
+
 
       <dl></dl></div><div class="section level2">
 
@@ -205,64 +95,11 @@
 
 
       <dl><dt>
-
-          <code><a href="hmrc_search.html">hmrc_search()</a></code>
-
-        </dt>
-        <dd>Search the HMRC dataset catalogue</dd>
-
-        <dt>
-
-          <code><a href="hmrc_publications.html">hmrc_publications()</a></code>
-
-        </dt>
-        <dd>Index of HMRC publications known to the package</dd>
-
-        <dt>
-
-          <code><a href="hmrc_meta.html">hmrc_meta()</a></code>
-
-        </dt>
-        <dd>Provenance metadata of an <code>hmrc_tbl</code></dd>
-      </dl></div><div class="section level2">
-      <h2 id="cache-management">Cache management<a class="anchor" aria-label="anchor" href="#cache-management"></a></h2>
-
-      <div class="section-desc"><p>Inspect and clear the local cache</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="hmrc_cache_info.html">hmrc_cache_info()</a></code>
-
-        </dt>
-        <dd>Inspect the local HMRC cache</dd>
-
-        <dt>
 
           <code><a href="hmrc_clear_cache.html">hmrc_clear_cache()</a></code>
 
         </dt>
-        <dd>Clear the local HMRC data cache</dd>
-      </dl></div><div class="section level2">
-      <h2 id="deprecated">Deprecated<a class="anchor" aria-label="anchor" href="#deprecated"></a></h2>
-
-      <div class="section-desc"><p>Renamed in v0.4.0; will be removed in v0.6.0</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="deprecated.html">get_tax_receipts()</a></code> <code><a href="deprecated.html">get_vat()</a></code> <code><a href="deprecated.html">get_fuel_duties()</a></code> <code><a href="deprecated.html">get_tobacco_duties()</a></code> <code><a href="deprecated.html">get_corporation_tax()</a></code> <code><a href="deprecated.html">get_stamp_duty()</a></code> <code><a href="deprecated.html">get_property_transactions()</a></code> <code><a href="deprecated.html">get_rd_credits()</a></code> <code><a href="deprecated.html">get_tax_gap()</a></code> <code><a href="deprecated.html">get_income_tax_stats()</a></code> <code><a href="deprecated.html">list_tax_heads()</a></code> <code><a href="deprecated.html">clear_cache()</a></code>
-
-        </dt>
-        <dd>Deprecated get_* aliases</dd>
+        <dd>Delete saved files</dd>
       </dl></div><div class="section level2">
       <h2 id="package">Package<a class="anchor" aria-label="anchor" href="#package"></a></h2>
 
@@ -278,30 +115,7 @@
           <code><a href="hmrc-package.html">hmrc</a></code> <code><a href="hmrc-package.html">hmrc-package</a></code>
 
         </dt>
-        <dd>hmrc: Download and Tidy HMRC Statistical Data</dd>
-      </dl></div><div class="section level2">
-      <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a></h2>
-
-      <div class="section-desc"><p>Bundled reference data</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="tax_heads.html">tax_heads</a></code>
-
-        </dt>
-        <dd>Tax head lookup table</dd>
-
-        <dt>
-
-          <code><a href="catalogue.html">catalogue</a></code>
-
-        </dt>
-        <dd>HMRC dataset catalogue</dd>
+        <dd>UK tax statistics from HMRC</dd>
       </dl></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

@@ -1,87 +1,35 @@
-# hmrc: Download and Tidy HMRC Statistical Data
+# UK tax statistics from HMRC
 
-Provides functions to download, parse, and tidy statistical data
-published by HM Revenue and Customs (HMRC) on GOV.UK. Returns annotated
-`hmrc_tbl` data frames with provenance metadata (source URL, fetch time,
-vintage, cell methods) for reproducible fiscal research. File URLs are
-resolved at runtime via the GOV.UK Content API, so data is always
-current.
+Downloads four tables that HM Revenue and Customs (HMRC) publishes on
+GOV.UK, and returns each as a data frame:
 
-## Data fetchers
+## Details
 
 - [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md):
-  monthly tax receipts and NICs (rolling window, currently April 2017
-  onwards)
+  what each tax brings in, by month.
+  [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md)
+  lists the taxes
 
 - [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md):
-  monthly property transactions (April 2005 onwards)
+  property sales in the UK, by month
 
 - [`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.md):
-  Income Tax liabilities by income range, outturn and projections
+  who pays Income Tax, by range of income
 
 - [`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md):
-  tax gap estimates by tax and taxpayer group (2005-06 onwards)
+  how much tax goes unpaid, by year
 
-- [`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.md):
-  annual stamp duty receipts (SDLT, SDRT, 2003-04 onwards)
+Every call asks GOV.UK for the current file, so a connection is needed.
+The file is saved and downloaded again only when HMRC publishes a new
+edition.
+[`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md)
+deletes the saved files. If GOV.UK cannot be reached, the last saved
+copy is used, with a warning that gives its date.
 
-- [`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md):
-  monthly VAT receipts breakdown (April 1973 onwards)
-
-- [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md):
-  annual R&D tax credit statistics (2016-17 onwards)
-
-- [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md):
-  monthly fuel duty receipts (January 1990 onwards)
-
-- [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md):
-  monthly tobacco duty receipts (February 1991 onwards)
-
-- [`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.md):
-  annual Corporation Tax receipts by type
-
-- [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md):
-  annual CGT taxpayers, gains, liabilities (1987-88 onwards)
-
-- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md):
-  IHT estates and liabilities by net-estate band
-
-- [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md):
-  annual Patent Box companies and relief
-
-- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md):
-  annual Film, High-end TV, Games, Theatre and other reliefs
-
-## Discovery and infrastructure
-
-- [`hmrc_search()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_search.md):
-  keyword search of the dataset catalogue
-
-- [`hmrc_publications()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_publications.md):
-  index of implemented and planned publications
-
-- [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md):
-  lookup table of tax-receipts identifiers
-
-- [`hmrc_cache_info()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_cache_info.md):
-  inspect locally cached files
-
-- [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md):
-  manage locally cached files
-
-- [`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md):
-  extract provenance metadata from any `hmrc_tbl` result
-
-## Citation
-
-Run `citation("hmrc")` for the structured citation, or see the
-`CITATION.cff` file at the package root for the GitHub citation widget.
-
-## Data source
-
-All data is published by HMRC on GOV.UK under the Open Government
-Licence. See
-<https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics>.
+The data are Crown copyright, published under the [Open Government
+Licence
+v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+This package is not made or endorsed by HMRC.
 
 ## See also
 

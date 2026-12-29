@@ -1,9 +1,8 @@
-# Download HMRC Income Tax liabilities by income range
+# Income Tax by income range
 
-Downloads and tidies HMRC Table 2.5, which reports the number of Income
-Tax payers and their liabilities grouped by total income range, for each
-available tax year. Numbers of taxpayers are in thousands; amounts are
-in millions of pounds unless otherwise noted. Published each summer.
+How many people pay Income Tax, what their income is and how much tax
+they owe, by range of income, from HMRC's Table 2.5. A new edition comes
+out each summer.
 
 ## Usage
 
@@ -13,49 +12,80 @@ hmrc_income_tax_stats(tax_year = NULL, cache = TRUE)
 
 ## Source
 
-<https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range>
+HMRC, [Table 2.5 Income Tax liabilities by income
+range](https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range).
+Open Government Licence v3.0.
 
 ## Arguments
 
 - tax_year:
 
-  Character vector or `NULL` (default = all years). Filter to specific
-  tax years, e.g. `"2023-24"`.
+  One or more tax years, such as `"2023-24"`, or `NULL` for all in the
+  table.
 
 - cache:
 
-  Logical. Use cached file if available (default `TRUE`).
+  `TRUE` uses the saved file if HMRC has not published a newer one.
+  `FALSE` downloads it again. See
+  [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md).
 
 ## Value
 
-An `hmrc_tbl` with columns `tax_year`, `income_range`,
-`income_lower_gbp`, `taxpayers_thousands`, `total_income_gbp_m`,
-`tax_liability_gbp_m`, `average_rate_pct` (in per cent),
-`average_tax_gbp`, and `estimate` (`"outturn"` or `"projection"`).
+A data frame with one row for each tax year and income range:
+
+- tax_year:
+
+  Such as `"2023-24"`, April to April
+
+- income_range:
+
+  Lower limit of the range in pounds, as text. `"2000000+"` is the top
+  range and `"All Ranges"` the total
+
+- income_lower_gbp:
+
+  The lower limit as a number, `NA` for the total
+
+- taxpayers_thousands:
+
+  People who pay Income Tax, in thousands
+
+- total_income_gbp_m:
+
+  Their total income, GBP million
+
+- tax_liability_gbp_m:
+
+  Income Tax due, GBP million
+
+- average_rate_pct:
+
+  Income Tax as a per cent of total income
+
+- average_tax_gbp:
+
+  Average Income Tax for each taxpayer, in pounds
+
+- estimate:
+
+  `"outturn"` if measured, `"projection"` if projected
+
+`attr(x, "source")` holds the address of the file and the date HMRC
+published it.
 
 ## Details
 
-The earliest tax year is outturn from the Survey of Personal Incomes;
-later years are HMRC projections from that survey. The `estimate` column
-marks which is which. Values suppressed for small sample sizes are
-returned as `NA`.
+The first year in the table is measured, from the Survey of Personal
+Incomes, a sample of HMRC's records. The later years are HMRC's
+projections from that survey. `estimate` says which is which. The July
+2026 edition covers 2023-24 to 2026-27, and only 2023-24 is measured.
 
-## See also
-
-Other data fetchers:
-[`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md),
-[`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.md),
-[`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md),
-[`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md),
-[`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md),
-[`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md),
-[`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md),
-[`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md),
-[`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.md),
-[`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md),
-[`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md),
-[`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md),
-[`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md)
+These are liabilities: the tax due on a year's income, whenever it is
+paid. They will not match the cash in
+[`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md).
+Only people who pay Income Tax are counted, and income is their total
+income before tax. HMRC rounds the figures, so the ranges may not add up
+exactly to `"All Ranges"`.
 
 ## Examples
 
@@ -63,22 +93,12 @@ Other data fetchers:
 # \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  it <- hmrc_income_tax_stats()
-  it[it$income_range == "All Ranges", ]
+  x <- hmrc_income_tax_stats()
+  x[x$income_range == "All Ranges", ]
 })
-#> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [123ms]
-#> 
-#> ℹ Downloading data file
-#> ✔ Downloading data file [152ms]
-#> 
-#> ℹ Parsing data
-#> ✔ Parsing data [47ms]
-#> 
-#> # Income Tax liabilities by income range (Table 2.5)
-#> # Source: https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range
-#> # Fetched 2026-12-27 07:29:23 UTC | Vintage: latest | Cells: liabilities | Freq: annual | 4 rows x 9 cols
-#> 
+#> Downloading Table_2.5_Income_Tax_liabilites_by_income_range.ods from GOV.UK.
+#> # Table 2.5 Income Tax liabilities by income range, published 2026-07-15
+#> # https://www.gov.uk/government/statistics/income-tax-liabilities-by-income-range
 #>    tax_year income_range income_lower_gbp taxpayers_thousands
 #> 12  2023-24   All Ranges               NA               36700
 #> 24  2024-25   All Ranges               NA               38600

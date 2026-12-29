@@ -1,8 +1,8 @@
-# List available tax heads in the HMRC Tax Receipts bulletin
+# The taxes you can ask for
 
-Returns a data frame describing all tax and duty heads available in
+The names to use in the `tax` argument of
 [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md).
-No network connection is required: the data is bundled with the package.
+The list comes with the package, so this needs no connection.
 
 ## Usage
 
@@ -12,34 +12,28 @@ hmrc_list_tax_heads()
 
 ## Value
 
-A data frame with columns:
+A data frame with one row for each series:
 
 - tax_head:
 
-  Character. Identifier used in the `tax` argument of
-  [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md).
+  The name to use
 
 - description:
 
-  Character. Plain-English description.
+  What it is
 
 - category:
 
-  Character. Broad grouping.
+  A broad group: `"income"` (which includes taxes on profits, gains and
+  inheritance, and levies on businesses), `"nics"`, `"consumption"`,
+  `"property"`, `"environment"`, `"other"` or `"total"`. The groups are
+  this package's, not HMRC's
 
 - available_from:
 
-  Character. First year with receipts in HMRC's monthly table at the
-  package release (`NA` if none in the current window).
-
-## See also
-
-Other infrastructure:
-[`hmrc_cache_info()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_cache_info.md),
-[`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md),
-[`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md),
-[`hmrc_publications()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_publications.md),
-[`hmrc_search()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_search.md)
+  The first year with a figure in HMRC's monthly table as of
+  December 2026. The table started in 2017 then, so older taxes
+  show 2017. `NA` means the table has no figures for it
 
 ## Examples
 
@@ -96,7 +90,7 @@ hmrc_list_tax_heads()
 #> 5                                                       Inheritance Tax
 #> 6                                                   Apprenticeship Levy
 #> 7                        National Insurance Contributions (all classes)
-#> 8            National Insurance Contributions - employer (Class 1 PAYE)
+#> 8    National Insurance Contributions - employer (Class 1 and 1A, PAYE)
 #> 9            National Insurance Contributions - employee (Class 1 PAYE)
 #> 10       National Insurance Contributions - self-employed (Class 2 & 4)
 #> 11                                                      Value Added Tax
@@ -130,7 +124,7 @@ hmrc_list_tax_heads()
 #> 39                                                Plastic Packaging Tax
 #> 40                                                       Customs Duties
 #> 41                                               Miscellaneous receipts
-#> 42                                               Penalties and interest
+#> 42                                                  Fines and penalties
 #>       category available_from
 #> 1        total           2017
 #> 2        total           2017
@@ -170,7 +164,7 @@ hmrc_list_tax_heads()
 #> 36 environment           2017
 #> 37 environment           2017
 #> 38 consumption           2018
-#> 39 consumption           2022
+#> 39 environment           2022
 #> 40       other           2017
 #> 41       other           <NA>
 #> 42       other           2017

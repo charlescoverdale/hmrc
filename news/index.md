@@ -2,88 +2,122 @@
 
 ## hmrc (development version)
 
-### Fixes that change what is returned
+### Cut to six functions
 
-- [`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.md)
-  and
-  [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md)
-  returned last year’s edition, without a warning, if GOV.UK failed to
-  answer for this year’s. They now go back a year only when GOV.UK says
-  this year’s page does not exist, and stop with an error otherwise.
-- [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md)
-  and
-  [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md)
-  were labelled as cash (`cell_methods = "counts/cash"`). HMRC counts
-  each claim in the year the company’s accounting period ended, so they
-  are now labelled `"accruals"`.
+The package had 32 functions. It now reads four tables: monthly tax
+receipts, property sales, Income Tax by income, and the tax gap. Ten
+functions that have gone each read a different GOV.UK spreadsheet with a
+layout of its own, and HMRC often changes those layouts. A wrong column
+gives a wrong number with no warning, so it is better to read a few
+tables carefully.
 
-### Corrections to the help pages and guides
+| Removed | Use instead |
+|----|----|
+| `hmrc_vat()` | [Value Added Tax annual statistics](https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics). For monthly receipts, `hmrc_tax_receipts("vat")` |
+| `hmrc_fuel_duties()` | [Hydrocarbon Oils Bulletin](https://www.gov.uk/government/statistics/hydrocarbon-oils-bulletin). For the monthly total, `hmrc_tax_receipts("fuel_duty")` |
+| `hmrc_tobacco_duties()` | [Tobacco Bulletin](https://www.gov.uk/government/statistics/tobacco-bulletin). For the monthly total, `hmrc_tax_receipts("tobacco_duty")` |
+| `hmrc_corporation_tax()` | [Corporation Tax statistics](https://www.gov.uk/government/collections/analyses-of-corporation-tax-receipts-and-liabilities). For monthly receipts, `hmrc_tax_receipts("corporation_tax")` |
+| `hmrc_stamp_duty()` | [Annual Stamp Tax statistics](https://www.gov.uk/government/statistics/uk-stamp-tax-statistics). For monthly receipts, `hmrc_tax_receipts(c("sdlt", "stamp_duty_shares"))` |
+| `hmrc_capital_gains()` | [Capital Gains Tax statistics](https://www.gov.uk/government/statistics/capital-gains-tax-statistics) |
+| `hmrc_inheritance_tax()` | [Inheritance Tax liabilities statistics](https://www.gov.uk/government/statistics/inheritance-tax-liabilities-statistics) |
+| `hmrc_rd_credits()` | [Research and Development tax credits statistics](https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit) |
+| `hmrc_patent_box()` | [Patent Box relief statistics](https://www.gov.uk/government/statistics/patent-box-reliefs-statistics) |
+| `hmrc_creative_industries()` | [Creative industries statistics](https://www.gov.uk/government/collections/creative-industries-statistics) |
+| `hmrc_search()`, `hmrc_publications()`, the `catalogue` data | [All statistics from HMRC](https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics) |
+| `hmrc_meta()` | `attr(x, "source")` |
+| `hmrc_cache_info()` | `list.files(tools::R_user_dir("hmrc", "cache"))` |
+| The `tax_heads` data | [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md) |
+| `clear_cache()`, `list_tax_heads()`, `get_tax_receipts()`, `get_property_transactions()`, `get_income_tax_stats()`, `get_tax_gap()` | The same names starting with `hmrc_`, such as [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md) |
+| `get_vat()`, `get_fuel_duties()`, `get_tobacco_duties()`, `get_corporation_tax()`, `get_stamp_duty()`, `get_rd_credits()` | See the matching `hmrc_` function above |
 
-- [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md):
-  the help said that `sme` and `rdec` stay comparable over time. They do
-  not. Most small companies moved to the merged scheme in 2024-25, so
-  their claims moved from `sme` to `rdec`.
-- [`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md):
-  import and home VAT start in April 1989, and payments and repayments
-  in August 1992. The help said 1985.
-- [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md)
-  starts in February 1991, not January.
-- [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md):
-  `nics_employer`, `nics_employee` and `nics_self_employed` do not add
-  up to `nics_total`, which includes smaller classes. The help also
-  explains HMRC’s `[X]` mark, the columns that are not returned, and the
-  two places where HMRC advises caution.
-- [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md):
-  the help did not say that the figures are not seasonally adjusted.
-- [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md)
-  counts companies claiming the relief, not companies electing into the
-  regime.
-- [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md)
-  and
-  [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md)
-  describe the breaks in their series.
-- The guide took repayments off a VAT total that was already net of
-  them, ranked totals among the components of the tax gap, and called
-  Capital Gains Tax liabilities receipts. The guide and README are now
-  built by running their code.
+The guide has gone too. Its examples used the removed functions, and the
+README has new ones.
+
+### Results that change
+
+No figure changes in the four tables that stay. These things do:
+
+- If GOV.UK cannot be reached, you get the last saved copy of the table,
+  with a warning that gives its date. It was an error. With
+  `cache = FALSE`, or if no copy was saved, it still is.
+- [`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md)
+  stops if you ask for a tax that is not in the table.
+  `hmrc_tax_gap(c("VAT", "Beer"))` gave a warning and returned VAT only.
+- Results carry less with them: `attr(x, "source")` has the title, the
+  page, the file, the date HMRC published it and the date it was saved.
+  The old `hmrc_meta` attribute has gone.
+- [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md)
+  puts Plastic Packaging Tax in the group `"environment"`, as HMRC does,
+  and not in `"consumption"`. The description of `penalties` is “Fines
+  and penalties”, in HMRC’s words. It said “Penalties and interest”.
+  `nics_employer` covers Class 1A as well as Class 1, and its
+  description now says so.
 
 ### New features
 
 - `hmrc_property_transactions(adjusted = TRUE)` returns HMRC’s headline,
-  seasonally adjusted figures for the UK.
-- `hmrc_tax_receipts(tax = )` accepts a tax that HMRC has added to the
-  bulletin since the package was released.
+  seasonally adjusted figures for the UK. The help did not say that the
+  other figures are not adjusted. They are not.
+- [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md)
+  accepts the name of a tax that HMRC has just added to its table.
+  Before, you got it only by asking for every tax.
 
-### Bug fixes
+### Fixes
 
-- A lost connection, a page that GOV.UK does not have and a GOV.UK error
-  are now told apart. The error gives the reason and has class
-  `hmrc_error_network`, `hmrc_error_not_found` or `hmrc_error_upstream`.
-- A download that fails or is not a spreadsheet no longer replaces a
-  good copy in the cache.
-- Requests are limited to five in ten seconds, as intended; the first 30
-  used to go at once. If GOV.UK asks for a wait of over 20 seconds, that
-  is an error and not a pause that could last an hour. hmrc now needs
-  httr2 1.2.2 or later.
-- `start` and `end` must be a single month, and `start` cannot be after
-  `end`. Values such as `"2025-13"` gave a confusing error, and reversed
-  dates gave an empty table.
-- All functions warn when the months or tax years asked for are not in
-  the table.
-  [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md)
-  and the monthly functions returned no rows without saying why.
-- A file whose layout has changed is more likely to stop with an error.
-  That covers a heading that fits two columns, a month, year or type
-  that appears twice, and an Inheritance Tax table without all its
-  columns. Cells that are not numbers, and rows whose date cannot be
-  read, are reported. A figure followed by a marker, such as
-  `1,234 [r]`, is kept.
+- Files are found on the GOV.UK page whatever HMRC calls them. The
+  monthly receipts were `NS_table.xlsx` in 2024 and `NS_Table_final.ods`
+  in 2025, and the package looked only for `NS_Table.ods`. A page that
+  has moved to a new address is followed.
+- The tax gap tables are found by their titles, not their numbers, which
+  HMRC changed in 2026.
+- A changed layout stops with one message that says what is missing and
+  what was found: a sheet or column that has gone, two columns with one
+  meaning, a month or year that appears twice. Cells that are not
+  numbers and dates that cannot be read give a warning. A figure
+  followed by a mark, such as `1,234 [r]`, is kept.
 - [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md)
-  deletes only files that hmrc downloaded. If you had pointed
-  `options(hmrc.cache_dir = )` at a folder that held your own work, it
-  deleted every file in it. The default cache folder was never affected.
-  [`hmrc_cache_info()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_cache_info.md)
-  counts the same files.
+  deletes only files that this package saved. If you had pointed
+  `options(hmrc.cache_dir = )` at a folder with your own work in it, it
+  deleted every file there. The default folder was never affected.
+- A file that was cut short no longer replaces a good copy. Only its
+  first two bytes were checked.
+- Requests are limited to five in ten seconds, as intended. The first 30
+  used to go at once. If GOV.UK asks for a wait of over 20 seconds, that
+  is an error and not a pause that could last an hour.
+- `start` and `end` must each be one month, and `start` cannot be after
+  `end`. `"2025-13"` gave a confusing error, and reversed dates gave an
+  empty table. Months that are not in the table give a warning.
+- [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md):
+  the help says that `nics_employer`, `nics_employee` and
+  `nics_self_employed` do not add up to `nics_total`, which includes
+  smaller classes. It also explains HMRC’s `[X]` mark, and the two
+  places where HMRC advises caution.
+- `rlang` is now listed as a package that this one needs, because its
+  error messages use it. `lifecycle` is no longer listed.
+
+### If you used a removed function
+
+These faults are in version 0.4.1:
+
+- `hmrc_corporation_tax()` and `hmrc_creative_industries()` returned
+  last year’s edition, without a warning, if GOV.UK failed to answer for
+  this year’s.
+- `hmrc_rd_credits()` and `hmrc_patent_box()` were labelled as cash.
+  HMRC counts each claim in the year the company’s accounting period
+  ended.
+- `hmrc_rd_credits()`: the help said that `sme` and `rdec` stay
+  comparable over time. They do not. In 2024-25 many small companies
+  began to claim under the new merged scheme, and those claims are in
+  `rdec`.
+- `hmrc_vat()`: import and home VAT start in April 1989, and payments
+  and repayments in August 1992. The help said 1985. The guide said that
+  net VAT is the total minus repayments, but the total is already net of
+  them.
+- `hmrc_tobacco_duties()` starts in February 1991, not January.
+- `hmrc_capital_gains()` gives liabilities. The guide called them
+  receipts.
+- `hmrc_creative_industries()` returned no rows, without saying why, for
+  a year that is not in the table.
 
 ## hmrc 0.4.1
 
@@ -96,11 +130,10 @@ and removes the example error reported by CRAN’s `--run-donttest` check.
 
 ### Fixes that change returned values
 
-- [`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.md):
-  `type = "total"` returned the “All shares” column (GBP 4,320m in
-  2024-25) instead of total stamp receipts (GBP 18,205m). It now returns
-  the true total. A new type, `"shares_total"`, returns stamp taxes on
-  shares.
+- `hmrc_stamp_duty()`: `type = "total"` returned the “All shares” column
+  (GBP 4,320m in 2024-25) instead of total stamp receipts (GBP 18,205m).
+  It now returns the true total. A new type, `"shares_total"`, returns
+  stamp taxes on shares.
 - [`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md)
   returned unusable values after HMRC moved the Measuring Tax Gaps
   tables to a time series in June 2026. It is rewritten to return every
@@ -113,29 +146,24 @@ and removes the example error reported by CRAN’s `--run-donttest` check.
   `average_rate_pct` held proportions (0.179) rather than per cent
   (17.9). It is now in per cent. A new `estimate` column marks outturn
   and projected years.
-- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md):
-  `effective_rate_pct` is now in per cent.
-- [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md)
-  no longer drops years whose label carries a footnote marker (2008-09
-  was missing).
-- [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md)
-  keeps the latest projected year and adds a `status` column.
-- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md)
-  now returns `productions` for high-end TV, animation and children’s
-  TV, which label the column “Number of programmes”.
-- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md):
-  the September 2026 edition splits the film, high-end TV, animation,
-  children’s TV and video games tables into the legacy tax relief and
-  the expenditure credits that replace it (AVEC, the Independent Film
-  Tax Credit and VGEC). The function now returns HMRC’s “total” columns
-  for those sectors. Without this it would have returned the legacy
-  relief alone (GBP 131m for film in 2024-25 against a total of GBP
-  702m).
+- `hmrc_inheritance_tax()`: `effective_rate_pct` is now in per cent.
+- `hmrc_capital_gains()` no longer drops years whose label carries a
+  footnote marker (2008-09 was missing).
+- `hmrc_patent_box()` keeps the latest projected year and adds a
+  `status` column.
+- `hmrc_creative_industries()` now returns `productions` for high-end
+  TV, animation and children’s TV, which label the column “Number of
+  programmes”.
+- `hmrc_creative_industries()`: the September 2026 edition splits the
+  film, high-end TV, animation, children’s TV and video games tables
+  into the legacy tax relief and the expenditure credits that replace it
+  (AVEC, the Independent Film Tax Credit and VGEC). The function now
+  returns HMRC’s “total” columns for those sectors. Without this it
+  would have returned the legacy relief alone (GBP 131m for film in
+  2024-25 against a total of GBP 702m).
 - Monthly fetchers
   ([`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md),
-  [`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md),
-  [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md),
-  [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md),
+  `hmrc_vat()`, `hmrc_fuel_duties()`, `hmrc_tobacco_duties()`,
   [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md))
   returned no rows in sessions with a non-English time locale (for
   example French or German), because month names were parsed with the
@@ -143,24 +171,22 @@ and removes the example error reported by CRAN’s `--run-donttest` check.
 
 ### Fixes for upstream changes
 
-- [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md)
-  failed because HMRC retitled the monthly table. Columns are now
-  matched by header, so petrol and diesel come from HMRC’s own totals
-  rather than a positional sum.
-- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md)
-  failed because HMRC renamed the file to `table_12_1_final.ods`.
+- `hmrc_fuel_duties()` failed because HMRC retitled the monthly table.
+  Columns are now matched by header, so petrol and diesel come from
+  HMRC’s own totals rather than a positional sum.
+- `hmrc_inheritance_tax()` failed because HMRC renamed the file to
+  `table_12_1_final.ods`.
 - Every parser now locates tables by their labels and columns by their
   header text instead of fixed rows and positions, and fails with a
   classed `hmrc_error_schema` error naming the missing column when HMRC
   changes a layout.
-- [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md)
-  reads the September 2026 edition, the first to cover the merged scheme
-  and Enhanced R&D Intensive Support (ERIS). HMRC renamed the RDEC total
-  to “RDEC & Merged RDEC Total” and cut the tables back to start in
-  2016-17 (previously 2000-01). `rdec` now includes merged-scheme claims
-  and `sme` includes ERIS, as HMRC reports them, and the `description`
-  labels say so. The merged scheme and ERIS are not yet returned as
-  separate schemes.
+- `hmrc_rd_credits()` reads the September 2026 edition, the first to
+  cover the merged scheme and Enhanced R&D Intensive Support (ERIS).
+  HMRC renamed the RDEC total to “RDEC & Merged RDEC Total” and cut the
+  tables back to start in 2016-17 (previously 2000-01). `rdec` now
+  includes merged-scheme claims and `sme` includes ERIS, as HMRC reports
+  them, and the `description` labels say so. The merged scheme and ERIS
+  are not yet returned as separate schemes.
 - [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md):
   HMRC relabelled “Electricity Generators Levy” as “Electricity
   Generator Levy” in the September 2026 bulletin. The series keeps its
@@ -168,22 +194,16 @@ and removes the example error reported by CRAN’s `--run-donttest` check.
 
 ### Additions
 
-- [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md),
-  [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md)
-  and
+- `hmrc_fuel_duties()`, `hmrc_tobacco_duties()` and
   [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md)
   gain a logical `provisional` column.
-- [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md)
-  and
-  [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md)
-  gain a `status` column.
+- `hmrc_rd_credits()` and `hmrc_capital_gains()` gain a `status` column.
 - [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md)
   returns `total_paid_over`. New series HMRC adds to the bulletin
   (Vaping Products Duty is due from October 2026) are returned under a
   snake_case `tax_head` with a one-off message instead of being dropped.
-- [`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md)
-  now records `published_at`, the GOV.UK publication time of the edition
-  the data came from.
+- `hmrc_meta()` now records `published_at`, the GOV.UK publication time
+  of the edition the data came from.
 
 ### Internals
 
@@ -217,29 +237,24 @@ CRAN release: 2026-04-26
 
 ### New data fetchers (Phase 2 of the v1.0.0 roadmap, partial)
 
-- [`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md):
-  Table 1 of the Capital Gains Tax statistics: estimated number of CGT
-  taxpayers, gains, and tax liabilities by year of disposal, in tidy
-  long format (`tax_year`, `measure`, `value`). Series begins 1987-88;
-  published annually each summer.
-- [`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md):
-  Table 12.1a of the Inheritance Tax Liabilities Statistics: numbers of
-  estates, tax due, average tax, and average effective tax rate by
-  net-estate band, for the latest year of death. Annual cross-section
-  (~3-year publication lag).
-- [`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md):
-  Table 1 of the Patent Box reliefs statistics: annual companies
-  electing into the regime and total relief claimed. Series begins
-  2013-14; published annually in September.
-- [`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md):
-  Table 1 of the Creative Industries statistics for all eight sector
-  reliefs (Film, High-end TV, Animation, Children’s TV, Video Games,
-  Theatre, Orchestra, Museums and Galleries). Annual time series back to
-  the relief introduction date for each sector.
+- `hmrc_capital_gains()`: Table 1 of the Capital Gains Tax statistics:
+  estimated number of CGT taxpayers, gains, and tax liabilities by year
+  of disposal, in tidy long format (`tax_year`, `measure`, `value`).
+  Series begins 1987-88; published annually each summer.
+- `hmrc_inheritance_tax()`: Table 12.1a of the Inheritance Tax
+  Liabilities Statistics: numbers of estates, tax due, average tax, and
+  average effective tax rate by net-estate band, for the latest year of
+  death. Annual cross-section (~3-year publication lag).
+- `hmrc_patent_box()`: Table 1 of the Patent Box reliefs statistics:
+  annual companies electing into the regime and total relief claimed.
+  Series begins 2013-14; published annually in September.
+- `hmrc_creative_industries()`: Table 1 of the Creative Industries
+  statistics for all eight sector reliefs (Film, High-end TV, Animation,
+  Children’s TV, Video Games, Theatre, Orchestra, Museums and
+  Galleries). Annual time series back to the relief introduction date
+  for each sector.
 
-The catalogue (`catalogue` data,
-[`hmrc_search()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_search.md),
-[`hmrc_publications()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_publications.md))
+The catalogue (`catalogue` data, `hmrc_search()`, `hmrc_publications()`)
 now reflects 14 implemented datasets (out of 23 known publications).
 
 ### Architecture refresh (Phase 1 of the v1.0.0 roadmap)
@@ -258,10 +273,8 @@ inspection.
 - New generic `print.hmrc_tbl()` shows a 2-line provenance header
   followed by the data, e.g. `Source:`,
   `Fetched: ... | Vintage: latest | Cells: cash | Freq: monthly | 1,234 rows x 4 cols`.
-- New helper
-  [`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md)
-  extracts the metadata list for citation, audit trails, and
-  reproducibility.
+- New helper `hmrc_meta()` extracts the metadata list for citation,
+  audit trails, and reproducibility.
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) strips
   the class and metadata cleanly for downstream tidyverse use;
   subsetting via `[` preserves the class and provenance.
@@ -279,11 +292,9 @@ inspection.
 
 #### New: cache inspection
 
-- New
-  [`hmrc_cache_info()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_cache_info.md)
-  returns a tidy table of cached files with size, modified time, and age
-  in days. The cache directory is attached as the `"cache_dir"`
-  attribute.
+- New `hmrc_cache_info()` returns a tidy table of cached files with
+  size, modified time, and age in days. The cache directory is attached
+  as the `"cache_dir"` attribute.
 
 #### Renamed: `get_*` -\> `hmrc_*`
 
@@ -292,25 +303,21 @@ packages and improve discoverability:
 
 | Before | After |
 |----|----|
-| [`get_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md) |
-| [`get_vat()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md) |
-| [`get_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md) |
-| [`get_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md) |
-| [`get_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.md) |
-| [`get_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.md) |
-| [`get_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md) |
-| [`get_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.md) |
-| [`get_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md) |
-| [`get_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md) |
-| [`list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md) |
-| [`clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md) | [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md) |
+| `get_tax_receipts()` | [`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md) |
+| `get_vat()` | `hmrc_vat()` |
+| `get_fuel_duties()` | `hmrc_fuel_duties()` |
+| `get_tobacco_duties()` | `hmrc_tobacco_duties()` |
+| `get_corporation_tax()` | `hmrc_corporation_tax()` |
+| `get_stamp_duty()` | `hmrc_stamp_duty()` |
+| `get_property_transactions()` | [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md) |
+| `get_income_tax_stats()` | [`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.md) |
+| `get_rd_credits()` | `hmrc_rd_credits()` |
+| `get_tax_gap()` | [`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md) |
+| `list_tax_heads()` | [`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md) |
+| `clear_cache()` | [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md) |
 
-The old `get_*` and
-[`clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md)
-/
-[`list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md)
-names continue to work but emit a one-time-per-session deprecation
-warning via
+The old `get_*` and `clear_cache()` / `list_tax_heads()` names continue
+to work but emit a one-time-per-session deprecation warning via
 [`lifecycle::deprecate_warn()`](https://lifecycle.r-lib.org/reference/deprecate_soft.html).
 They will be removed in v0.6.0.
 
@@ -331,10 +338,9 @@ They will be removed in v0.6.0.
 
 ## hmrc 0.3.3
 
-- [`get_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md)
-  now dynamically detects the latest publication year instead of using a
-  hardcoded slug. This prevents the function from breaking when HMRC
-  publishes a new annual edition.
+- `get_corporation_tax()` now dynamically detects the latest publication
+  year instead of using a hardcoded slug. This prevents the function
+  from breaking when HMRC publishes a new annual edition.
 
 ## hmrc 0.3.2
 
@@ -355,54 +361,36 @@ CRAN release: 2026-03-17
 
 CRAN release: 2026-03-12
 
-- Added
-  [`get_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  annual Income Tax liabilities by income range, including taxpayer
-  counts, total income, tax liabilities, and average tax rates (Table
-  2.5).
+- Added `get_income_tax_stats()`: annual Income Tax liabilities by
+  income range, including taxpayer counts, total income, tax
+  liabilities, and average tax rates (Table 2.5).
 
 ## hmrc 0.2.0
 
-- Added
-  [`get_vat()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  monthly VAT receipts by component (payments, repayments, import VAT,
-  home VAT) from April 1973.
-- Added
-  [`get_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  monthly hydrocarbon oil duty receipts by fuel type (petrol, diesel,
-  other) from January 1990.
-- Added
-  [`get_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  monthly tobacco duty receipts by product (cigarettes, cigars,
-  hand-rolling, other) from January 1991.
-- Added
-  [`get_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  annual Corporation Tax receipts by levy type (onshore, offshore, Bank
-  Levy, Bank Surcharge, RPDT, EPL, EGL) from 2019-20.
-- Added
-  [`get_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  annual stamp duty receipts by type (SDLT, SDRT, stamp duty on
-  documents) from 2003-04.
-- Added
-  [`get_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  annual R&D tax credit claims and cost by scheme (SME R&D Relief and
-  RDEC) from 2000-01.
-- Added
-  [`get_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  cross-sectional tax gap estimates by tax type, taxpayer group, and
-  behaviour component for the most recent year.
+- Added `get_vat()`: monthly VAT receipts by component (payments,
+  repayments, import VAT, home VAT) from April 1973.
+- Added `get_fuel_duties()`: monthly hydrocarbon oil duty receipts by
+  fuel type (petrol, diesel, other) from January 1990.
+- Added `get_tobacco_duties()`: monthly tobacco duty receipts by product
+  (cigarettes, cigars, hand-rolling, other) from January 1991.
+- Added `get_corporation_tax()`: annual Corporation Tax receipts by levy
+  type (onshore, offshore, Bank Levy, Bank Surcharge, RPDT, EPL, EGL)
+  from 2019-20.
+- Added `get_stamp_duty()`: annual stamp duty receipts by type (SDLT,
+  SDRT, stamp duty on documents) from 2003-04.
+- Added `get_rd_credits()`: annual R&D tax credit claims and cost by
+  scheme (SME R&D Relief and RDEC) from 2000-01.
+- Added `get_tax_gap()`: cross-sectional tax gap estimates by tax type,
+  taxpayer group, and behaviour component for the most recent year.
 - Updated DESCRIPTION to reflect full package scope.
 - Updated vignette to cover all functions.
 
 ## hmrc 0.1.0
 
 - Initial release.
-- [`get_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  monthly cash receipts for 41 tax heads, April 2016 to present.
-- [`list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  catalogue of available tax head identifiers.
-- [`get_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  monthly residential and non-residential property transaction counts by
-  UK nation, April 2005 to present.
-- [`clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/deprecated.md):
-  delete locally cached HMRC files.
+- `get_tax_receipts()`: monthly cash receipts for 41 tax heads, April
+  2016 to present.
+- `list_tax_heads()`: catalogue of available tax head identifiers.
+- `get_property_transactions()`: monthly residential and non-residential
+  property transaction counts by UK nation, April 2005 to present.
+- `clear_cache()`: delete locally cached HMRC files.

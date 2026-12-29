@@ -16,10 +16,6 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/uk-tax-receipts.html">Getting UK tax data with hmrc</a></li>
-  </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -39,48 +35,110 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="hmrc-development-version">hmrc (development version)<a class="anchor" aria-label="anchor" href="#hmrc-development-version"></a></h2>
 <div class="section level3">
-<h3 id="fixes-that-change-what-is-returned-development-version">Fixes that change what is returned<a class="anchor" aria-label="anchor" href="#fixes-that-change-what-is-returned-development-version"></a></h3>
-<ul><li>
-<code><a href="../reference/hmrc_corporation_tax.html">hmrc_corporation_tax()</a></code> and <code><a href="../reference/hmrc_creative_industries.html">hmrc_creative_industries()</a></code> returned last year’s edition, without a warning, if GOV.UK failed to answer for this year’s. They now go back a year only when GOV.UK says this year’s page does not exist, and stop with an error otherwise.</li>
-<li>
-<code><a href="../reference/hmrc_rd_credits.html">hmrc_rd_credits()</a></code> and <code><a href="../reference/hmrc_patent_box.html">hmrc_patent_box()</a></code> were labelled as cash (<code>cell_methods = "counts/cash"</code>). HMRC counts each claim in the year the company’s accounting period ended, so they are now labelled <code>"accruals"</code>.</li>
-</ul></div>
+<h3 id="cut-to-six-functions-development-version">Cut to six functions<a class="anchor" aria-label="anchor" href="#cut-to-six-functions-development-version"></a></h3>
+<p>The package had 32 functions. It now reads four tables: monthly tax receipts, property sales, Income Tax by income, and the tax gap. Ten functions that have gone each read a different GOV.UK spreadsheet with a layout of its own, and HMRC often changes those layouts. A wrong column gives a wrong number with no warning, so it is better to read a few tables carefully.</p>
+<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Removed</th>
+<th>Use instead</th>
+</tr></thead><tbody><tr><td><code>hmrc_vat()</code></td>
+<td>
+<a href="https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics" class="external-link">Value Added Tax annual statistics</a>. For monthly receipts, <code>hmrc_tax_receipts("vat")</code>
+</td>
+</tr><tr><td><code>hmrc_fuel_duties()</code></td>
+<td>
+<a href="https://www.gov.uk/government/statistics/hydrocarbon-oils-bulletin" class="external-link">Hydrocarbon Oils Bulletin</a>. For the monthly total, <code>hmrc_tax_receipts("fuel_duty")</code>
+</td>
+</tr><tr><td><code>hmrc_tobacco_duties()</code></td>
+<td>
+<a href="https://www.gov.uk/government/statistics/tobacco-bulletin" class="external-link">Tobacco Bulletin</a>. For the monthly total, <code>hmrc_tax_receipts("tobacco_duty")</code>
+</td>
+</tr><tr><td><code>hmrc_corporation_tax()</code></td>
+<td>
+<a href="https://www.gov.uk/government/collections/analyses-of-corporation-tax-receipts-and-liabilities" class="external-link">Corporation Tax statistics</a>. For monthly receipts, <code>hmrc_tax_receipts("corporation_tax")</code>
+</td>
+</tr><tr><td><code>hmrc_stamp_duty()</code></td>
+<td>
+<a href="https://www.gov.uk/government/statistics/uk-stamp-tax-statistics" class="external-link">Annual Stamp Tax statistics</a>. For monthly receipts, <code>hmrc_tax_receipts(c("sdlt", "stamp_duty_shares"))</code>
+</td>
+</tr><tr><td><code>hmrc_capital_gains()</code></td>
+<td><a href="https://www.gov.uk/government/statistics/capital-gains-tax-statistics" class="external-link">Capital Gains Tax statistics</a></td>
+</tr><tr><td><code>hmrc_inheritance_tax()</code></td>
+<td><a href="https://www.gov.uk/government/statistics/inheritance-tax-liabilities-statistics" class="external-link">Inheritance Tax liabilities statistics</a></td>
+</tr><tr><td><code>hmrc_rd_credits()</code></td>
+<td><a href="https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit" class="external-link">Research and Development tax credits statistics</a></td>
+</tr><tr><td><code>hmrc_patent_box()</code></td>
+<td><a href="https://www.gov.uk/government/statistics/patent-box-reliefs-statistics" class="external-link">Patent Box relief statistics</a></td>
+</tr><tr><td><code>hmrc_creative_industries()</code></td>
+<td><a href="https://www.gov.uk/government/collections/creative-industries-statistics" class="external-link">Creative industries statistics</a></td>
+</tr><tr><td>
+<code>hmrc_search()</code>, <code>hmrc_publications()</code>, the <code>catalogue</code> data</td>
+<td><a href="https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics" class="external-link">All statistics from HMRC</a></td>
+</tr><tr><td><code>hmrc_meta()</code></td>
+<td><code>attr(x, "source")</code></td>
+</tr><tr><td><code>hmrc_cache_info()</code></td>
+<td><code>list.files(tools::R_user_dir("hmrc", "cache"))</code></td>
+</tr><tr><td>The <code>tax_heads</code> data</td>
+<td><code><a href="../reference/hmrc_list_tax_heads.html">hmrc_list_tax_heads()</a></code></td>
+</tr><tr><td>
+<code>clear_cache()</code>, <code>list_tax_heads()</code>, <code>get_tax_receipts()</code>, <code>get_property_transactions()</code>, <code>get_income_tax_stats()</code>, <code>get_tax_gap()</code>
+</td>
+<td>The same names starting with <code>hmrc_</code>, such as <code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code>
+</td>
+</tr><tr><td>
+<code>get_vat()</code>, <code>get_fuel_duties()</code>, <code>get_tobacco_duties()</code>, <code>get_corporation_tax()</code>, <code>get_stamp_duty()</code>, <code>get_rd_credits()</code>
+</td>
+<td>See the matching <code>hmrc_</code> function above</td>
+</tr></tbody></table><p>The guide has gone too. Its examples used the removed functions, and the README has new ones.</p>
+</div>
 <div class="section level3">
-<h3 id="corrections-to-the-help-pages-and-guides-development-version">Corrections to the help pages and guides<a class="anchor" aria-label="anchor" href="#corrections-to-the-help-pages-and-guides-development-version"></a></h3>
-<ul><li>
-<code><a href="../reference/hmrc_rd_credits.html">hmrc_rd_credits()</a></code>: the help said that <code>sme</code> and <code>rdec</code> stay comparable over time. They do not. Most small companies moved to the merged scheme in 2024-25, so their claims moved from <code>sme</code> to <code>rdec</code>.</li>
+<h3 id="results-that-change-development-version">Results that change<a class="anchor" aria-label="anchor" href="#results-that-change-development-version"></a></h3>
+<p>No figure changes in the four tables that stay. These things do:</p>
+<ul><li>If GOV.UK cannot be reached, you get the last saved copy of the table, with a warning that gives its date. It was an error. With <code>cache = FALSE</code>, or if no copy was saved, it still is.</li>
 <li>
-<code><a href="../reference/hmrc_vat.html">hmrc_vat()</a></code>: import and home VAT start in April 1989, and payments and repayments in August 1992. The help said 1985.</li>
+<code><a href="../reference/hmrc_tax_gap.html">hmrc_tax_gap()</a></code> stops if you ask for a tax that is not in the table. <code>hmrc_tax_gap(c("VAT", "Beer"))</code> gave a warning and returned VAT only.</li>
+<li>Results carry less with them: <code>attr(x, "source")</code> has the title, the page, the file, the date HMRC published it and the date it was saved. The old <code>hmrc_meta</code> attribute has gone.</li>
 <li>
-<code><a href="../reference/hmrc_tobacco_duties.html">hmrc_tobacco_duties()</a></code> starts in February 1991, not January.</li>
-<li>
-<code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code>: <code>nics_employer</code>, <code>nics_employee</code> and <code>nics_self_employed</code> do not add up to <code>nics_total</code>, which includes smaller classes. The help also explains HMRC’s <code>[X]</code> mark, the columns that are not returned, and the two places where HMRC advises caution.</li>
-<li>
-<code><a href="../reference/hmrc_property_transactions.html">hmrc_property_transactions()</a></code>: the help did not say that the figures are not seasonally adjusted.</li>
-<li>
-<code><a href="../reference/hmrc_patent_box.html">hmrc_patent_box()</a></code> counts companies claiming the relief, not companies electing into the regime.</li>
-<li>
-<code><a href="../reference/hmrc_capital_gains.html">hmrc_capital_gains()</a></code> and <code><a href="../reference/hmrc_inheritance_tax.html">hmrc_inheritance_tax()</a></code> describe the breaks in their series.</li>
-<li>The guide took repayments off a VAT total that was already net of them, ranked totals among the components of the tax gap, and called Capital Gains Tax liabilities receipts. The guide and README are now built by running their code.</li>
+<code><a href="../reference/hmrc_list_tax_heads.html">hmrc_list_tax_heads()</a></code> puts Plastic Packaging Tax in the group <code>"environment"</code>, as HMRC does, and not in <code>"consumption"</code>. The description of <code>penalties</code> is “Fines and penalties”, in HMRC’s words. It said “Penalties and interest”. <code>nics_employer</code> covers Class 1A as well as Class 1, and its description now says so.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>
-<code>hmrc_property_transactions(adjusted = TRUE)</code> returns HMRC’s headline, seasonally adjusted figures for the UK.</li>
+<code>hmrc_property_transactions(adjusted = TRUE)</code> returns HMRC’s headline, seasonally adjusted figures for the UK. The help did not say that the other figures are not adjusted. They are not.</li>
 <li>
-<code>hmrc_tax_receipts(tax = )</code> accepts a tax that HMRC has added to the bulletin since the package was released.</li>
+<code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code> accepts the name of a tax that HMRC has just added to its table. Before, you got it only by asking for every tax.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>A lost connection, a page that GOV.UK does not have and a GOV.UK error are now told apart. The error gives the reason and has class <code>hmrc_error_network</code>, <code>hmrc_error_not_found</code> or <code>hmrc_error_upstream</code>.</li>
-<li>A download that fails or is not a spreadsheet no longer replaces a good copy in the cache.</li>
-<li>Requests are limited to five in ten seconds, as intended; the first 30 used to go at once. If GOV.UK asks for a wait of over 20 seconds, that is an error and not a pause that could last an hour. hmrc now needs httr2 1.2.2 or later.</li>
+<h3 id="fixes-development-version">Fixes<a class="anchor" aria-label="anchor" href="#fixes-development-version"></a></h3>
+<ul><li>Files are found on the GOV.UK page whatever HMRC calls them. The monthly receipts were <code>NS_table.xlsx</code> in 2024 and <code>NS_Table_final.ods</code> in 2025, and the package looked only for <code>NS_Table.ods</code>. A page that has moved to a new address is followed.</li>
+<li>The tax gap tables are found by their titles, not their numbers, which HMRC changed in 2026.</li>
+<li>A changed layout stops with one message that says what is missing and what was found: a sheet or column that has gone, two columns with one meaning, a month or year that appears twice. Cells that are not numbers and dates that cannot be read give a warning. A figure followed by a mark, such as <code>1,234 [r]</code>, is kept.</li>
 <li>
-<code>start</code> and <code>end</code> must be a single month, and <code>start</code> cannot be after <code>end</code>. Values such as <code>"2025-13"</code> gave a confusing error, and reversed dates gave an empty table.</li>
-<li>All functions warn when the months or tax years asked for are not in the table. <code><a href="../reference/hmrc_creative_industries.html">hmrc_creative_industries()</a></code> and the monthly functions returned no rows without saying why.</li>
-<li>A file whose layout has changed is more likely to stop with an error. That covers a heading that fits two columns, a month, year or type that appears twice, and an Inheritance Tax table without all its columns. Cells that are not numbers, and rows whose date cannot be read, are reported. A figure followed by a marker, such as <code>1,234 [r]</code>, is kept.</li>
+<code><a href="../reference/hmrc_clear_cache.html">hmrc_clear_cache()</a></code> deletes only files that this package saved. If you had pointed <code>options(hmrc.cache_dir = )</code> at a folder with your own work in it, it deleted every file there. The default folder was never affected.</li>
+<li>A file that was cut short no longer replaces a good copy. Only its first two bytes were checked.</li>
+<li>Requests are limited to five in ten seconds, as intended. The first 30 used to go at once. If GOV.UK asks for a wait of over 20 seconds, that is an error and not a pause that could last an hour.</li>
 <li>
-<code><a href="../reference/hmrc_clear_cache.html">hmrc_clear_cache()</a></code> deletes only files that hmrc downloaded. If you had pointed <code>options(hmrc.cache_dir = )</code> at a folder that held your own work, it deleted every file in it. The default cache folder was never affected. <code><a href="../reference/hmrc_cache_info.html">hmrc_cache_info()</a></code> counts the same files.</li>
+<code>start</code> and <code>end</code> must each be one month, and <code>start</code> cannot be after <code>end</code>. <code>"2025-13"</code> gave a confusing error, and reversed dates gave an empty table. Months that are not in the table give a warning.</li>
+<li>
+<code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code>: the help says that <code>nics_employer</code>, <code>nics_employee</code> and <code>nics_self_employed</code> do not add up to <code>nics_total</code>, which includes smaller classes. It also explains HMRC’s <code>[X]</code> mark, and the two places where HMRC advises caution.</li>
+<li>
+<code>rlang</code> is now listed as a package that this one needs, because its error messages use it. <code>lifecycle</code> is no longer listed.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="if-you-used-a-removed-function-development-version">If you used a removed function<a class="anchor" aria-label="anchor" href="#if-you-used-a-removed-function-development-version"></a></h3>
+<p>These faults are in version 0.4.1:</p>
+<ul><li>
+<code>hmrc_corporation_tax()</code> and <code>hmrc_creative_industries()</code> returned last year’s edition, without a warning, if GOV.UK failed to answer for this year’s.</li>
+<li>
+<code>hmrc_rd_credits()</code> and <code>hmrc_patent_box()</code> were labelled as cash. HMRC counts each claim in the year the company’s accounting period ended.</li>
+<li>
+<code>hmrc_rd_credits()</code>: the help said that <code>sme</code> and <code>rdec</code> stay comparable over time. They do not. In 2024-25 many small companies began to claim under the new merged scheme, and those claims are in <code>rdec</code>.</li>
+<li>
+<code>hmrc_vat()</code>: import and home VAT start in April 1989, and payments and repayments in August 1992. The help said 1985. The guide said that net VAT is the total minus repayments, but the total is already net of them.</li>
+<li>
+<code>hmrc_tobacco_duties()</code> starts in February 1991, not January.</li>
+<li>
+<code>hmrc_capital_gains()</code> gives liabilities. The guide called them receipts.</li>
+<li>
+<code>hmrc_creative_industries()</code> returned no rows, without saying why, for a year that is not in the table.</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -89,45 +147,45 @@
 <div class="section level3">
 <h3 id="fixes-that-change-returned-values-0-4-1">Fixes that change returned values<a class="anchor" aria-label="anchor" href="#fixes-that-change-returned-values-0-4-1"></a></h3>
 <ul><li>
-<code><a href="../reference/hmrc_stamp_duty.html">hmrc_stamp_duty()</a></code>: <code>type = "total"</code> returned the “All shares” column (GBP 4,320m in 2024-25) instead of total stamp receipts (GBP 18,205m). It now returns the true total. A new type, <code>"shares_total"</code>, returns stamp taxes on shares.</li>
+<code>hmrc_stamp_duty()</code>: <code>type = "total"</code> returned the “All shares” column (GBP 4,320m in 2024-25) instead of total stamp receipts (GBP 18,205m). It now returns the true total. A new type, <code>"shares_total"</code>, returns stamp taxes on shares.</li>
 <li>
 <code><a href="../reference/hmrc_tax_gap.html">hmrc_tax_gap()</a></code> returned unusable values after HMRC moved the Measuring Tax Gaps tables to a time series in June 2026. It is rewritten to return every year from 2005-06, with columns <code>tax_year</code>, <code>tax</code>, <code>type</code>, <code>component</code>, <code>gap_pct</code> and <code>gap_gbp_bn</code>, and gains a <code>tax_year</code> argument (<code>"latest"</code> is accepted). The <code>taxpayer_type</code> column is now <code>type</code>, and <code>uncertainty</code> is dropped because HMRC no longer publishes it in these tables.</li>
 <li>
 <code><a href="../reference/hmrc_income_tax_stats.html">hmrc_income_tax_stats()</a></code>: <code>average_rate_pct</code> held proportions (0.179) rather than per cent (17.9). It is now in per cent. A new <code>estimate</code> column marks outturn and projected years.</li>
 <li>
-<code><a href="../reference/hmrc_inheritance_tax.html">hmrc_inheritance_tax()</a></code>: <code>effective_rate_pct</code> is now in per cent.</li>
+<code>hmrc_inheritance_tax()</code>: <code>effective_rate_pct</code> is now in per cent.</li>
 <li>
-<code><a href="../reference/hmrc_capital_gains.html">hmrc_capital_gains()</a></code> no longer drops years whose label carries a footnote marker (2008-09 was missing).</li>
+<code>hmrc_capital_gains()</code> no longer drops years whose label carries a footnote marker (2008-09 was missing).</li>
 <li>
-<code><a href="../reference/hmrc_patent_box.html">hmrc_patent_box()</a></code> keeps the latest projected year and adds a <code>status</code> column.</li>
+<code>hmrc_patent_box()</code> keeps the latest projected year and adds a <code>status</code> column.</li>
 <li>
-<code><a href="../reference/hmrc_creative_industries.html">hmrc_creative_industries()</a></code> now returns <code>productions</code> for high-end TV, animation and children’s TV, which label the column “Number of programmes”.</li>
+<code>hmrc_creative_industries()</code> now returns <code>productions</code> for high-end TV, animation and children’s TV, which label the column “Number of programmes”.</li>
 <li>
-<code><a href="../reference/hmrc_creative_industries.html">hmrc_creative_industries()</a></code>: the September 2026 edition splits the film, high-end TV, animation, children’s TV and video games tables into the legacy tax relief and the expenditure credits that replace it (AVEC, the Independent Film Tax Credit and VGEC). The function now returns HMRC’s “total” columns for those sectors. Without this it would have returned the legacy relief alone (GBP 131m for film in 2024-25 against a total of GBP 702m).</li>
-<li>Monthly fetchers (<code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code>, <code><a href="../reference/hmrc_vat.html">hmrc_vat()</a></code>, <code><a href="../reference/hmrc_fuel_duties.html">hmrc_fuel_duties()</a></code>, <code><a href="../reference/hmrc_tobacco_duties.html">hmrc_tobacco_duties()</a></code>, <code><a href="../reference/hmrc_property_transactions.html">hmrc_property_transactions()</a></code>) returned no rows in sessions with a non-English time locale (for example French or German), because month names were parsed with the locale. Month names are now matched in English whatever the locale.</li>
+<code>hmrc_creative_industries()</code>: the September 2026 edition splits the film, high-end TV, animation, children’s TV and video games tables into the legacy tax relief and the expenditure credits that replace it (AVEC, the Independent Film Tax Credit and VGEC). The function now returns HMRC’s “total” columns for those sectors. Without this it would have returned the legacy relief alone (GBP 131m for film in 2024-25 against a total of GBP 702m).</li>
+<li>Monthly fetchers (<code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code>, <code>hmrc_vat()</code>, <code>hmrc_fuel_duties()</code>, <code>hmrc_tobacco_duties()</code>, <code><a href="../reference/hmrc_property_transactions.html">hmrc_property_transactions()</a></code>) returned no rows in sessions with a non-English time locale (for example French or German), because month names were parsed with the locale. Month names are now matched in English whatever the locale.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="fixes-for-upstream-changes-0-4-1">Fixes for upstream changes<a class="anchor" aria-label="anchor" href="#fixes-for-upstream-changes-0-4-1"></a></h3>
 <ul><li>
-<code><a href="../reference/hmrc_fuel_duties.html">hmrc_fuel_duties()</a></code> failed because HMRC retitled the monthly table. Columns are now matched by header, so petrol and diesel come from HMRC’s own totals rather than a positional sum.</li>
+<code>hmrc_fuel_duties()</code> failed because HMRC retitled the monthly table. Columns are now matched by header, so petrol and diesel come from HMRC’s own totals rather than a positional sum.</li>
 <li>
-<code><a href="../reference/hmrc_inheritance_tax.html">hmrc_inheritance_tax()</a></code> failed because HMRC renamed the file to <code>table_12_1_final.ods</code>.</li>
+<code>hmrc_inheritance_tax()</code> failed because HMRC renamed the file to <code>table_12_1_final.ods</code>.</li>
 <li>Every parser now locates tables by their labels and columns by their header text instead of fixed rows and positions, and fails with a classed <code>hmrc_error_schema</code> error naming the missing column when HMRC changes a layout.</li>
 <li>
-<code><a href="../reference/hmrc_rd_credits.html">hmrc_rd_credits()</a></code> reads the September 2026 edition, the first to cover the merged scheme and Enhanced R&amp;D Intensive Support (ERIS). HMRC renamed the RDEC total to “RDEC &amp; Merged RDEC Total” and cut the tables back to start in 2016-17 (previously 2000-01). <code>rdec</code> now includes merged-scheme claims and <code>sme</code> includes ERIS, as HMRC reports them, and the <code>description</code> labels say so. The merged scheme and ERIS are not yet returned as separate schemes.</li>
+<code>hmrc_rd_credits()</code> reads the September 2026 edition, the first to cover the merged scheme and Enhanced R&amp;D Intensive Support (ERIS). HMRC renamed the RDEC total to “RDEC &amp; Merged RDEC Total” and cut the tables back to start in 2016-17 (previously 2000-01). <code>rdec</code> now includes merged-scheme claims and <code>sme</code> includes ERIS, as HMRC reports them, and the <code>description</code> labels say so. The merged scheme and ERIS are not yet returned as separate schemes.</li>
 <li>
 <code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code>: HMRC relabelled “Electricity Generators Levy” as “Electricity Generator Levy” in the September 2026 bulletin. The series keeps its <code>electricity_generators_levy</code> identifier.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="additions-0-4-1">Additions<a class="anchor" aria-label="anchor" href="#additions-0-4-1"></a></h3>
 <ul><li>
-<code><a href="../reference/hmrc_fuel_duties.html">hmrc_fuel_duties()</a></code>, <code><a href="../reference/hmrc_tobacco_duties.html">hmrc_tobacco_duties()</a></code> and <code><a href="../reference/hmrc_property_transactions.html">hmrc_property_transactions()</a></code> gain a logical <code>provisional</code> column.</li>
+<code>hmrc_fuel_duties()</code>, <code>hmrc_tobacco_duties()</code> and <code><a href="../reference/hmrc_property_transactions.html">hmrc_property_transactions()</a></code> gain a logical <code>provisional</code> column.</li>
 <li>
-<code><a href="../reference/hmrc_rd_credits.html">hmrc_rd_credits()</a></code> and <code><a href="../reference/hmrc_capital_gains.html">hmrc_capital_gains()</a></code> gain a <code>status</code> column.</li>
+<code>hmrc_rd_credits()</code> and <code>hmrc_capital_gains()</code> gain a <code>status</code> column.</li>
 <li>
 <code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code> returns <code>total_paid_over</code>. New series HMRC adds to the bulletin (Vaping Products Duty is due from October 2026) are returned under a snake_case <code>tax_head</code> with a one-off message instead of being dropped.</li>
 <li>
-<code><a href="../reference/hmrc_meta.html">hmrc_meta()</a></code> now records <code>published_at</code>, the GOV.UK publication time of the edition the data came from.</li>
+<code>hmrc_meta()</code> now records <code>published_at</code>, the GOV.UK publication time of the edition the data came from.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="internals-0-4-1">Internals<a class="anchor" aria-label="anchor" href="#internals-0-4-1"></a></h3>
@@ -148,14 +206,14 @@
 <div class="section level3">
 <h3 id="new-data-fetchers-phase-of-the-v100-roadmap-partial-0-4-0">New data fetchers (Phase 2 of the v1.0.0 roadmap, partial)<a class="anchor" aria-label="anchor" href="#new-data-fetchers-phase-of-the-v100-roadmap-partial-0-4-0"></a></h3>
 <ul><li>
-<code><a href="../reference/hmrc_capital_gains.html">hmrc_capital_gains()</a></code>: Table 1 of the Capital Gains Tax statistics: estimated number of CGT taxpayers, gains, and tax liabilities by year of disposal, in tidy long format (<code>tax_year</code>, <code>measure</code>, <code>value</code>). Series begins 1987-88; published annually each summer.</li>
+<code>hmrc_capital_gains()</code>: Table 1 of the Capital Gains Tax statistics: estimated number of CGT taxpayers, gains, and tax liabilities by year of disposal, in tidy long format (<code>tax_year</code>, <code>measure</code>, <code>value</code>). Series begins 1987-88; published annually each summer.</li>
 <li>
-<code><a href="../reference/hmrc_inheritance_tax.html">hmrc_inheritance_tax()</a></code>: Table 12.1a of the Inheritance Tax Liabilities Statistics: numbers of estates, tax due, average tax, and average effective tax rate by net-estate band, for the latest year of death. Annual cross-section (~3-year publication lag).</li>
+<code>hmrc_inheritance_tax()</code>: Table 12.1a of the Inheritance Tax Liabilities Statistics: numbers of estates, tax due, average tax, and average effective tax rate by net-estate band, for the latest year of death. Annual cross-section (~3-year publication lag).</li>
 <li>
-<code><a href="../reference/hmrc_patent_box.html">hmrc_patent_box()</a></code>: Table 1 of the Patent Box reliefs statistics: annual companies electing into the regime and total relief claimed. Series begins 2013-14; published annually in September.</li>
+<code>hmrc_patent_box()</code>: Table 1 of the Patent Box reliefs statistics: annual companies electing into the regime and total relief claimed. Series begins 2013-14; published annually in September.</li>
 <li>
-<code><a href="../reference/hmrc_creative_industries.html">hmrc_creative_industries()</a></code>: Table 1 of the Creative Industries statistics for all eight sector reliefs (Film, High-end TV, Animation, Children’s TV, Video Games, Theatre, Orchestra, Museums and Galleries). Annual time series back to the relief introduction date for each sector.</li>
-</ul><p>The catalogue (<code>catalogue</code> data, <code><a href="../reference/hmrc_search.html">hmrc_search()</a></code>, <code><a href="../reference/hmrc_publications.html">hmrc_publications()</a></code>) now reflects 14 implemented datasets (out of 23 known publications).</p>
+<code>hmrc_creative_industries()</code>: Table 1 of the Creative Industries statistics for all eight sector reliefs (Film, High-end TV, Animation, Children’s TV, Video Games, Theatre, Orchestra, Museums and Galleries). Annual time series back to the relief introduction date for each sector.</li>
+</ul><p>The catalogue (<code>catalogue</code> data, <code>hmrc_search()</code>, <code>hmrc_publications()</code>) now reflects 14 implemented datasets (out of 23 known publications).</p>
 </div>
 <div class="section level3">
 <h3 id="architecture-refresh-phase-of-the-v100-roadmap-0-4-0">Architecture refresh (Phase 1 of the v1.0.0 roadmap)<a class="anchor" aria-label="anchor" href="#architecture-refresh-phase-of-the-v100-roadmap-0-4-0"></a></h3>
@@ -164,7 +222,7 @@
 <h4 id="new-hmrc_tbl-s3-class-with-provenance-metadata-0-4-0">New: <code>hmrc_tbl</code> S3 class with provenance metadata<a class="anchor" aria-label="anchor" href="#new-hmrc_tbl-s3-class-with-provenance-metadata-0-4-0"></a></h4>
 <ul><li>All <code>hmrc_*</code> data fetchers now return an <code>hmrc_tbl</code> (a subclass of <code>data.frame</code>) with a <code>"hmrc_meta"</code> attribute containing the source URL, attachment URL, fetch time, vintage, cell methods (cash / accruals / liabilities / counts), frequency, and package version.</li>
 <li>New generic <code>print.hmrc_tbl()</code> shows a 2-line provenance header followed by the data, e.g. <code>Source:</code>, <code>Fetched: ... | Vintage: latest | Cells: cash | Freq: monthly | 1,234 rows x 4 cols</code>.</li>
-<li>New helper <code><a href="../reference/hmrc_meta.html">hmrc_meta()</a></code> extracts the metadata list for citation, audit trails, and reproducibility.</li>
+<li>New helper <code>hmrc_meta()</code> extracts the metadata list for citation, audit trails, and reproducibility.</li>
 <li>
 <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> strips the class and metadata cleanly for downstream tidyverse use; subsetting via <code>[</code> preserves the class and provenance.</li>
 </ul></div>
@@ -176,7 +234,7 @@
 </ul></div>
 <div class="section level4">
 <h4 id="new-cache-inspection-0-4-0">New: cache inspection<a class="anchor" aria-label="anchor" href="#new-cache-inspection-0-4-0"></a></h4>
-<ul><li>New <code><a href="../reference/hmrc_cache_info.html">hmrc_cache_info()</a></code> returns a tidy table of cached files with size, modified time, and age in days. The cache directory is attached as the <code>"cache_dir"</code> attribute.</li>
+<ul><li>New <code>hmrc_cache_info()</code> returns a tidy table of cached files with size, modified time, and age in days. The cache directory is attached as the <code>"cache_dir"</code> attribute.</li>
 </ul></div>
 <div class="section level4">
 <h4 id="renamed-get_---hmrc_-0-4-0">Renamed: <code>get_*</code> -&gt; <code>hmrc_*</code>
@@ -184,31 +242,31 @@
 <p>All exported data functions adopt the <code>hmrc_*</code> prefix to match sibling packages and improve discoverability:</p>
 <table class="table"><thead><tr><th>Before</th>
 <th>After</th>
-</tr></thead><tbody><tr><td><code><a href="../reference/deprecated.html">get_tax_receipts()</a></code></td>
+</tr></thead><tbody><tr><td><code>get_tax_receipts()</code></td>
 <td><code><a href="../reference/hmrc_tax_receipts.html">hmrc_tax_receipts()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_vat()</a></code></td>
-<td><code><a href="../reference/hmrc_vat.html">hmrc_vat()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_fuel_duties()</a></code></td>
-<td><code><a href="../reference/hmrc_fuel_duties.html">hmrc_fuel_duties()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_tobacco_duties()</a></code></td>
-<td><code><a href="../reference/hmrc_tobacco_duties.html">hmrc_tobacco_duties()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_corporation_tax()</a></code></td>
-<td><code><a href="../reference/hmrc_corporation_tax.html">hmrc_corporation_tax()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_stamp_duty()</a></code></td>
-<td><code><a href="../reference/hmrc_stamp_duty.html">hmrc_stamp_duty()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_property_transactions()</a></code></td>
+</tr><tr><td><code>get_vat()</code></td>
+<td><code>hmrc_vat()</code></td>
+</tr><tr><td><code>get_fuel_duties()</code></td>
+<td><code>hmrc_fuel_duties()</code></td>
+</tr><tr><td><code>get_tobacco_duties()</code></td>
+<td><code>hmrc_tobacco_duties()</code></td>
+</tr><tr><td><code>get_corporation_tax()</code></td>
+<td><code>hmrc_corporation_tax()</code></td>
+</tr><tr><td><code>get_stamp_duty()</code></td>
+<td><code>hmrc_stamp_duty()</code></td>
+</tr><tr><td><code>get_property_transactions()</code></td>
 <td><code><a href="../reference/hmrc_property_transactions.html">hmrc_property_transactions()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_income_tax_stats()</a></code></td>
+</tr><tr><td><code>get_income_tax_stats()</code></td>
 <td><code><a href="../reference/hmrc_income_tax_stats.html">hmrc_income_tax_stats()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_rd_credits()</a></code></td>
-<td><code><a href="../reference/hmrc_rd_credits.html">hmrc_rd_credits()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">get_tax_gap()</a></code></td>
+</tr><tr><td><code>get_rd_credits()</code></td>
+<td><code>hmrc_rd_credits()</code></td>
+</tr><tr><td><code>get_tax_gap()</code></td>
 <td><code><a href="../reference/hmrc_tax_gap.html">hmrc_tax_gap()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">list_tax_heads()</a></code></td>
+</tr><tr><td><code>list_tax_heads()</code></td>
 <td><code><a href="../reference/hmrc_list_tax_heads.html">hmrc_list_tax_heads()</a></code></td>
-</tr><tr><td><code><a href="../reference/deprecated.html">clear_cache()</a></code></td>
+</tr><tr><td><code>clear_cache()</code></td>
 <td><code><a href="../reference/hmrc_clear_cache.html">hmrc_clear_cache()</a></code></td>
-</tr></tbody></table><p>The old <code>get_*</code> and <code><a href="../reference/deprecated.html">clear_cache()</a></code> / <code><a href="../reference/deprecated.html">list_tax_heads()</a></code> names continue to work but emit a one-time-per-session deprecation warning via <code><a href="https://lifecycle.r-lib.org/reference/deprecate_soft.html" class="external-link">lifecycle::deprecate_warn()</a></code>. They will be removed in v0.6.0.</p>
+</tr></tbody></table><p>The old <code>get_*</code> and <code>clear_cache()</code> / <code>list_tax_heads()</code> names continue to work but emit a one-time-per-session deprecation warning via <code><a href="https://lifecycle.r-lib.org/reference/deprecate_soft.html" class="external-link">lifecycle::deprecate_warn()</a></code>. They will be removed in v0.6.0.</p>
 </div>
 <div class="section level4">
 <h4 id="citation-infrastructure-0-4-0">Citation infrastructure<a class="anchor" aria-label="anchor" href="#citation-infrastructure-0-4-0"></a></h4>
@@ -226,7 +284,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.3" id="hmrc-033">hmrc 0.3.3<a class="anchor" aria-label="anchor" href="#hmrc-033"></a></h2>
 <ul><li>
-<code><a href="../reference/deprecated.html">get_corporation_tax()</a></code> now dynamically detects the latest publication year instead of using a hardcoded slug. This prevents the function from breaking when HMRC publishes a new annual edition.</li>
+<code>get_corporation_tax()</code> now dynamically detects the latest publication year instead of using a hardcoded slug. This prevents the function from breaking when HMRC publishes a new annual edition.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.2" id="hmrc-032">hmrc 0.3.2<a class="anchor" aria-label="anchor" href="#hmrc-032"></a></h2><p class="text-muted">CRAN release: 2026-03-17</p>
@@ -239,17 +297,17 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="hmrc-030">hmrc 0.3.0<a class="anchor" aria-label="anchor" href="#hmrc-030"></a></h2><p class="text-muted">CRAN release: 2026-03-12</p>
-<ul><li>Added <code><a href="../reference/deprecated.html">get_income_tax_stats()</a></code>: annual Income Tax liabilities by income range, including taxpayer counts, total income, tax liabilities, and average tax rates (Table 2.5).</li>
+<ul><li>Added <code>get_income_tax_stats()</code>: annual Income Tax liabilities by income range, including taxpayer counts, total income, tax liabilities, and average tax rates (Table 2.5).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="hmrc-020">hmrc 0.2.0<a class="anchor" aria-label="anchor" href="#hmrc-020"></a></h2>
-<ul><li>Added <code><a href="../reference/deprecated.html">get_vat()</a></code>: monthly VAT receipts by component (payments, repayments, import VAT, home VAT) from April 1973.</li>
-<li>Added <code><a href="../reference/deprecated.html">get_fuel_duties()</a></code>: monthly hydrocarbon oil duty receipts by fuel type (petrol, diesel, other) from January 1990.</li>
-<li>Added <code><a href="../reference/deprecated.html">get_tobacco_duties()</a></code>: monthly tobacco duty receipts by product (cigarettes, cigars, hand-rolling, other) from January 1991.</li>
-<li>Added <code><a href="../reference/deprecated.html">get_corporation_tax()</a></code>: annual Corporation Tax receipts by levy type (onshore, offshore, Bank Levy, Bank Surcharge, RPDT, EPL, EGL) from 2019-20.</li>
-<li>Added <code><a href="../reference/deprecated.html">get_stamp_duty()</a></code>: annual stamp duty receipts by type (SDLT, SDRT, stamp duty on documents) from 2003-04.</li>
-<li>Added <code><a href="../reference/deprecated.html">get_rd_credits()</a></code>: annual R&amp;D tax credit claims and cost by scheme (SME R&amp;D Relief and RDEC) from 2000-01.</li>
-<li>Added <code><a href="../reference/deprecated.html">get_tax_gap()</a></code>: cross-sectional tax gap estimates by tax type, taxpayer group, and behaviour component for the most recent year.</li>
+<ul><li>Added <code>get_vat()</code>: monthly VAT receipts by component (payments, repayments, import VAT, home VAT) from April 1973.</li>
+<li>Added <code>get_fuel_duties()</code>: monthly hydrocarbon oil duty receipts by fuel type (petrol, diesel, other) from January 1990.</li>
+<li>Added <code>get_tobacco_duties()</code>: monthly tobacco duty receipts by product (cigarettes, cigars, hand-rolling, other) from January 1991.</li>
+<li>Added <code>get_corporation_tax()</code>: annual Corporation Tax receipts by levy type (onshore, offshore, Bank Levy, Bank Surcharge, RPDT, EPL, EGL) from 2019-20.</li>
+<li>Added <code>get_stamp_duty()</code>: annual stamp duty receipts by type (SDLT, SDRT, stamp duty on documents) from 2003-04.</li>
+<li>Added <code>get_rd_credits()</code>: annual R&amp;D tax credit claims and cost by scheme (SME R&amp;D Relief and RDEC) from 2000-01.</li>
+<li>Added <code>get_tax_gap()</code>: cross-sectional tax gap estimates by tax type, taxpayer group, and behaviour component for the most recent year.</li>
 <li>Updated DESCRIPTION to reflect full package scope.</li>
 <li>Updated vignette to cover all functions.</li>
 </ul></div>
@@ -257,13 +315,13 @@
 <h2 class="pkg-version" data-toc-text="0.1.0" id="hmrc-010">hmrc 0.1.0<a class="anchor" aria-label="anchor" href="#hmrc-010"></a></h2>
 <ul><li>Initial release.</li>
 <li>
-<code><a href="../reference/deprecated.html">get_tax_receipts()</a></code>: monthly cash receipts for 41 tax heads, April 2016 to present.</li>
+<code>get_tax_receipts()</code>: monthly cash receipts for 41 tax heads, April 2016 to present.</li>
 <li>
-<code><a href="../reference/deprecated.html">list_tax_heads()</a></code>: catalogue of available tax head identifiers.</li>
+<code>list_tax_heads()</code>: catalogue of available tax head identifiers.</li>
 <li>
-<code><a href="../reference/deprecated.html">get_property_transactions()</a></code>: monthly residential and non-residential property transaction counts by UK nation, April 2005 to present.</li>
+<code>get_property_transactions()</code>: monthly residential and non-residential property transaction counts by UK nation, April 2005 to present.</li>
 <li>
-<code><a href="../reference/deprecated.html">clear_cache()</a></code>: delete locally cached HMRC files.</li>
+<code>clear_cache()</code>: delete locally cached HMRC files.</li>
 </ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

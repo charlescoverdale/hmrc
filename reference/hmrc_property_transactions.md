@@ -1,17 +1,15 @@
-# Download monthly UK property transaction counts
+# Monthly property sales in the UK
 
-Downloads and tidies the HMRC Monthly Property Transactions bulletin,
-which counts residential and non-residential property transactions (SDLT
-returns, LBTT in Scotland, LTT in Wales) for England, Scotland, Wales,
-Northern Ireland, and the UK total. Data runs from April 2005 to the
-most recent completed month. Transactions of GBP 40,000 or more are
-counted, in the month they were completed.
+The number of property transactions completed each month, residential
+and non-residential, for the UK and each nation since April 2005. HMRC
+counts the tax returns that buyers send: Stamp Duty Land Tax in England
+and Northern Ireland, and its counterparts in Scotland and Wales.
 
 ## Usage
 
 ``` r
 hmrc_property_transactions(
-  type = c("all", "residential", "non_residential"),
+  type = "all",
   nation = NULL,
   start = NULL,
   end = NULL,
@@ -22,61 +20,83 @@ hmrc_property_transactions(
 
 ## Source
 
-<https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above>
+HMRC, [monthly property transactions completed in the UK with value of
+GBP 40,000 or
+above](https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above).
+Open Government Licence v3.0.
 
 ## Arguments
 
 - type:
 
-  Character. One of `"all"` (default), `"residential"`, or
-  `"non_residential"`.
+  `"all"` for both types, `"residential"` or `"non_residential"`.
 
 - nation:
 
-  Character vector or `NULL` (default = all nations). Valid values:
-  `"uk"`, `"england"`, `"scotland"`, `"wales"`, `"northern_ireland"`.
+  One or more of `"uk"`, `"england"`, `"scotland"`, `"wales"` and
+  `"northern_ireland"`, or `NULL` for all of them.
 
-- start:
+- start, end:
 
-  Character `"YYYY-MM"` or a `Date` object.
-
-- end:
-
-  Character `"YYYY-MM"` or a `Date` object.
+  First and last month: text like `"2024-04"`, or a `Date`. `NULL` means
+  the start or end of the table.
 
 - cache:
 
-  Logical. Use cached file if available (default `TRUE`).
+  `TRUE` uses the saved file if HMRC has not published a newer one.
+  `FALSE` downloads it again. See
+  [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md).
 
 - adjusted:
 
-  Logical. If `TRUE`, return the seasonally adjusted figures, which are
-  HMRC's headline ones. HMRC publishes them for the UK only. The
-  default, `FALSE`, returns unadjusted figures for the UK and each
-  nation: these rise and fall with the time of year, so compare a month
-  with the same month a year earlier.
+  `TRUE` for the seasonally adjusted figures for the UK.
 
 ## Value
 
-An `hmrc_tbl` with columns `date`, `nation`, `type`, `transactions`, and
-`provisional` (logical, `TRUE` for months HMRC flags as provisional).
+A data frame with one row for each month, nation and type:
 
-## See also
+- date:
 
-Other data fetchers:
-[`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md),
-[`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.md),
-[`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md),
-[`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md),
-[`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.md),
-[`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md),
-[`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md),
-[`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md),
-[`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.md),
-[`hmrc_tax_gap()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_gap.md),
-[`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md),
-[`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md),
-[`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md)
+  First day of the month (`Date`)
+
+- nation:
+
+  As in the `nation` argument
+
+- type:
+
+  `"residential"` or `"non_residential"`
+
+- transactions:
+
+  Number of transactions
+
+- provisional:
+
+  `TRUE` if HMRC marks the month as provisional
+
+`attr(x, "source")` holds the address of the file and the date HMRC
+published it.
+
+## Details
+
+Sales of GBP 40,000 or more are counted, in the month they were
+completed. HMRC says that is on average two to four months after an
+offer is made. Numbers are rounded to the nearest 10.
+
+**Provisional months.** The latest month is an estimate, made before all
+returns are in, and HMRC says figures settle after about three months.
+`provisional` marks the months that HMRC marks.
+
+**Seasonal adjustment.** Sales rise in summer and fall in winter. By
+default the figures are not adjusted for this, so compare a month with
+the same month a year before. `adjusted = TRUE` gives HMRC's headline
+figures, which are adjusted. HMRC publishes those for the UK only.
+
+**Comparisons over time.** Since 1 March 2019 buyers in England and
+Northern Ireland have had 14 days to send the return, not 30. HMRC says
+that their figures from before and after that date are not directly
+comparable.
 
 ## Examples
 
@@ -84,30 +104,19 @@ Other data fetchers:
 # \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  mpt <- hmrc_property_transactions(type = "residential", nation = "england",
-                                    start = "2025-01")
-  head(mpt)
+  x <- hmrc_property_transactions("residential", nation = "scotland", start = "2025-01")
+  head(x)
 })
-#> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [1.1s]
-#> 
-#> ℹ Downloading data file
-#> ✔ Downloading data file [103ms]
-#> 
-#> ℹ Parsing data
-#> ✔ Parsing data [122ms]
-#> 
-#> # Monthly UK property transactions
-#> # Source: https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above
-#> # Fetched 2026-12-27 07:29:28 UTC | Vintage: latest | Cells: counts | Freq: monthly | 6 rows x 5 cols
-#> 
-#>         date  nation        type transactions provisional
-#> 1 2025-01-01 england residential        70030       FALSE
-#> 2 2025-02-01 england residential        79240       FALSE
-#> 3 2025-03-01 england residential       149940       FALSE
-#> 4 2025-04-01 england residential        44140       FALSE
-#> 5 2025-05-01 england residential        66730       FALSE
-#> 6 2025-06-01 england residential        80600       FALSE
+#> Downloading MPT_Tab_Nov_26.ods from GOV.UK.
+#> # Monthly property transactions completed in the UK, published 2026-11-27
+#> # https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above
+#>         date   nation        type transactions provisional
+#> 1 2025-01-01 scotland residential         7030       FALSE
+#> 2 2025-02-01 scotland residential         6260       FALSE
+#> 3 2025-03-01 scotland residential         7820       FALSE
+#> 4 2025-04-01 scotland residential         7780       FALSE
+#> 5 2025-05-01 scotland residential         9150       FALSE
+#> 6 2025-06-01 scotland residential         9790       FALSE
 options(op)
 # }
 ```

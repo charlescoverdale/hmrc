@@ -1,10 +1,8 @@
-# Download HMRC tax gap estimates
+# The tax gap
 
-Downloads and tidies the HMRC Measuring Tax Gaps tables: estimates of
-the difference between the tax that should in theory be paid and the tax
-actually collected, by tax, taxpayer type and component. Since the 2026
-edition HMRC publishes a consistent time series from 2005-06, and every
-edition revises earlier years. Published annually in June.
+HMRC's estimates of the difference between the tax that should be paid
+and the tax that is, for each tax year since 2005-06, by tax and type of
+taxpayer. A new edition comes out each June.
 
 ## Usage
 
@@ -14,86 +12,76 @@ hmrc_tax_gap(tax = NULL, tax_year = NULL, cache = TRUE)
 
 ## Source
 
-<https://www.gov.uk/government/statistics/measuring-tax-gaps>
+HMRC, [Measuring tax gaps
+tables](https://www.gov.uk/government/statistics/measuring-tax-gaps-tables),
+Tables 1.1 and 1.2 in the 2026 edition. Open Government Licence v3.0.
 
 ## Arguments
 
 - tax:
 
-  Character vector or `NULL` (default = all taxes). Filter on the `tax`
-  column: `"VAT"`, `"Excise duty"`,
+  One or more of `"VAT"`, `"Excise duty"`,
   `"Income Tax, NICs, Capital Gains Tax"`, `"Corporation Tax"`,
-  `"Other taxes"`, `"Total tax gap"`.
+  `"Other taxes"` and `"Total tax gap"`, or `NULL` for all of them.
 
 - tax_year:
 
-  Character vector, `"latest"`, or `NULL` (default = all years). Filter
-  to specific tax years, e.g. `"2024-25"`.
+  One or more tax years, such as `"2024-25"`, or `"latest"`, or `NULL`
+  for all of them.
 
 - cache:
 
-  Logical. Use cached file if available (default `TRUE`).
+  `TRUE` uses the saved file if HMRC has not published a newer one.
+  `FALSE` downloads it again. See
+  [`hmrc_clear_cache()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_clear_cache.md).
 
 ## Value
 
-An `hmrc_tbl` with columns:
+A data frame with one row for each component and tax year:
 
 - tax_year:
 
-  Character. Tax year, e.g. `"2024-25"`.
+  Such as `"2024-25"`, April to April
 
 - tax:
 
-  Character. Tax group, e.g. `"VAT"`, `"Corporation Tax"`.
+  Group of taxes, as in the `tax` argument
 
 - type:
 
-  Character. Sub-group, e.g. `"Self Assessment"`, `"Tobacco duty"`, or
-  the group total.
+  Part of the group, such as `"Self Assessment"` or `"Tobacco duty"`
 
 - component:
 
-  Character. Taxpayer group or duty, e.g. `"Small businesses"`,
-  `"Cigarette duty"`.
+  Type of taxpayer or duty, such as `"Small businesses"` or
+  `"Cigarette duty"`
 
 - gap_pct:
 
-  Numeric. Tax gap as a per cent of theoretical liabilities (Table 1.1).
+  The gap as a per cent of the tax that should be paid
 
 - gap_gbp_bn:
 
-  Numeric. Tax gap in GBP billion (Table 1.2).
+  The gap in GBP billion, not adjusted for inflation
+
+`attr(x, "source")` holds the address of the file and the date HMRC
+published it.
 
 ## Details
 
-Rows that appear only in the GBP table (avoidance and hidden economy
-components) have `gap_pct` of `NA`. Estimates HMRC shows as `<0.1`
-(below GBP 0.05bn) are returned as `NA`. Each June edition revises the
-whole series, so results change between editions;
-[`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md)
-records the edition's publication date. HMRC says about two thirds of
-the tax gap in 2023-24 and 2024-25 is projected, not measured.
+**These are estimates, and they change.** Each edition revises the whole
+series, so do not compare figures from two editions. HMRC says about two
+thirds of the gap in 2023-24 and 2024-25 is projected, and that the
+Corporation Tax gap for small businesses may be too low before 2019-20,
+so that it may not be comparable with later years.
 
-Totals and subtotals are rows too, with a `component` that starts with
-"Total". Leave them out before adding up or ranking components, but keep
-VAT, which has a total only.
+**Totals are rows too.** Their `component` starts with "Total". Leave
+them out before you add up or rank components, but keep VAT, which has a
+total only.
 
-## See also
-
-Other data fetchers:
-[`hmrc_capital_gains()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_capital_gains.md),
-[`hmrc_corporation_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_corporation_tax.md),
-[`hmrc_creative_industries()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_creative_industries.md),
-[`hmrc_fuel_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_fuel_duties.md),
-[`hmrc_income_tax_stats()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_income_tax_stats.md),
-[`hmrc_inheritance_tax()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_inheritance_tax.md),
-[`hmrc_patent_box()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_patent_box.md),
-[`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md),
-[`hmrc_rd_credits()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_rd_credits.md),
-[`hmrc_stamp_duty()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_stamp_duty.md),
-[`hmrc_tax_receipts()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tax_receipts.md),
-[`hmrc_tobacco_duties()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_tobacco_duties.md),
-[`hmrc_vat()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_vat.md)
+**Missing values.** `gap_pct` is `NA` for avoidance and the hidden
+economy, which HMRC gives in pounds only. `gap_gbp_bn` is `NA` where
+HMRC writes `<0.1`.
 
 ## Examples
 
@@ -101,22 +89,12 @@ Other data fetchers:
 # \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 try({
-  gap <- hmrc_tax_gap(tax = "Total tax gap")
-  tail(gap)
+  x <- hmrc_tax_gap("Total tax gap")
+  tail(x)
 })
-#> ℹ Resolving download URL from GOV.UK Content API
-#> ✔ Resolving download URL from GOV.UK Content API [1.1s]
-#> 
-#> ℹ Downloading data file
-#> ✔ Downloading data file [240ms]
-#> 
-#> ℹ Parsing data
-#> ✔ Parsing data [126ms]
-#> 
-#> # Measuring Tax Gaps
-#> # Source: https://www.gov.uk/government/statistics/measuring-tax-gaps-tables
-#> # Fetched 2026-12-27 07:29:34 UTC | Vintage: latest | Cells: estimates | Freq: annual | 6 rows x 6 cols
-#> 
+#> Downloading Measuring_tax_gap_online_tables_2026.xlsx from GOV.UK.
+#> # Measuring tax gaps tables, published 2026-06-23
+#> # https://www.gov.uk/government/statistics/measuring-tax-gaps-tables
 #>    tax_year           tax          type     component gap_pct gap_gbp_bn
 #> 15  2019-20 Total tax gap Total tax gap Total tax gap     6.0       40.1
 #> 16  2020-21 Total tax gap Total tax gap Total tax gap     5.7       36.9

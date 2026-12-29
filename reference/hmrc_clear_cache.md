@@ -1,8 +1,8 @@
-# Clear the local HMRC data cache
+# Delete saved files
 
-Deletes locally cached data files downloaded by the package. By default
-all cached files are removed; pass `max_age_days` to remove only files
-older than that.
+The files that this package downloads are saved in
+`tools::R_user_dir("hmrc", "cache")`, so that each edition is downloaded
+only once. This deletes them.
 
 ## Usage
 
@@ -14,37 +14,25 @@ hmrc_clear_cache(max_age_days = NULL)
 
 - max_age_days:
 
-  Numeric or `NULL`. If `NULL` (default), every cached file is removed.
-  If a number, only files modified more than that many days ago are
-  removed.
+  Delete only files saved more than this many days ago. `NULL` deletes
+  them all.
 
 ## Value
 
-Invisibly returns the number of files deleted.
+The number of files deleted, invisibly.
 
 ## Details
 
-In a folder set with `options(hmrc.cache_dir = )`, only files that hmrc
-downloaded are deleted. Anything else there is left alone.
-
-## See also
-
-Other infrastructure:
-[`hmrc_cache_info()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_cache_info.md),
-[`hmrc_list_tax_heads()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_list_tax_heads.md),
-[`hmrc_meta()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_meta.md),
-[`hmrc_publications()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_publications.md),
-[`hmrc_search()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_search.md)
+To save files elsewhere, use `options(hmrc.cache_dir = "path")`. In that
+folder only files that this package saved are deleted.
 
 ## Examples
 
 ``` r
-# \donttest{
 op <- options(hmrc.cache_dir = file.path(tempdir(), "hmrc"))
 hmrc_clear_cache(max_age_days = 30)
-#> No files older than 30 days found.
+#> Deleted 0 saved files.
 hmrc_clear_cache()
-#> Deleted 1 cached file.
+#> Deleted 0 saved files.
 options(op)
-# }
 ```

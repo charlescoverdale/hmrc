@@ -136,7 +136,11 @@ January is the biggest month for Income Tax, with 16 per cent of the
 year’s receipts, because Self Assessment is due on the 31st. For Capital
 Gains Tax it is nearly everything: 90 per cent arrives in January and
 February. So compare a month with the same month a year before, not with
-the month before it.
+the month before it. Take care from April 2026: HMRC changed the timing
+of its figures for Income Tax, National Insurance and VAT then, and
+[advises
+caution](https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk)
+when comparing them with earlier years.
 
 ### 3. Who pays Income Tax?
 
@@ -175,8 +179,9 @@ and `estimate` marks them.
 ``` r
 gap <- hmrc_tax_gap(tax_year = "latest")
 
-# Leave out totals and subtotals, but keep VAT, which has a total only
-parts <- gap[!grepl("^Total", gap$component) | gap$tax == "VAT", ]
+# Leave out totals and subtotals, but keep the two that have no parts
+parts <- gap[!grepl("^Total", gap$component) |
+               gap$component %in% c("Total VAT", "Total avoidance"), ]
 head(parts[order(-parts$gap_gbp_bn), c("tax", "component", "gap_pct", "gap_gbp_bn")], 5)
 #>                                    tax              component gap_pct gap_gbp_bn
 #> 23                     Corporation Tax       Small businesses    44.6       17.3
@@ -256,7 +261,9 @@ response to an earlier tax holiday.
   until the summer after it ends. The latest three months of property
   sales are marked `provisional`. A new tax gap edition revises every
   year
-- **Older receipts** are in earlier editions, in the [National
+- **Older receipts.** HMRC’s file has totals by tax year from 2006-07,
+  on the sheet “Receipts_Annually”. Older months are in earlier
+  editions, in the [National
   Archives](https://webarchive.nationalarchives.gov.uk/)
 - **Where a figure came from.** `attr(x, "source")` gives the address of
   the file and the date HMRC published it
@@ -297,7 +304,7 @@ response to an earlier tax holiday.
 
 | Package | What it adds |
 |----|----|
-| [obr](https://github.com/charlescoverdale/obr) | Forecasts of the same taxes, from the Office for Budget Responsibility |
+| [obr](https://github.com/charlescoverdale/obr) | Forecasts of the same taxes, from the Office for Budget Responsibility, counted when the tax is due and not when it is paid |
 | [ukhousing](https://github.com/charlescoverdale/ukhousing) | House prices, single sales and rents |
 | [ons](https://github.com/charlescoverdale/ons) | GDP, prices and earnings from the Office for National Statistics |
 | [boe](https://github.com/charlescoverdale/boe) | Interest rates, mortgages and exchange rates from the Bank of England |

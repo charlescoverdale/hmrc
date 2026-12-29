@@ -11,7 +11,9 @@
 #' later years.
 #'
 #' **Totals are rows too.** Their `component` starts with "Total". Leave them out
-#' before you add up or rank components, but keep VAT, which has a total only.
+#' before you add up or rank components, but keep `"Total VAT"` and
+#' `"Total avoidance"`: HMRC gives no parts for these two. The rest then adds up to
+#' `"Total tax gap"`, to within GBP 0.3bn of rounding.
 #'
 #' **Missing values.** `gap_pct` is `NA` for avoidance and the hidden economy, which
 #' HMRC gives in pounds only. `gap_gbp_bn` is `NA` where HMRC writes `<0.1`.

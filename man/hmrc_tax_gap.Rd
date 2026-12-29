@@ -49,7 +49,9 @@ businesses may be too low before 2019-20, so that it may not be comparable with
 later years.
 
 \strong{Totals are rows too.} Their \code{component} starts with "Total". Leave them out
-before you add up or rank components, but keep VAT, which has a total only.
+before you add up or rank components, but keep \code{"Total VAT"} and
+\code{"Total avoidance"}: HMRC gives no parts for these two. The rest then adds up to
+\code{"Total tax gap"}, to within GBP 0.3bn of rounding.
 
 \strong{Missing values.} \code{gap_pct} is \code{NA} for avoidance and the hidden economy, which
 HMRC gives in pounds only. \code{gap_gbp_bn} is \code{NA} where HMRC writes \verb{<0.1}.

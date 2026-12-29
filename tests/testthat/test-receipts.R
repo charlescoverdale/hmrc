@@ -106,6 +106,13 @@ test_that("arguments that make no sense stop at once", {
 test_that("months outside the table give no rows, the usual columns and a warning", {
   serve("receipts", fixture("receipts.ods"))
   expect_warning(x <- quiet(hmrc_tax_receipts("vat", end = "1999-01")), "2025-04 to 2026-11")
+  # Only part of the period is in the table
+  expect_warning(y <- quiet(hmrc_tax_receipts("vat", start = "2010-04", end = "2025-06")),
+                 "does not have all.*2025-04 to 2026-11")
+  expect_equal(nrow(y), 3)
+  expect_warning(y <- quiet(hmrc_tax_receipts("vat", start = "2026-04", end = "2027-03")), "does not have all")
+  expect_equal(nrow(y), 8)
+  expect_no_warning(quiet(hmrc_tax_receipts("vat", start = "2025-04", end = "2026-11")))
   full <- quiet(hmrc_tax_receipts("vat"))
   expect_equal(nrow(x), 0)
   expect_identical(lapply(x, class), lapply(full, class))

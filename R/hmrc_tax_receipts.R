@@ -12,7 +12,15 @@
 #'
 #' **Period.** The table covers about ten years, and its start moves. It was April
 #' 2016 in early 2026, and April 2017 by December 2026. Older editions are in the
-#' [National Archives](https://webarchive.nationalarchives.gov.uk/).
+#' [National Archives](https://webarchive.nationalarchives.gov.uk/). For totals by
+#' tax year from 2006-07, see the sheet "Receipts_Annually" in HMRC's file, whose
+#' address is in `attr(x, "source")`. You get a warning if you ask for months that
+#' the table does not have.
+#'
+#' **Forecasts.** The Office for Budget Responsibility forecasts receipts in the year
+#' the tax is due (accrued), so its figures for past years differ from these: GBP
+#' 117bn of VAT in 2020-21, against GBP 102bn here, as businesses could pay
+#' VAT late that year.
 #'
 #' **Do not add up the rows of a month.** `total_receipts` and `total_paid_over`
 #' are totals. `nics_employer`, `nics_employee` and `nics_self_employed` are parts

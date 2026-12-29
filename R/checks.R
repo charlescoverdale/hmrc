@@ -70,15 +70,20 @@ check_tax_years <- function(x, latest = FALSE) {
   years
 }
 
-# Keep the months asked for, and warn if the table has none of them
+# Keep the months asked for, and warn if the table does not have all of them
 filter_months <- function(x, months) {
   keep <- rep(TRUE, nrow(x))
   if (!is.null(months$start)) keep <- keep & x$date >= months$start
   if (!is.null(months$end)) keep <- keep & x$date <= months$end
+  span <- range(x$date)
+  short <- isTRUE(months$start < span[1L]) || isTRUE(months$end > span[2L])
+  span <- format(span, "%Y-%m")
   if (!any(keep)) {
-    span <- format(range(x$date), "%Y-%m")
     cli::cli_warn("There are no figures for those months. HMRC's table runs from {span[1]} to {span[2]}.",
                   call = NULL)
+  } else if (short) {
+    cli::cli_warn(c("HMRC's table does not have all of those months. It runs from {span[1]} to {span[2]}.",
+                    "i" = "A total of these figures is not for the whole period you asked for."), call = NULL)
   }
   x[keep, , drop = FALSE]
 }

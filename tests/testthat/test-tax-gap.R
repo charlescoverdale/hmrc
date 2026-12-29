@@ -27,6 +27,14 @@ test_that("the parts add up to the total in every year", {
   expect_equal(whole$tax_year[c(1, 20)], c("2005-06", "2024-25"))
 })
 
+test_that("the rule in the help for adding up the smallest parts gives the total", {
+  parts <- gap[!grepl("^Total", gap$component) | gap$component %in% c("Total VAT", "Total avoidance"), ]
+  whole <- gap[gap$component == "Total tax gap", ]
+  miss  <- tapply(parts$gap_gbp_bn, parts$tax_year, sum, na.rm = TRUE) - whole$gap_gbp_bn
+  expect_lte(max(abs(miss)), 0.301)
+  expect_lte(abs(mean(miss)), 0.05)
+})
+
 test_that("the two tables are found by title, and never swapped", {
   as_ods <- function(sheets) {
     out <- tempfile(fileext = ".ods")

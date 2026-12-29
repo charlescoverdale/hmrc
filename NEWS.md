@@ -1,5 +1,15 @@
 # hmrc (development version)
 
+## Adding up the tax gap, and months that are missing
+
+* The help and the README said how to add up the parts of the tax gap, and the rule left
+  out avoidance: GBP 0.2bn in 2024-25, and GBP 1.6bn in 2006-07. Keep `"Total avoidance"`
+  as well as `"Total VAT"`. The figures that `hmrc_tax_gap()` returns were right.
+* `hmrc_tax_receipts()` and `hmrc_property_transactions()` warn if the table lacks some
+  of the months you ask for. Before, eight years could come back as one without a word.
+* The help says that the Office for Budget Responsibility counts receipts when tax is due,
+  so the two do not match.
+
 ## Cut to six functions
 
 The package had 32 functions. It now reads four tables: monthly tax receipts,
@@ -76,7 +86,7 @@ No figure changes in the four tables that stay. These things do:
   pause that could last an hour.
 * `start` and `end` must each be one month, and `start` cannot be after `end`.
   `"2025-13"` gave a confusing error, and reversed dates gave an empty table. Months
-  that are not in the table give a warning.
+  that are not in the table give a warning, also if only some are missing.
 * `hmrc_tax_receipts()`: the help says that `nics_employer`, `nics_employee` and
   `nics_self_employed` do not add up to `nics_total`, which includes smaller classes.
   It also explains HMRC's `[X]` mark, and the two places where HMRC advises caution.

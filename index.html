@@ -137,7 +137,7 @@
 <span><span class="co">#&gt;   capital_gains_tax  1  1  1  1  1  1  1  1  1 78 12  2</span></span>
 <span><span class="co">#&gt;   income_tax         9  6  6 12  7  7  7  7  8 16  9  8</span></span>
 <span><span class="co">#&gt;   vat               11  8  6 11  7  5 11  8  6 12  9  6</span></span></code></pre></div>
-<p>January is the biggest month for Income Tax, with 16 per cent of the year’s receipts, because Self Assessment is due on the 31st. For Capital Gains Tax it is nearly everything: 90 per cent arrives in January and February. So compare a month with the same month a year before, not with the month before it.</p>
+<p>January is the biggest month for Income Tax, with 16 per cent of the year’s receipts, because Self Assessment is due on the 31st. For Capital Gains Tax it is nearly everything: 90 per cent arrives in January and February. So compare a month with the same month a year before, not with the month before it. Take care from April 2026: HMRC changed the timing of its figures for Income Tax, National Insurance and VAT then, and <a href="https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk" class="external-link">advises caution</a> when comparing them with earlier years.</p>
 </div>
 <div class="section level3">
 <h3 id="id_3-who-pays-income-tax">3. Who pays Income Tax?<a class="anchor" aria-label="anchor" href="#id_3-who-pays-income-tax"></a>
@@ -173,8 +173,9 @@
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gap</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/hmrc_tax_gap.html">hmrc_tax_gap</a></span><span class="op">(</span>tax_year <span class="op">=</span> <span class="st">"latest"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Leave out totals and subtotals, but keep VAT, which has a total only</span></span>
-<span><span class="va">parts</span> <span class="op">&lt;-</span> <span class="va">gap</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"^Total"</span>, <span class="va">gap</span><span class="op">$</span><span class="va">component</span><span class="op">)</span> <span class="op">|</span> <span class="va">gap</span><span class="op">$</span><span class="va">tax</span> <span class="op">==</span> <span class="st">"VAT"</span>, <span class="op">]</span></span>
+<span><span class="co"># Leave out totals and subtotals, but keep the two that have no parts</span></span>
+<span><span class="va">parts</span> <span class="op">&lt;-</span> <span class="va">gap</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"^Total"</span>, <span class="va">gap</span><span class="op">$</span><span class="va">component</span><span class="op">)</span> <span class="op">|</span></span>
+<span>               <span class="va">gap</span><span class="op">$</span><span class="va">component</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Total VAT"</span>, <span class="st">"Total avoidance"</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">parts</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">parts</span><span class="op">$</span><span class="va">gap_gbp_bn</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tax"</span>, <span class="st">"component"</span>, <span class="st">"gap_pct"</span>, <span class="st">"gap_gbp_bn"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                                    tax              component gap_pct gap_gbp_bn</span></span>
 <span><span class="co">#&gt; 23                     Corporation Tax       Small businesses    44.6       17.3</span></span>
@@ -293,7 +294,7 @@
 <li>
 <strong>Figures change.</strong> Receipts for the latest tax year are provisional until the summer after it ends. The latest three months of property sales are marked <code>provisional</code>. A new tax gap edition revises every year</li>
 <li>
-<strong>Older receipts</strong> are in earlier editions, in the <a href="https://webarchive.nationalarchives.gov.uk/" class="external-link">National Archives</a>
+<strong>Older receipts.</strong> HMRC’s file has totals by tax year from 2006-07, on the sheet “Receipts_Annually”. Older months are in earlier editions, in the <a href="https://webarchive.nationalarchives.gov.uk/" class="external-link">National Archives</a>
 </li>
 <li>
 <strong>Where a figure came from.</strong> <code>attr(x, "source")</code> gives the address of the file and the date HMRC published it</li>
@@ -329,7 +330,7 @@
 <tbody>
 <tr>
 <td><a href="https://github.com/charlescoverdale/obr" class="external-link">obr</a></td>
-<td>Forecasts of the same taxes, from the Office for Budget Responsibility</td>
+<td>Forecasts of the same taxes, from the Office for Budget Responsibility, counted when the tax is due and not when it is paid</td>
 </tr>
 <tr>
 <td><a href="https://github.com/charlescoverdale/ukhousing" class="external-link">ukhousing</a></td>

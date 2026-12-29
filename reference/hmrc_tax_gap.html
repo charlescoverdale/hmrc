@@ -107,7 +107,9 @@ gap in 2023-24 and 2024-25 is projected, and that the Corporation Tax gap for sm
 businesses may be too low before 2019-20, so that it may not be comparable with
 later years.</p>
 <p><strong>Totals are rows too.</strong> Their <code>component</code> starts with "Total". Leave them out
-before you add up or rank components, but keep VAT, which has a total only.</p>
+before you add up or rank components, but keep <code>"Total VAT"</code> and
+<code>"Total avoidance"</code>: HMRC gives no parts for these two. The rest then adds up to
+<code>"Total tax gap"</code>, to within GBP 0.3bn of rounding.</p>
 <p><strong>Missing values.</strong> <code>gap_pct</code> is <code>NA</code> for avoidance and the hidden economy, which
 HMRC gives in pounds only. <code>gap_gbp_bn</code> is <code>NA</code> where HMRC writes <code>&lt;0.1</code>.</p>
     </div>

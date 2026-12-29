@@ -76,8 +76,9 @@ Corporation Tax gap for small businesses may be too low before 2019-20,
 so that it may not be comparable with later years.
 
 **Totals are rows too.** Their `component` starts with "Total". Leave
-them out before you add up or rank components, but keep VAT, which has a
-total only.
+them out before you add up or rank components, but keep `"Total VAT"`
+and `"Total avoidance"`: HMRC gives no parts for these two. The rest
+then adds up to `"Total tax gap"`, to within GBP 0.3bn of rounding.
 
 **Missing values.** `gap_pct` is `NA` for avoidance and the hidden
 economy, which HMRC gives in pounds only. `gap_gbp_bn` is `NA` where

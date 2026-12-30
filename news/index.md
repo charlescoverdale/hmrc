@@ -15,6 +15,8 @@
   [`hmrc_property_transactions()`](https://charlescoverdale.github.io/hmrc/reference/hmrc_property_transactions.md)
   warn if the table lacks some of the months you ask for. Before, eight
   years could come back as one without a word.
+- The help says that the parts of National Insurance can add up to more
+  than the total from April 2026, as they do in May and August.
 - The help says that the Office for Budget Responsibility counts
   receipts when tax is due, so the two do not match.
 

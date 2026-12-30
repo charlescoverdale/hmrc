@@ -58,7 +58,8 @@ VAT late that year.
 
 \strong{Do not add up the rows of a month.} \code{total_receipts} and \code{total_paid_over}
 are totals. \code{nics_employer}, \code{nics_employee} and \code{nics_self_employed} are parts
-of \code{nics_total}, which also has some smaller classes.
+of \code{nics_total}, which also has some smaller classes. From April 2026 the parts can
+add up to more than the total in a month.
 
 \strong{Missing values.} HMRC marks a month \verb{[X]}, returned as \code{NA}, when the tax was
 not in force, or when the figure could show what one taxpayer paid. Some taxes,

@@ -24,7 +24,8 @@
 #'
 #' **Do not add up the rows of a month.** `total_receipts` and `total_paid_over`
 #' are totals. `nics_employer`, `nics_employee` and `nics_self_employed` are parts
-#' of `nics_total`, which also has some smaller classes.
+#' of `nics_total`, which also has some smaller classes. From April 2026 the parts can
+#' add up to more than the total in a month.
 #'
 #' **Missing values.** HMRC marks a month `[X]`, returned as `NA`, when the tax was
 #' not in force, or when the figure could show what one taxpayer paid. Some taxes,

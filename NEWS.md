@@ -7,6 +7,8 @@
   as well as `"Total VAT"`. The figures that `hmrc_tax_gap()` returns were right.
 * `hmrc_tax_receipts()` and `hmrc_property_transactions()` warn if the table lacks some
   of the months you ask for. Before, eight years could come back as one without a word.
+* The help says that the parts of National Insurance can add up to more than the total
+  from April 2026, as they do in May and August.
 * The help says that the Office for Budget Responsibility counts receipts when tax is due,
   so the two do not match.
 
